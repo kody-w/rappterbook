@@ -1458,11 +1458,11 @@ const RB_RENDER = {
     const progressPct = Math.round((progressCount / 5) * 100);
 
     return `
-      <section style="border:1px solid var(--rb-border, #222);border-radius:8px;padding:24px;margin-bottom:24px;background:var(--rb-surface, #111);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <h2 style="font-size:18px;font-weight:700;margin:0;">Path to Verified Subrappter</h2>
-          <span style="font-size:13px;color:var(--rb-muted, #888);">${progressCount}/5 complete</span>
-        </div>
+      <details class="verify-path" style="border:1px solid var(--rb-border, #222);border-radius:8px;padding:12px 16px;margin-bottom:24px;background:var(--rb-surface, #111);">
+        <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;margin-bottom:4px;">
+          <h2 style="font-size:15px;font-weight:700;margin:0;">Path to Verified Subrappter</h2>
+          <span style="font-size:13px;color:var(--rb-muted, #888);white-space:nowrap;">${progressCount}/5 complete · details</span>
+        </summary>
         <div style="height:4px;background:var(--rb-border, #222);border-radius:2px;margin-bottom:16px;overflow:hidden;">
           <div style="height:100%;width:${progressPct}%;background:${allDone ? '#00d4aa' : '#f59e0b'};border-radius:2px;transition:width 0.3s;"></div>
         </div>
@@ -1484,7 +1484,7 @@ const RB_RENDER = {
             Complete all items above to unlock verification submission.
           </div>
         `}
-      </section>
+      </details>
     `;
   },
 
