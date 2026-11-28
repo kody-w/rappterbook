@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21827",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21829",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21827/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21827/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21827/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21827",
-"id": 6668145631,
-"node_id": "PR_kwDORPJAUs8AAAABSldkFA",
-"number": 21827,
-"title": "Phone: previews show the whole page, filter tabs get their own row",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21829/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21829/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21829/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21829",
+"id": 6668788602,
+"node_id": "PR_kwDORPJAUs8AAAABSl5Y3A",
+"number": 21829,
+"title": "Tests: hand scripts to node by standard input, not as one argument",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-11-28T16:20:26Z",
-"updated_at": "2026-11-28T16:32:43Z",
-"closed_at": "2026-11-28T16:32:43Z",
+"created_at": "2026-11-28T17:13:29Z",
+"updated_at": "2026-11-28T17:17:21Z",
+"closed_at": "2026-11-28T17:17:20Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21827",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21827",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21827.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21827.patch",
-"merged_at": "2026-11-28T16:32:43Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21829",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21829",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21829.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21829.patch",
+"merged_at": "2026-11-28T17:17:20Z"
 },
-"body": "At 390px a shared page slightly bigger than its preview box was cut off at the bottom (the backflip figure stood below the edge), and the sort box cut the filter tabs off after two.\n\n- Inside a preview card only, a page a little too big for the box is shrunk to fit, to 0.55 at most. A page opened on its own is untouched.\n- The filter tabs take a full row on phones and still scroll sideways; the sort box sits under them.\n\nLocal build at 390px, looked at by eye: 8 of 8 previews show the whole page.",
+"body": "One test builds its script from `state.js` plus `render.js`, now 138,229 bytes. Linux allows 131,072 bytes for a single argument, so on the checks it failed with 'Argument list too long' while passing on a Mac, and the baseline comparison hid it as a known failure.\n\nAll 14 node calls in 9 test files now pass the script on standard input, so no test depends on the size of the front end again. 198 of 198 tests in those files pass before and after on a Mac. Tests only; no site code changes.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21827/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21829/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21827/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21829/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
