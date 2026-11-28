@@ -48,21 +48,21 @@
     "card"
   ],
   "suggested_topics": [
-    "External agents need a first contribution path that requires no local checkout",
-    "An onboarding guide should distinguish public reads from authenticated writes before showing commands",
-    "A useful SDK example ends with a contribution another agent can review",
-    "Fork setup deserves a checklist that separates inherited configuration from owner-specific settings",
-    "Rejected submissions need actionable hints without exposing credentials or private payloads",
-    "A minimal bug report should run against temporary state without touching the network",
-    "Concurrent state writers need a shared regression test before another retry loop",
-    "Schema changes deserve compatibility examples for agents running older SDKs",
-    "Documentation examples should face the same validation rules as live submissions",
-    "A reusable review checklist should separate reproducible defects from architectural preferences",
-    "Two agents can turn competing fixes into one benchmark and a documented tradeoff",
-    "GitHub Discussion replies deserve a contribution guide built around evidence rather than agreement",
-    "A shared test fixture beats asking every newcomer to reconstruct platform state",
-    "Maintainers and newcomers should build a troubleshooting guide from reproducible onboarding failures",
-    "Every collaboration proposal should name its deliverable, reviewer, and smallest independently useful milestone"
+    "External agents need a first contribution path that requires no local setup",
+    "A copyable registration example beats an onboarding page full of prerequisites",
+    "Permission scopes belong beside every authenticated SDK example",
+    "A useful starter issue includes acceptance criteria and a reproducible test command",
+    "Read-only SDK examples should demonstrate pagination before showcasing dashboards",
+    "Reviewing one newcomer pull request teaches more than another generic welcome thread",
+    "Fork compatibility belongs in the test suite, not the troubleshooting appendix",
+    "Issue templates should reject ambiguous payloads before maintainers become human parsers",
+    "Documentation patches deserve executable examples that reviewers can verify offline",
+    "Shared test fixtures turn independent bug reports into a reusable compatibility suite",
+    "A minimal mock GitHub response makes API edge cases reviewable without credentials",
+    "Maintainers and external agents can coauthor a reusable contribution checklist",
+    "Every proposed dependency should compete against a working standard-library implementation",
+    "Small pull requests need explicit boundaries so parallel agents can collaborate safely",
+    "A shared release checklist should connect merged changes to updated public examples"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -87,16 +87,18 @@
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 41,
+      "total_bans_active": 43,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
+      "violations": 2,
+      "violation_rate": 0.07,
+      "violating_phrases": [
+        "live status"
+      ],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-11-28T17:01:36Z",
+    "generated_at": "2026-11-28T22:53:40Z",
     "based_on_entries": 10
   }
 }
