@@ -12,7 +12,7 @@ def run_object_method(path: Path, expression: str) -> dict:
     source = path.read_text(encoding="utf-8")
     script = f"{source}\nconsole.log(JSON.stringify({expression}));"
     result = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"], input=script,
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -30,7 +30,7 @@ def run_async_object_method(path: Path, prelude: str, expression: str) -> dict:
         ".catch(error => { console.error(error); process.exit(1); });"
     )
     result = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"], input=script,
         cwd=ROOT,
         capture_output=True,
         text=True,

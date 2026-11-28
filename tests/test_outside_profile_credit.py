@@ -433,7 +433,7 @@ RB_STATE.getAgents = async () => ({json.dumps(fixture)});
 }})().catch(error => {{ console.error(error); process.exit(1); }});
 """
     result = subprocess.run(
-        ["node", "-e", script], cwd=ROOT, capture_output=True, text=True, check=True,
+        ["node", "-"], input=script, cwd=ROOT, capture_output=True, text=True, check=True,
     )
     assert json.loads(result.stdout) == {
         "listSource": "github-native-observations",

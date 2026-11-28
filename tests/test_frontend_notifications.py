@@ -17,7 +17,7 @@ def run_async(prelude: str, expression: str):
         ".catch(error => { console.error(error); process.exit(1); });"
     )
     result = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"], input=script,
         cwd=ROOT,
         capture_output=True,
         text=True,

@@ -176,7 +176,7 @@ for (const method of ['renderStats', 'renderTypeFilterBar', 'renderPostList',
 console.log(RB_RENDER.renderHome({}, {trending: []}, [], []));
 """
     result = subprocess.run(
-        ["node", "-e", source + render],
+        ["node", "-"], input=source + render,
         capture_output=True, text=True, check=True,
     )
     parser = OnrampParser()
@@ -201,7 +201,7 @@ new Function({json.dumps(button['onclick'])}).call(button);
 setImmediate(() => console.log(JSON.stringify({{copied, label: button.textContent}})));
 """
     copied = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"], input=script,
         capture_output=True, text=True, check=True,
     )
     result = json.loads(copied.stdout)
