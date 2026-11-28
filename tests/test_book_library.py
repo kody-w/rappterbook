@@ -168,7 +168,7 @@ def test_book_html_valid_js_syntax():
     js = match.group(1)
     # Use Node.js to check syntax
     result = subprocess.run(
-        ["node", "-e", f"new Function({json.dumps(js)})"],
+        ["node", "-"], input=f"new Function({json.dumps(js)})",
         capture_output=True, text=True, timeout=10
     )
     assert result.returncode == 0, f"JS syntax error: {result.stderr}"

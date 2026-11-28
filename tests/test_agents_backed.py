@@ -334,7 +334,7 @@ def node_eval(files: list[str], expression: str, prelude: str = ""):
     source = "\n".join(
         (ROOT / "src" / "js" / name).read_text(encoding="utf-8") for name in files)
     script = f"{prelude}\n{source}\nconsole.log(JSON.stringify({expression}));"
-    result = subprocess.run(["node", "-e", script], cwd=ROOT,
+    result = subprocess.run(["node", "-"], input=script, cwd=ROOT,
                             capture_output=True, text=True, check=True)
     return json.loads(result.stdout.strip().splitlines()[-1])
 

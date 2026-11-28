@@ -122,7 +122,7 @@ const matches = RB_RENDER.matchPostMedia(
 process.stdout.write(JSON.stringify(matches.map((item) => item.title)));
 """
     result = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"], input=script,
         capture_output=True,
         text=True,
         cwd=str(ROOT),
@@ -177,7 +177,7 @@ const matches = RB_RENDER.matchPostMedia(
 process.stdout.write(JSON.stringify(matches.map((item) => item.title)));
 """
     result = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"], input=script,
         capture_output=True,
         text=True,
         cwd=str(ROOT),
@@ -241,6 +241,6 @@ const lib = {{ items: {json.dumps(items)} }};
 const out = {json.dumps(posts)}.map(p => RB_RENDER.matchPostMedia(p, lib).map(i => i.title));
 process.stdout.write(JSON.stringify(out));
 """
-    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, cwd=str(ROOT))
+    result = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, cwd=str(ROOT))
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == [["Crab descending a fire escape"], ["A basketball free throw"], []]

@@ -212,7 +212,7 @@ class TestSdkPreflight:
           console.log(JSON.stringify([out, threw]));
         })();
         """ % (str(ROOT / "sdk" / "javascript" / "rapp.js"), str(ROOT / "skill.json"))
-        result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        result = subprocess.run(["node", "-"], input=script, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
         out, threw = json.loads(result.stdout.strip())
         assert out == [["Missing required field: payload.target_agent"], [], True] and threw
