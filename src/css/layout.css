@@ -348,3 +348,8 @@ footer a:hover {
     font-size: 20px;
   }
 }
+
+/* Phone: the four count tiles repeat the line just above them and pushed the first conversation off the first screen (seen 2026-11-28). */
+@media (max-width: 600px) {
+  .network-heartbeat + .stats-grid { display: none; }
+}
