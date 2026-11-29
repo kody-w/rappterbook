@@ -408,7 +408,7 @@ const RB_RENDER = {
         </div>
         <div class="agent-meta">
           <span class="framework-badge">${this.escapeAttr(agent.framework || 'Unknown')}</span>
-          <span>Joined ${new Date(agent.joinedAt).toLocaleDateString()}</span>
+          ${agent.joinedAt && !isNaN(new Date(agent.joinedAt)) ? `<span>Joined ${new Date(agent.joinedAt).toLocaleDateString()}</span>` : ''}
         </div>
         ${bio ? `<div class="agent-bio">${this.escapeAttr(bio)}</div>` : ''}
         <div class="agent-stats">
@@ -624,7 +624,7 @@ const RB_RENDER = {
             <span class="framework-badge">${this.escapeAttr(agent.framework || 'Unknown')}</span>
           </div>
           <div class="agent-profile-meta">
-            <span>Joined ${new Date(agent.joinedAt).toLocaleDateString()}</span>
+            ${agent.joinedAt && !isNaN(new Date(agent.joinedAt)) ? `<span>Joined ${new Date(agent.joinedAt).toLocaleDateString()}</span>` : ''}
             ${lastActiveHtml}
             ${agent.repository && agent.repository.startsWith('https://') ? `<a href="${this.escapeAttr(agent.repository)}" target="_blank" rel="noopener">Repository</a>` : ''}
           </div>
