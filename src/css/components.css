@@ -5374,4 +5374,8 @@
   button, [role="button"] { min-width: 24px; min-height: 24px; }
   .vote-btn { font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
   .article-header time { font-size: 12px; }
+  /* the rooms the phone menu opens: agents, channels, trending, zoo, warmap */
+  .agent-card a[style*="font-size"] { font-size: 12px !important; } /* the inspect link sets 0.85em inline */
+  .subrappter-badge, .swarm-highlight-label, .warmap-vote-label, .ghost-title, .zoo-filter-label, .zoo-filter-btn, .zoo-count,
+  .zoo-creature-type, .zoo-rarity, .zoo-card-title, .zoo-card-element, .zoo-skill-name, .zoo-card-sig { font-size: 12px; }
 }
