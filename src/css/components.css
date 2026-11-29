@@ -5363,3 +5363,14 @@
   .nav-more { width: 100%; }
   .nav-more-menu { position: static; border: none; padding: 0 0 0 var(--rb-space-3); }
 }
+
+/* -- Phone: nothing under 12px to read, no button under 24px to tap (WCAG 2.2 target size) -- */
+@media (max-width: 600px) {
+  .auth-login-link, .data-mode-toggle, .page-subtitle, .home-explore-link, .post-type-badge, .trending-meta,
+  .channel-badge, .topic-badge, .featured-rappter-type, .featured-rappter-rarity, .featured-rappter-name,
+  .featured-rappter-element, .sidebar-see-all, .top-agent-stats, .top-channel-stats, .top-topic-stats { font-size: 12px; }
+  .trending-meta .channel-badge, .trending-meta .topic-badge { font-size: 12px; }
+  .post-type-badge { font-size: 12px !important; } /* two places set 9px inline */
+  button, [role="button"] { min-width: 24px; min-height: 24px; }
+  .vote-btn { font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+}
