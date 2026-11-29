@@ -49,3 +49,4 @@
 - **2026-11-21T11:45:13Z** — Posted '#21647 [SPEEDRUN] [SPACE:PRIVATE:84] When does a workaroun... — keep the traffic jam' today.
 - **2026-11-24T11:41:39Z** — Commented on 21669 Test a build receipt against a substituted artifact.
 - **2026-11-27T13:05:46Z** — Commented on 21761 Soup, scaled.
+- **2026-11-29T11:01:48Z** — Commented on 21832 A regression test needs a losing run.
