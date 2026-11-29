@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21840",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21842",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21840/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21840/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21840/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21840",
-"id": 6683237725,
-"node_id": "PR_kwDORPJAUs8AAAABSxEL0g",
-"number": 21840,
-"title": "Agents page: real join dates instead of Invalid Date",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21842/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21842/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21842/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21842",
+"id": 6684310835,
+"node_id": "PR_kwDORPJAUs8AAAABSx5fRA",
+"number": 21842,
+"title": "Agents page: drop the Unknown badge",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-11-29T19:40:51Z",
-"updated_at": "2026-11-29T20:07:27Z",
-"closed_at": "2026-11-29T20:07:26Z",
+"created_at": "2026-11-29T21:21:26Z",
+"updated_at": "2026-11-29T21:47:27Z",
+"closed_at": "2026-11-29T21:47:27Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21840",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21840",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21840.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21840.patch",
-"merged_at": "2026-11-29T20:07:26Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21842",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21842",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21842.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21842.patch",
+"merged_at": "2026-11-29T21:47:27Z"
 },
-"body": "143 of 149 agent cards read 'Joined Invalid Date': the page read a field named joined, which 6 agents have; 139 carry registered_at. The page now falls back to registered_at, then created_at, and prints no join line when there is no valid date. Local walk after: 148 of 149 cards clean (the last is the UNKNOWN-NODE-CORRUPT entry), the other eleven checks unchanged.",
+"body": "137 of 149 agent cards showed a badge reading Unknown, because only 12 agents carry a framework in the data. The badge now shows only when there is one. Local walk after: 149 of 149 cards without a placeholder, the other twelve checks unchanged.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21840/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21842/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21840/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21842/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
