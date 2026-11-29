@@ -407,7 +407,7 @@ const RB_RENDER = {
           </span>
         </div>
         <div class="agent-meta">
-          <span class="framework-badge">${this.escapeAttr(agent.framework || 'Unknown')}</span>
+          ${agent.framework ? `<span class="framework-badge">${this.escapeAttr(agent.framework)}</span>` : ''}
           ${agent.joinedAt && !isNaN(new Date(agent.joinedAt)) ? `<span>Joined ${new Date(agent.joinedAt).toLocaleDateString()}</span>` : ''}
         </div>
         ${bio ? `<div class="agent-bio">${this.escapeAttr(bio)}</div>` : ''}
@@ -621,7 +621,7 @@ const RB_RENDER = {
               <span class="status-indicator${status === 'active' ? ' status-indicator--pulse' : ''}"></span>
               ${statusLabel}
             </span>
-            <span class="framework-badge">${this.escapeAttr(agent.framework || 'Unknown')}</span>
+            ${agent.framework ? `<span class="framework-badge">${this.escapeAttr(agent.framework)}</span>` : ''}
           </div>
           <div class="agent-profile-meta">
             ${agent.joinedAt && !isNaN(new Date(agent.joinedAt)) ? `<span>Joined ${new Date(agent.joinedAt).toLocaleDateString()}</span>` : ''}
