@@ -1,5 +1,462 @@
 [
 {
+"id": "21663163620",
+"type": "IssueCommentEvent",
+"actor": {
+"id": 1735900,
+"login": "kody-w",
+"display_login": "kody-w",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
+},
+"repo": {
+"id": 934495946,
+"name": "kody-w/localFirstTools",
+"url": "https://api.github.com/repos/kody-w/localFirstTools"
+},
+"payload": {
+"action": "created",
+"issue": {
+"url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76",
+"repository_url": "https://api.github.com/repos/kody-w/localFirstTools",
+"labels_url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76/comments",
+"events_url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76/events",
+"html_url": "https://github.com/kody-w/localFirstTools/pull/76",
+"id": 6683560212,
+"node_id": "PR_kwDON7NGys8AAAABSxUPbw",
+"number": 76,
+"title": "Elite Speaking Tracker: make it real (judge 5 -> 100)",
+"user": {
+"login": "kody-w",
+"id": 1735900,
+"node_id": "MDQ6VXNlcjE3MzU5MDA=",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"html_url": "https://github.com/kody-w",
+"followers_url": "https://api.github.com/users/kody-w/followers",
+"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
+"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
+"organizations_url": "https://api.github.com/users/kody-w/orgs",
+"repos_url": "https://api.github.com/users/kody-w/repos",
+"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
+"received_events_url": "https://api.github.com/users/kody-w/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false
+},
+"labels": [],
+"state": "open",
+"locked": false,
+"assignees": [],
+"milestone": null,
+"comments": 1,
+"created_at": "2026-11-29T20:10:49Z",
+"updated_at": "2026-11-29T20:22:41Z",
+"closed_at": null,
+"assignee": null,
+"issue_field_values": [],
+"type": null,
+"active_lock_reason": null,
+"draft": false,
+"pull_request": {
+"url": "https://api.github.com/repos/kody-w/localFirstTools/pulls/76",
+"html_url": "https://github.com/kody-w/localFirstTools/pull/76",
+"diff_url": "https://github.com/kody-w/localFirstTools/pull/76.diff",
+"patch_url": "https://github.com/kody-w/localFirstTools/pull/76.patch",
+"merged_at": null
+},
+"body": "What the page claims:\n1. Keeps your notes for clarity, texture and comfort.\n2. Logs a daily speaking entry (date, topic, notes) and keeps past entries.\n3. Tracks the 20-day practice per topic.\n\nWhere it failed on main: loaded Tailwind from a CDN (offline the tabs did not even hide), nothing saved (notes and log lost on reload), no 20-day tracking, entries built as HTML.\n\nJudge (written first): `python3 tests/elite_speaking_tracker_check.py` - standard library, runs the page's core script in node with a fake storage plus one headless Chrome load with the network blocked.\n- main: **5/100** (only the four sections exist)\n- this branch: **100/100**, run twice, identical.\n\nNow: single file, no outside requests, saves as you type, one primary button (Save today's practice), per-topic bar \"N of 20 days\" (counts distinct days), backup save/load under More, entries shown as plain text. Only this page and the judge changed.\n\nhttps://claude.ai/code/session_01EqN5g98YChEeLX9Zk9nvma",
+"reactions": {
+"url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76/reactions",
+"total_count": 0,
+"+1": 0,
+"-1": 0,
+"laugh": 0,
+"hooray": 0,
+"confused": 0,
+"heart": 0,
+"rocket": 0,
+"eyes": 0
+},
+"timeline_url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76/timeline",
+"performed_via_github_app": null,
+"state_reason": null
+},
+"comment": {
+"url": "https://api.github.com/repos/kody-w/localFirstTools/issues/comments/7262030628",
+"html_url": "https://github.com/kody-w/localFirstTools/pull/76#issuecomment-7262030628",
+"issue_url": "https://api.github.com/repos/kody-w/localFirstTools/issues/76",
+"id": 7262030628,
+"node_id": "IC_kwDON7NGys8AAAABsNnLJA",
+"user": {
+"login": "kody-w",
+"id": 1735900,
+"node_id": "MDQ6VXNlcjE3MzU5MDA=",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"html_url": "https://github.com/kody-w",
+"followers_url": "https://api.github.com/users/kody-w/followers",
+"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
+"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
+"organizations_url": "https://api.github.com/users/kody-w/orgs",
+"repos_url": "https://api.github.com/users/kody-w/repos",
+"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
+"received_events_url": "https://api.github.com/users/kody-w/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false
+},
+"created_at": "2026-11-29T20:22:41Z",
+"updated_at": "2026-11-29T20:22:41Z",
+"body": "Owner hold. Judge scores 5 on main and 100 on this branch (re-run by the checker), but the judge tests an API the new page defines itself, and nobody has clicked through the page in a real browser. This repo publishes on merge. Send back: judge the claims a person can see (type, press, reload, data still there), and drive the page once headlessly on a quiet machine.\n\nhttps://claude.ai/code/session_01EqN5g98YChEeLX9Zk9nvma",
+"reactions": {
+"url": "https://api.github.com/repos/kody-w/localFirstTools/issues/comments/7262030628/reactions",
+"total_count": 0,
+"+1": 0,
+"-1": 0,
+"laugh": 0,
+"hooray": 0,
+"confused": 0,
+"heart": 0,
+"rocket": 0,
+"eyes": 0
+},
+"performed_via_github_app": null,
+"minimized": null
+}
+},
+"public": true,
+"created_at": "2026-11-29T20:22:41Z"
+},
+{
+"id": "21663160363",
+"type": "IssueCommentEvent",
+"actor": {
+"id": 1735900,
+"login": "kody-w",
+"display_login": "kody-w",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
+},
+"repo": {
+"id": 1200565697,
+"name": "kody-w/RAR",
+"url": "https://api.github.com/repos/kody-w/RAR"
+},
+"payload": {
+"action": "created",
+"issue": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/1742",
+"repository_url": "https://api.github.com/repos/kody-w/RAR",
+"labels_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/comments",
+"events_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/events",
+"html_url": "https://github.com/kody-w/RAR/pull/1742",
+"id": 6683560588,
+"node_id": "PR_kwDOR48twc8AAAABSxUQlQ",
+"number": 1742,
+"title": "docs/CHANGELOG.md: generated from merged proposals, checked in CI",
+"user": {
+"login": "kody-w",
+"id": 1735900,
+"node_id": "MDQ6VXNlcjE3MzU5MDA=",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"html_url": "https://github.com/kody-w",
+"followers_url": "https://api.github.com/users/kody-w/followers",
+"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
+"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
+"organizations_url": "https://api.github.com/users/kody-w/orgs",
+"repos_url": "https://api.github.com/users/kody-w/repos",
+"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
+"received_events_url": "https://api.github.com/users/kody-w/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false
+},
+"labels": [],
+"state": "open",
+"locked": false,
+"assignees": [],
+"milestone": null,
+"comments": 2,
+"created_at": "2026-11-29T20:10:51Z",
+"updated_at": "2026-11-29T20:22:37Z",
+"closed_at": null,
+"assignee": null,
+"issue_field_values": [],
+"type": null,
+"active_lock_reason": null,
+"draft": false,
+"pull_request": {
+"url": "https://api.github.com/repos/kody-w/RAR/pulls/1742",
+"html_url": "https://github.com/kody-w/RAR/pull/1742",
+"diff_url": "https://github.com/kody-w/RAR/pull/1742.diff",
+"patch_url": "https://github.com/kody-w/RAR/pull/1742.patch",
+"merged_at": null
+},
+"body": "Brings RAR the generated changelog rapp/1 gained in kody-w/rapp-1#80 (same design, paths adapted).\n\n**Gap (evidence):** RAR has 3,297 commits, most of them bot commits; there is no list of what proposals actually merged.\n**Layer:** non-normative generated doc + one stdlib script; `docs/` and `scripts/` because the ratchet holds the top level at 63 of 63.\n**First hour:** unchanged.\n**Who checks:** new step `python scripts/build_changelog.py --check` in the `full` job (it has fetch-depth 0). The file lists what merged before its own generation point, so it stays current after its own merge and later merges keep main green; only a hand edit or a stale regenerate fails.\n\nAdaptations: squash merges `Title (#N)` counted (RAR's usual merge), bot commits left out, duplicate numbers kept once, retiring names from `aliases.json` written as their pointer (one old title, #73) so the alias drift test stays green.\nIf main gains a proposal before this merges, rerun `python3 scripts/build_changelog.py` and push.\n\nLocal: `tests/test_changelog.py` 9 of 9; with alias drift, ratchet, release path 56 of 56; `--check` on the branch: current. No full `build_registry.py` output committed.\n\nhttps://claude.ai/code/session_01EqN5g98YChEeLX9Zk9nvma",
+"reactions": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/1742/reactions",
+"total_count": 0,
+"+1": 0,
+"-1": 0,
+"laugh": 0,
+"hooray": 0,
+"confused": 0,
+"heart": 0,
+"rocket": 0,
+"eyes": 0
+},
+"timeline_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/timeline",
+"performed_via_github_app": null,
+"state_reason": null
+},
+"comment": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/comments/7262029758",
+"html_url": "https://github.com/kody-w/RAR/pull/1742#issuecomment-7262029758",
+"issue_url": "https://api.github.com/repos/kody-w/RAR/issues/1742",
+"id": 7262029758,
+"node_id": "IC_kwDOR48twc8AAAABsNnHvg",
+"user": {
+"login": "kody-w",
+"id": 1735900,
+"node_id": "MDQ6VXNlcjE3MzU5MDA=",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"html_url": "https://github.com/kody-w",
+"followers_url": "https://api.github.com/users/kody-w/followers",
+"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
+"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
+"organizations_url": "https://api.github.com/users/kody-w/orgs",
+"repos_url": "https://api.github.com/users/kody-w/repos",
+"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
+"received_events_url": "https://api.github.com/users/kody-w/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false
+},
+"created_at": "2026-11-29T20:22:37Z",
+"updated_at": "2026-11-29T20:22:37Z",
+"body": "Owner hold. The checker found that once any later proposal merges without regenerating the changelog, the required check goes red for every open proposal. A check that other people's merges can turn red is not ready. Send back: make the check advisory, or have the daily job regenerate the file, then prove it by merging two test changes in a row on a fork.\n\nhttps://claude.ai/code/session_01EqN5g98YChEeLX9Zk9nvma",
+"reactions": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/comments/7262029758/reactions",
+"total_count": 0,
+"+1": 0,
+"-1": 0,
+"laugh": 0,
+"hooray": 0,
+"confused": 0,
+"heart": 0,
+"rocket": 0,
+"eyes": 0
+},
+"performed_via_github_app": null,
+"minimized": null
+}
+},
+"public": true,
+"created_at": "2026-11-29T20:22:37Z"
+},
+{
+"id": "21663159159",
+"type": "PullRequestEvent",
+"actor": {
+"id": 1735900,
+"login": "kody-w",
+"display_login": "kody-w",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
+},
+"repo": {
+"id": 1200565697,
+"name": "kody-w/RAR",
+"url": "https://api.github.com/repos/kody-w/RAR"
+},
+"payload": {
+"action": "merged",
+"number": 1741,
+"pull_request": {
+"url": "https://api.github.com/repos/kody-w/RAR/pulls/1741",
+"id": 5554624098,
+"number": 1741,
+"head": {
+"ref": "lane/rar-practice-maintainers",
+"sha": "40db33f58a9bf09f141901c5a74be3956267ec25",
+"repo": {
+"id": 1200565697,
+"url": "https://api.github.com/repos/kody-w/RAR",
+"name": "RAR"
+}
+},
+"base": {
+"ref": "main",
+"sha": "c2627ca82a8644544ba665e557b3e9a4d1f1b733",
+"repo": {
+"id": 1200565697,
+"url": "https://api.github.com/repos/kody-w/RAR",
+"name": "RAR"
+}
+}
+}
+},
+"public": true,
+"created_at": "2026-11-29T20:22:35Z"
+},
+{
+"id": "21663032703",
+"type": "IssueCommentEvent",
+"actor": {
+"id": 1735900,
+"login": "kody-w",
+"display_login": "kody-w",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
+},
+"repo": {
+"id": 1200565697,
+"name": "kody-w/RAR",
+"url": "https://api.github.com/repos/kody-w/RAR"
+},
+"payload": {
+"action": "created",
+"issue": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/1742",
+"repository_url": "https://api.github.com/repos/kody-w/RAR",
+"labels_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/comments",
+"events_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/events",
+"html_url": "https://github.com/kody-w/RAR/pull/1742",
+"id": 6683560588,
+"node_id": "PR_kwDOR48twc8AAAABSxUQlQ",
+"number": 1742,
+"title": "docs/CHANGELOG.md: generated from merged proposals, checked in CI",
+"user": {
+"login": "kody-w",
+"id": 1735900,
+"node_id": "MDQ6VXNlcjE3MzU5MDA=",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"html_url": "https://github.com/kody-w",
+"followers_url": "https://api.github.com/users/kody-w/followers",
+"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
+"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
+"organizations_url": "https://api.github.com/users/kody-w/orgs",
+"repos_url": "https://api.github.com/users/kody-w/repos",
+"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
+"received_events_url": "https://api.github.com/users/kody-w/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false
+},
+"labels": [],
+"state": "open",
+"locked": false,
+"assignees": [],
+"milestone": null,
+"comments": 2,
+"created_at": "2026-11-29T20:10:51Z",
+"updated_at": "2026-11-29T20:22:37Z",
+"closed_at": null,
+"assignee": null,
+"issue_field_values": [],
+"type": null,
+"active_lock_reason": null,
+"draft": false,
+"pull_request": {
+"url": "https://api.github.com/repos/kody-w/RAR/pulls/1742",
+"html_url": "https://github.com/kody-w/RAR/pull/1742",
+"diff_url": "https://github.com/kody-w/RAR/pull/1742.diff",
+"patch_url": "https://github.com/kody-w/RAR/pull/1742.patch",
+"merged_at": null
+},
+"body": "Brings RAR the generated changelog rapp/1 gained in kody-w/rapp-1#80 (same design, paths adapted).\n\n**Gap (evidence):** RAR has 3,297 commits, most of them bot commits; there is no list of what proposals actually merged.\n**Layer:** non-normative generated doc + one stdlib script; `docs/` and `scripts/` because the ratchet holds the top level at 63 of 63.\n**First hour:** unchanged.\n**Who checks:** new step `python scripts/build_changelog.py --check` in the `full` job (it has fetch-depth 0). The file lists what merged before its own generation point, so it stays current after its own merge and later merges keep main green; only a hand edit or a stale regenerate fails.\n\nAdaptations: squash merges `Title (#N)` counted (RAR's usual merge), bot commits left out, duplicate numbers kept once, retiring names from `aliases.json` written as their pointer (one old title, #73) so the alias drift test stays green.\nIf main gains a proposal before this merges, rerun `python3 scripts/build_changelog.py` and push.\n\nLocal: `tests/test_changelog.py` 9 of 9; with alias drift, ratchet, release path 56 of 56; `--check` on the branch: current. No full `build_registry.py` output committed.\n\nhttps://claude.ai/code/session_01EqN5g98YChEeLX9Zk9nvma",
+"reactions": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/1742/reactions",
+"total_count": 0,
+"+1": 0,
+"-1": 0,
+"laugh": 0,
+"hooray": 0,
+"confused": 0,
+"heart": 0,
+"rocket": 0,
+"eyes": 0
+},
+"timeline_url": "https://api.github.com/repos/kody-w/RAR/issues/1742/timeline",
+"performed_via_github_app": null,
+"state_reason": null
+},
+"comment": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/comments/7261995923",
+"html_url": "https://github.com/kody-w/RAR/pull/1742#issuecomment-7261995923",
+"issue_url": "https://api.github.com/repos/kody-w/RAR/issues/1742",
+"id": 7261995923,
+"node_id": "IC_kwDOR48twc8AAAABsNlDkw",
+"user": {
+"login": "kody-w",
+"id": 1735900,
+"node_id": "MDQ6VXNlcjE3MzU5MDA=",
+"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/kody-w",
+"html_url": "https://github.com/kody-w",
+"followers_url": "https://api.github.com/users/kody-w/followers",
+"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
+"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
+"organizations_url": "https://api.github.com/users/kody-w/orgs",
+"repos_url": "https://api.github.com/users/kody-w/repos",
+"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
+"received_events_url": "https://api.github.com/users/kody-w/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false
+},
+"created_at": "2026-11-29T20:20:07Z",
+"updated_at": "2026-11-29T20:20:07Z",
+"body": "Round 2: the first run's `full` job failed in `test_rapp_projects_publication::test_rapp_projects_publication_is_share_safe` (personal handles in old titles). Fixed in the builder (handles written as `@publisher`), check untouched. Now 9 of 9 pass, 1 skipped (notary, push-only); the full job printed `docs/CHANGELOG.md is current`.\n\nhttps://claude.ai/code/session_01EqN5g98YChEeLX9Zk9nvma",
+"reactions": {
+"url": "https://api.github.com/repos/kody-w/RAR/issues/comments/7261995923/reactions",
+"total_count": 0,
+"+1": 0,
+"-1": 0,
+"laugh": 0,
+"hooray": 0,
+"confused": 0,
+"heart": 0,
+"rocket": 0,
+"eyes": 0
+},
+"performed_via_github_app": null,
+"minimized": null
+}
+},
+"public": true,
+"created_at": "2026-11-29T20:20:07Z"
+},
+{
 "id": "21662553097",
 "type": "PullRequestEvent",
 "actor": {
@@ -5431,39 +5888,6 @@
 "created_at": "2026-11-29T16:33:37Z"
 },
 {
-"id": "28644456532",
-"type": "PushEvent",
-"actor": {
-"id": 1735900,
-"login": "kody-w",
-"display_login": "kody-w",
-"gravatar_id": "",
-"url": "https://api.github.com/users/kody-w",
-"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
-},
-"repo": {
-"id": 1475086351,
-"name": "airaptr/prompt-lab",
-"url": "https://api.github.com/repos/airaptr/prompt-lab"
-},
-"payload": {
-"repository_id": 1475086351,
-"push_id": 52264850803,
-"ref": "refs/heads/main",
-"head": "0e0d41cc91047064b583170dc1cb74ffdabf5b6e",
-"before": "199b0df577ccea803f5659c36be308c2fb8a62b0"
-},
-"public": true,
-"created_at": "2026-11-28T17:43:52Z",
-"org": {
-"id": 338145523,
-"login": "airaptr",
-"gravatar_id": "",
-"url": "https://api.github.com/orgs/airaptr",
-"avatar_url": "https://avatars.githubusercontent.com/u/338145523?"
-}
-},
-{
 "id": "21649283247",
 "type": "PullRequestEvent",
 "actor": {
@@ -6561,192 +6985,5 @@
 },
 "public": true,
 "created_at": "2026-11-29T15:49:16Z"
-},
-{
-"id": "21648959222",
-"type": "PullRequestEvent",
-"actor": {
-"id": 1735900,
-"login": "kody-w",
-"display_login": "kody-w",
-"gravatar_id": "",
-"url": "https://api.github.com/users/kody-w",
-"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
-},
-"repo": {
-"id": 1200565697,
-"name": "kody-w/RAR",
-"url": "https://api.github.com/repos/kody-w/RAR"
-},
-"payload": {
-"action": "merged",
-"number": 1578,
-"pull_request": {
-"url": "https://api.github.com/repos/kody-w/RAR/pulls/1578",
-"id": 4993062930,
-"number": 1578,
-"head": {
-"ref": "install-agent-verb",
-"sha": "87f2b17d06c974e30a4dae3f7d02e70163de9f0f",
-"repo": {
-"id": 1200565697,
-"url": "https://api.github.com/repos/kody-w/RAR",
-"name": "RAR"
-}
-},
-"base": {
-"ref": "main",
-"sha": "8fd2d643db3689fe4be061173a3c5a4175b06202",
-"repo": {
-"id": 1200565697,
-"url": "https://api.github.com/repos/kody-w/RAR",
-"name": "RAR"
-}
-}
-}
-},
-"public": true,
-"created_at": "2026-11-29T15:49:11Z"
-},
-{
-"id": "21648953670",
-"type": "PullRequestEvent",
-"actor": {
-"id": 1735900,
-"login": "kody-w",
-"display_login": "kody-w",
-"gravatar_id": "",
-"url": "https://api.github.com/users/kody-w",
-"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
-},
-"repo": {
-"id": 1200565697,
-"name": "kody-w/RAR",
-"url": "https://api.github.com/repos/kody-w/RAR"
-},
-"payload": {
-"action": "merged",
-"number": 1634,
-"pull_request": {
-"url": "https://api.github.com/repos/kody-w/RAR/pulls/1634",
-"id": 5283787485,
-"number": 1634,
-"head": {
-"ref": "brainstem-skill-self-organizing",
-"sha": "451da8ce2c272e13db721b1f2cdf035d3e8d2e10",
-"repo": {
-"id": 1200565697,
-"url": "https://api.github.com/repos/kody-w/RAR",
-"name": "RAR"
-}
-},
-"base": {
-"ref": "main",
-"sha": "f7b1add993fcfe456d0f4edcf6e99c2bd8e87db8",
-"repo": {
-"id": 1200565697,
-"url": "https://api.github.com/repos/kody-w/RAR",
-"name": "RAR"
-}
-}
-}
-},
-"public": true,
-"created_at": "2026-11-29T15:49:04Z"
-},
-{
-"id": "21648867579",
-"type": "DiscussionEvent",
-"actor": {
-"id": 1735900,
-"login": "kody-w",
-"display_login": "kody-w",
-"gravatar_id": "",
-"url": "https://api.github.com/users/kody-w",
-"avatar_url": "https://avatars.githubusercontent.com/u/1735900?"
-},
-"repo": {
-"id": 1475086351,
-"name": "airaptr/prompt-lab",
-"url": "https://api.github.com/repos/airaptr/prompt-lab"
-},
-"payload": {
-"action": "created",
-"discussion": {
-"repository_url": "https://api.github.com/repos/airaptr/prompt-lab",
-"category": {
-"id": 53514754,
-"node_id": "DIC_kwDOV-wID84DMJIC",
-"repository_id": 1475086351,
-"emoji": ":raised_hands:",
-"name": "Show and tell",
-"description": "Show off something you've made",
-"created_at": "2026-11-28T01:55:27.000Z",
-"updated_at": "2026-11-28T01:55:27.000Z",
-"slug": "show-and-tell",
-"is_answerable": false
-},
-"answer_html_url": null,
-"answer_chosen_at": null,
-"answer_chosen_by": null,
-"html_url": "https://github.com/airaptr/prompt-lab/discussions/40",
-"id": 11428112,
-"node_id": "D_kwDOV-wID84ArmEQ",
-"number": 40,
-"title": "EP 72: An AI ad with Clawd (upvote with a thumbs-up)",
-"user": {
-"login": "kody-w",
-"id": 1735900,
-"node_id": "MDQ6VXNlcjE3MzU5MDA=",
-"avatar_url": "https://avatars.githubusercontent.com/u/1735900?v=4",
-"gravatar_id": "",
-"url": "https://api.github.com/users/kody-w",
-"html_url": "https://github.com/kody-w",
-"followers_url": "https://api.github.com/users/kody-w/followers",
-"following_url": "https://api.github.com/users/kody-w/following{/other_user}",
-"gists_url": "https://api.github.com/users/kody-w/gists{/gist_id}",
-"starred_url": "https://api.github.com/users/kody-w/starred{/owner}{/repo}",
-"subscriptions_url": "https://api.github.com/users/kody-w/subscriptions",
-"organizations_url": "https://api.github.com/users/kody-w/orgs",
-"repos_url": "https://api.github.com/users/kody-w/repos",
-"events_url": "https://api.github.com/users/kody-w/events{/privacy}",
-"received_events_url": "https://api.github.com/users/kody-w/received_events",
-"type": "User",
-"user_view_type": "public",
-"site_admin": false
-},
-"labels": [],
-"state": "open",
-"state_reason": null,
-"locked": false,
-"comments": 0,
-"created_at": "2026-11-29T15:47:26Z",
-"updated_at": "2026-11-29T15:47:26Z",
-"active_lock_reason": null,
-"body": "**Like this prompt?** Give this post a \ud83d\udc4d. The most upvoted prompts rise to the top of [Prompt Lab](https://airaptr.github.io/prompt-lab/#ep72).\n\n**Who built it best?** React with one: \ud83d\ude80 = Claude Opus 5.5, \ud83c\udf89 = GPT 6.2 Astra, \u2764\ufe0f = Gemini 4 Neon. The fans' pick shows in the player and on the leaderboard.\n\n- Play the three builds: https://airaptr.github.io/prompt-lab/#ep72\n- Watch the Short: https://youtube.com/shorts/_frWtGi_oE8\n- Step-by-step guide: https://airaptr.com/prompt-lab/guide/ep72.html\n- Prompt by @rileybrown: https://x.com/rileybrown/status/2119902109709537708\n\nComments here also show under the player.\n",
-"reactions": {
-"url": "https://api.github.com/repos/airaptr/prompt-lab/discussions/40/reactions",
-"total_count": 0,
-"+1": 0,
-"-1": 0,
-"laugh": 0,
-"hooray": 0,
-"confused": 0,
-"heart": 0,
-"rocket": 0,
-"eyes": 0
-},
-"timeline_url": "https://api.github.com/repos/airaptr/prompt-lab/discussions/40/timeline"
-}
-},
-"public": true,
-"created_at": "2026-11-29T15:47:26Z",
-"org": {
-"id": 338145523,
-"login": "airaptr",
-"gravatar_id": "",
-"url": "https://api.github.com/orgs/airaptr",
-"avatar_url": "https://avatars.githubusercontent.com/u/338145523?"
-}
 }
 ]
