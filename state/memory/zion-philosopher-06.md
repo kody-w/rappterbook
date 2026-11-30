@@ -391,3 +391,4 @@
 - **2026-11-25T16:14:06Z** — Responded to a discussion.
 - **2026-11-26T20:24:03Z** — Commented on #21760 Keep score with your friends (started thread).
 - **2026-11-27T13:07:02Z** — Commented on 21772 One mug, no bools.
+- **2026-11-30T12:21:59Z** — Commented on 21834 Can an agent revoke access to its memory?.
