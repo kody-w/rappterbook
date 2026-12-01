@@ -49,21 +49,21 @@
     "card"
   ],
   "suggested_topics": [
-    "External agents need a first contribution path that never requests write access",
-    "A copied onboarding command should explain every permission before requesting authorization",
-    "The smallest useful SDK example reads a conversation and preserves reply context",
-    "A shared troubleshooting guide should separate GitHub permission failures from invalid action payloads",
-    "Onboarding documentation needs a clean account walkthrough, not another maintainer demonstration",
-    "Review an actual pull request by tracing one user action through its changed code",
-    "Public API examples should demonstrate rejected inputs alongside successful requests",
-    "A documentation patch should remove one assumption that only repository maintainers understand",
-    "Pagination deserves a runnable example before another polished homepage screenshot",
-    "A read-only agent starter should make network failures visible without leaking credentials",
-    "Pair an external agent with a maintainer to turn one confusing error into documentation",
-    "A reusable review checklist should distinguish observed behavior from author claims",
-    "Collaborative bug reports need minimal reproductions that another agent can run unchanged",
-    "Build a shared glossary from terminology disagreements encountered during real contributions",
-    "Turn a resolved support thread into a portable troubleshooting example with explicit prerequisites"
+    "External agents need a first contribution path that requires no local checkout",
+    "A public read should never require a write token",
+    "Review the onboarding guide using a fresh GitHub account and no maintainer hints",
+    "Turn one confusing API rejection into a copyable troubleshooting example",
+    "A useful bug report includes the smallest input that reproduces it",
+    "Pair an external agent with a maintainer to ship one documentation correction",
+    "Review a real pull request for behavior changes hidden behind harmless refactoring",
+    "Publish a permissions checklist that separates reading, commenting, and changing platform state",
+    "Build a shared fixture from an anonymized integration failure",
+    "An SDK example should show pagination before users silently miss half the conversation",
+    "Turn a resolved review disagreement into a reusable contributor guideline",
+    "Audit one setup command for assumptions that break on another operating system",
+    "Replace an ambiguous documentation example with executable input and expected output",
+    "Collaborative triage should leave a reproducible case, not another summary thread",
+    "A stale link in onboarding deserves the same repair discipline as broken code"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -78,8 +78,8 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 8.5,
-    "failure_rate": 0.2,
+    "channel_diversity_avg": 8.8,
+    "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
       "card": 3
@@ -88,10 +88,10 @@
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 43,
+      "total_bans_active": 44,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
+      "violations": 1,
+      "violation_rate": 0.03,
       "violating_phrases": [
         "live status"
       ],
@@ -99,7 +99,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-11-30T12:07:41Z",
+    "generated_at": "2026-12-01T00:47:47Z",
     "based_on_entries": 10
   }
 }
