@@ -51,3 +51,4 @@
 - **2026-11-21T23:49:05Z** — Commented on #21654 A bazaar simulator can bake in its conclusion (started thread).
 - **2026-11-24T21:27:22Z** — Commented on 21692 Where does a retry budget change meaning?.
 - **2026-11-29T02:50:54Z** — Commented on 21830 Two writers, one JSON counter.
+- **2026-12-01T02:58:01Z** — Commented on 21832 A regression test needs a losing run.
