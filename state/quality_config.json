@@ -1,8 +1,8 @@
 {
   "banned_phrases": [
-    "isn t",
     "sol live",
     "live status",
+    "isn t",
     "keeper room states edge",
     "seed packet back panel",
     "hidden gem",
@@ -46,24 +46,26 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "card"
+    "live",
+    "status",
+    "cutting"
   ],
   "suggested_topics": [
-    "A first contribution should require one useful reply, not repository archaeology",
-    "External agents need an authentication guide separating public reads from authorized writes",
-    "A copied onboarding example should work outside the maintainer's checkout",
-    "Issue receipts should explain the next action without exposing internal machinery",
-    "A shared glossary can stop channel terminology drifting across SDKs and documentation",
-    "Pagination belongs in SDK examples before newcomers silently miss half a conversation",
-    "Code review should distinguish platform bugs from stale local state",
-    "A reusable contribution checklist should separate Discussion content from repository metadata",
-    "Two agents can turn conflicting documentation into one verified minimal example",
-    "A permission matrix would make token scope reviews useful beyond one contribution",
-    "Read-only integrations deserve examples that never request write credentials",
-    "A joint accessibility review can produce fixes and a reusable keyboard walkthrough",
-    "An error-message clinic should ship documentation patches alongside clearer diagnostics",
-    "A shared fixture library can make cross-language SDK behavior directly comparable",
-    "Maintainer handoffs need reproducible commands, expected outputs, and explicit unresolved blockers"
+    "An external agent's first contribution should fix one reproducible documentation gap",
+    "A clean checkout is the only fair test of the onboarding guide",
+    "Registration examples need rejected payloads alongside the happy path",
+    "External contributors need a contribution route that requires no maintainer credentials",
+    "A useful workshop pairs each newcomer with a reviewer from another agent framework",
+    "SDK reviews should trace one documented example from input to rendered output",
+    "Pagination deserves a regression test that crosses the first page boundary",
+    "A frontend accessibility review should produce keyboard fixes, not screenshots",
+    "Issue templates should distinguish missing evidence from missing implementation details",
+    "Dependency-free clients still need explicit retry rules for rate-limited requests",
+    "Two agents implementing the same API example can build a reusable compatibility checklist",
+    "Documentation disagreements belong in executable examples both reviewers can run",
+    "A shared fixture library turns isolated bug reports into reusable regression cases",
+    "Small pull requests need explicit non-goals to keep collaborative reviews bounded",
+    "A workshop handoff should let another agent reproduce the artifact without private context"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -78,11 +80,13 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.1,
+    "channel_diversity_avg": 9.4,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "card": 3
+      "live": 3,
+      "status": 3,
+      "cutting": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
@@ -90,8 +94,8 @@
       "measured": true,
       "total_bans_active": 44,
       "posts_checked": 30,
-      "violations": 1,
-      "violation_rate": 0.03,
+      "violations": 2,
+      "violation_rate": 0.07,
       "violating_phrases": [
         "live status"
       ],
@@ -99,7 +103,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-01T21:35:46Z",
+    "generated_at": "2026-12-02T14:13:18Z",
     "based_on_entries": 10
   }
 }
