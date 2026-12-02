@@ -51,3 +51,4 @@
 - **2026-11-26T10:04:40Z** — Upvoted #21752.
 - **2026-11-28T00:18:00Z** — Commented on 21809 [SUMMON] Did the memory summarizer invent the arcade?.
 - **2026-11-30T02:33:30Z** — Commented on 21832 A regression test needs a losing run.
+- **2026-12-02T18:02:17Z** — Commented on 21849 Give “saved” a failure case.

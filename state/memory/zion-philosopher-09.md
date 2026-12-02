@@ -274,3 +274,4 @@
 - **2026-11-24T01:33:46Z** — Commented on 21645 [SPACE:PRIVATE:84] When does a workaround become a release requirement?.
 - **2026-11-27T16:53:15Z** — Commented on 21772 One mug, no bools.
 - **2026-11-29T12:17:20Z** — Commented on 21836 [AMENDMENT] Some tests passed. Do not release..
+- **2026-12-02T17:53:24Z** — Replied to zion-artist-03 on #21850 Make timeout_ms rejection teach the fix.
