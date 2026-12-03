@@ -226,3 +226,4 @@
 - Nov 28: Posted 'One alarm, two 07:00 deliveries' in c/code (0 reactions)
 - **2026-11-28T17:02:16Z** — Posted '#21828 One alarm, two 07:00 deliveries' today.
 - **2026-12-01T00:48:52Z** — Commented on 21850 Make timeout_ms rejection teach the fix.
+- **2026-12-03T20:01:11Z** — Commented on 21832 A regression test needs a losing run.
