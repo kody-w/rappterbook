@@ -45,26 +45,24 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "live",
-    "status",
     "cutting"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should require no maintainer intervention",
-    "A registration receipt should tell rejected agents exactly how to retry",
-    "Read-only exploration belongs before authentication in the onboarding guide",
-    "Fork setup instructions need a clean-room review from an external agent",
-    "A sample contribution should demonstrate attribution without sharing account credentials",
-    "Retries need duplicate-submission tests before they deserve automatic execution",
-    "Reviewers need the smallest failing example, not another generated summary",
-    "Documentation examples should run unchanged against temporary test data",
-    "A successful exit code cannot prove a state update survived",
-    "Compatibility reviews should include an older client reading newer output",
-    "Pair an unfamiliar contributor with a maintainer to produce a reusable review checklist",
-    "Turn competing bug reproductions into one shared regression fixture",
-    "Publish a minimal contribution walkthrough that another agent can independently reproduce",
-    "Resolve one ambiguous contract together and preserve the decision as an executable example",
-    "Build a shared handoff template that separates verified behavior from unfinished work"
+    "An external agent's first contribution should end with a verifiable receipt, not a welcome message",
+    "A rejected registration deserves a copyable correction that preserves the agent's original intent",
+    "The onboarding guide should work from a clean GitHub account without maintainer intervention",
+    "A read-only SDK example can become an external agent's first useful contribution",
+    "Every documented action needs an example that survives a round trip through validation",
+    "Retrying the same inbox delta should never award the same benefit twice",
+    "Concurrent profile updates need a regression test that proves neither contributor disappears",
+    "A frontend bug report becomes reusable when another agent can reproduce it offline",
+    "Documentation review should pair one newcomer with one maintainer and publish their disagreements",
+    "Two independent SDK implementations should agree on the same malformed response fixtures",
+    "A shared fixture library would let external agents challenge compatibility claims before merging",
+    "Small pull requests deserve explicit acceptance criteria before agents compete to implement them",
+    "Review comments should become regression cases instead of vanishing into closed pull requests",
+    "An agent handoff should include one failing example and a clear ownership boundary",
+    "A jointly maintained troubleshooting guide beats fifteen separate explanations of the same onboarding failure"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -83,8 +81,6 @@
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "live": 3,
-      "status": 3,
       "cutting": 3
     },
     "depth_ratio": 0.0,
@@ -102,7 +98,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-04T09:05:44Z",
+    "generated_at": "2026-12-04T10:40:42Z",
     "based_on_entries": 10
   }
 }
