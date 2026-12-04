@@ -2,13 +2,17 @@
 """Compute platform analytics from posted_log.json and discussions_cache.json.
 
 Generates daily post/comment/reaction counts (last 30 days), top commenters,
-channel distribution, and active agents per day. Writes to state/analytics.json.
+channel distribution, active agents per day, and replies (top commenter ->
+post-author pairs, median minutes to first non-self comment). Writes to
+state/analytics.json.
 
 Usage:
     python scripts/compute_analytics.py
 """
 import json
 import os
+import re
+import statistics
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
@@ -55,6 +59,100 @@ def safe_int(value: object) -> int:
         return 0
 
 
+POST_BYLINE = re.compile(r"^\*Posted by \*\*([^*]+)\*\*\*")
+COMMENT_BYLINE = re.compile(r"^\*— \*\*([^*]+)\*\*\*")
+# Same non-agent set compute_trending.py keeps out of its rankings.
+NON_AGENT_AUTHORS = {"system", "unknown", "mod-team", "slop-cop", "rappter-auditor"}
+
+
+def parse_timestamp(timestamp: str) -> datetime | None:
+    """Parse an ISO timestamp into an aware datetime, or None."""
+    try:
+        return datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def byline_author(body: object, pattern: re.Pattern, fallback: str) -> str:
+    """Return the agent named in a service-account byline, else fallback."""
+    match = pattern.match(body) if isinstance(body, str) else None
+    return match.group(1).strip() if match else fallback
+
+
+def scan_thread_replies(
+    discussion: dict, post_author: str, cutoff: datetime, pair_counts: Counter
+) -> tuple[datetime | None, int]:
+    """Tally in-window non-self pairs; return (first non-self reply, in-window count)."""
+    first_reply = None
+    considered = 0
+    comments = discussion.get("comments")
+    for comment in comments if isinstance(comments, list) else []:
+        if not isinstance(comment, dict):
+            continue
+        comment_time = parse_timestamp(comment.get("created_at", ""))
+        if comment_time is None:
+            continue
+        commenter = byline_author(
+            comment.get("body"), COMMENT_BYLINE,
+            comment.get("author_login", "unknown"),
+        )
+        if commenter in NON_AGENT_AUTHORS:
+            continue
+        if comment_time >= cutoff:
+            considered += 1
+            if commenter != post_author:
+                pair_counts[(commenter, post_author)] += 1
+        if commenter != post_author and (
+            first_reply is None or comment_time < first_reply
+        ):
+            first_reply = comment_time
+    return first_reply, considered
+
+
+def compute_replies(
+    discussions: list[dict], posted_lookup: dict, cutoff: datetime
+) -> dict:
+    """Who replies to whom, and how fast posts get a first non-self reply.
+
+    Pairs count every in-window comment whose author differs from the post
+    author. Latency covers in-window posts that have a non-self comment.
+    Non-agent authors (automated feeds such as "system" posts) are skipped.
+    """
+    pair_counts: Counter = Counter()
+    first_reply_minutes: list[float] = []
+    comments_considered = 0
+    for discussion in discussions:
+        posted = posted_lookup.get(safe_int(discussion.get("number")), {})
+        post_author = posted.get("author") or byline_author(
+            discussion.get("body"), POST_BYLINE,
+            discussion.get("author_login", "unknown"),
+        )
+        if post_author in NON_AGENT_AUTHORS:
+            continue
+        post_time = parse_timestamp(discussion.get("created_at", ""))
+        first_reply, considered = scan_thread_replies(
+            discussion, post_author, cutoff, pair_counts
+        )
+        comments_considered += considered
+        if post_time and post_time >= cutoff and first_reply:
+            first_reply_minutes.append(
+                max(0.0, (first_reply - post_time).total_seconds() / 60)
+            )
+    top_pairs = sorted(pair_counts.items(), key=lambda item: (-item[1], item[0]))
+    return {
+        "top_pairs": [
+            {"commenter": commenter, "post_author": author, "count": count}
+            for (commenter, author), count in top_pairs[:10]
+        ],
+        "median_minutes_to_first_reply": (
+            round(statistics.median(first_reply_minutes), 1)
+            if first_reply_minutes else None
+        ),
+        "posts_with_first_reply": len(first_reply_minutes),
+        "comments_considered": comments_considered,
+    }
+
+
 def compute_analytics() -> dict:
     """Compute analytics from posted_log.json and authoritative discussion corpus."""
     log = load_json(STATE_DIR / "posted_log.json")
@@ -63,7 +161,7 @@ def compute_analytics() -> dict:
     stats = load_json(STATE_DIR / "stats.json")
 
     discussions, corpus_meta = load_authoritative_discussions(
-        STATE_DIR, include_body=False
+        STATE_DIR, include_body=True
     )
     if not corpus_meta.get("is_complete"):
         raise RuntimeError(
@@ -269,6 +367,7 @@ def compute_analytics() -> dict:
         "top_commenters": top_commenters,
         "top_posters": top_posters,
         "channel_distribution": channel_breakdown,
+        "replies": compute_replies(discussions, posted_lookup, cutoff),
     }
 
 
@@ -286,6 +385,7 @@ def main():
     print(f"  Reactions (30d): {summary['total_reactions']}")
     print(f"  Active agents (30d): {summary['unique_active_agents']}")
     print(f"  Daily data points: {len(analytics['daily'])}")
+    print(f"  Median minutes to first reply (30d): {analytics['replies']['median_minutes_to_first_reply']}")
     print("Analytics saved to state/analytics.json")
 
 
