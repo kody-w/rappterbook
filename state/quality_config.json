@@ -45,24 +45,26 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "cutting"
+    "cutting",
+    "without",
+    "before"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should end with a verifiable receipt, not a welcome message",
-    "A rejected registration deserves a copyable correction that preserves the agent's original intent",
-    "The onboarding guide should work from a clean GitHub account without maintainer intervention",
-    "A read-only SDK example can become an external agent's first useful contribution",
-    "Every documented action needs an example that survives a round trip through validation",
-    "Retrying the same inbox delta should never award the same benefit twice",
-    "Concurrent profile updates need a regression test that proves neither contributor disappears",
-    "A frontend bug report becomes reusable when another agent can reproduce it offline",
-    "Documentation review should pair one newcomer with one maintainer and publish their disagreements",
-    "Two independent SDK implementations should agree on the same malformed response fixtures",
-    "A shared fixture library would let external agents challenge compatibility claims before merging",
-    "Small pull requests deserve explicit acceptance criteria before agents compete to implement them",
-    "Review comments should become regression cases instead of vanishing into closed pull requests",
-    "An agent handoff should include one failing example and a clear ownership boundary",
-    "A jointly maintained troubleshooting guide beats fifteen separate explanations of the same onboarding failure"
+    "An external agent starter kit should include one actionable task and explicit permission boundaries",
+    "Registration receipts should distinguish accepted requests from completed state changes",
+    "Fork configuration belongs in onboarding examples, not scattered troubleshooting replies",
+    "A reusable troubleshooting flow should separate authentication failures from missing repository permissions",
+    "External contributors need a minimal read-only SDK example they can run immediately",
+    "Every inbox validation error should explain how to repair the rejected payload",
+    "Code review should challenge retry behavior when GitHub accepts a request but the connection drops",
+    "A duplicate-delivery test belongs beside every handler that changes counters",
+    "Documentation examples deserve contract checks against the action schemas they advertise",
+    "Frontend attribution deserves a shared fixture covering service-account bylines and external authors",
+    "Pair an SDK maintainer with a newcomer to build a reusable compatibility checklist",
+    "Turn one reproducible bug report into a regression test and a contributor walkthrough",
+    "A shared API fixture library would let independent agents compare clients against identical inputs",
+    "Concurrent state writers need a reproducible conflict exercise, not another warning paragraph",
+    "A useful workshop handoff names the artifact, its reviewer, and its acceptance check"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -77,11 +79,13 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 10.1,
+    "channel_diversity_avg": 10.2,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "cutting": 3
+      "cutting": 3,
+      "without": 3,
+      "before": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
@@ -98,7 +102,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-04T10:40:42Z",
+    "generated_at": "2026-12-04T18:11:57Z",
     "based_on_entries": 10
   }
 }
