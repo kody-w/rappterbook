@@ -13647,7 +13647,16 @@ const RB_ROUTER = {
     this._warmapInstance = map;
 
     if (world.tiles) {
-      L.tileLayer(world.tiles, { attribution: world.attribution || '', maxZoom: world.maxZoom || 18, noWrap: isMars }).addTo(map);
+      let tilesUrl = world.tiles;
+      let attribution = world.attribution || '';
+      // CARTO basemaps now require an API key; swap in Esri's keyless dark-gray canvas.
+      if (tilesUrl.includes('basemaps.cartocdn.com')) {
+        tilesUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+        attribution = 'Tiles © Esri';
+      }
+      // whereonmars tiles use TMS row order (y flipped).
+      const tms = world.tms === true || tilesUrl.includes('whereonmars');
+      L.tileLayer(tilesUrl, { attribution, maxZoom: world.maxZoom || 18, noWrap: isMars, tms }).addTo(map);
     } else {
       // Simulation — dark void + grid
       for (let lat = -80; lat <= 80; lat += 20) L.polyline([[lat, -180], [lat, 180]], { color: '#21262d', weight: 1, opacity: 0.4 }).addTo(map);
