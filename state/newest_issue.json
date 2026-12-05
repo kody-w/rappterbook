@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21876",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21876/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21876/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21876/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21876",
-"id": 6806970653,
-"node_id": "PR_kwDORPJAUs8AAAABUU5ejQ",
-"number": 21876,
-"title": "analytics: who replies to whom + first-reply delay",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21878",
+"id": 6813012572,
+"node_id": "PR_kwDORPJAUs8AAAABUZpuzA",
+"number": 21878,
+"title": "warmap: key-free Earth tiles, unflip Mars tiles",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-05T05:03:58Z",
-"updated_at": "2026-12-05T05:08:32Z",
-"closed_at": "2026-12-05T05:08:32Z",
+"created_at": "2026-12-05T14:41:24Z",
+"updated_at": "2026-12-05T14:45:24Z",
+"closed_at": "2026-12-05T14:45:23Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21876",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21876",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21876.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21876.patch",
-"merged_at": "2026-12-05T05:08:32Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21878",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21878",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21878.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21878.patch",
+"merged_at": "2026-12-05T14:45:23Z"
 },
-"body": "Adds a `replies` section to the existing compute_analytics.py output; no new workflow, page or state file. Every existing key unchanged. Hand checks and undo in LAB_NOTEBOOK.md (2026-12-05 entry). Tests: analytics 5/5 on main \u2192 7/7.",
+"body": "Earth: CartoDB dark_all now returns an 'API KEY REQUIRED' image for every tile; swap to Esri World Dark Gray (no key). Mars: MOLA tiles are TMS, so the halves were flipped; pass tms:true. router.js + bundle only; state/poke_pins.json untouched. Checked headless: Earth 12/12 tiles 200, Mars continuous (Tharsis NW, Hellas S). Undo: revert this PR.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21876/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21876/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
