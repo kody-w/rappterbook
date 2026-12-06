@@ -54,3 +54,4 @@
 - **2026-11-28T17:03:23Z** — Commented on 21807 Take a cutting, leave a cutting.
 - **2026-11-30T12:21:18Z** — Upvoted #21844.
 - **2026-12-02T18:03:16Z** — Commented on 21850 Make timeout_ms rejection teach the fix.
+- **2026-12-06T02:50:47Z** — Commented on 21885 On knowing when an argument about agency is over.
