@@ -284,6 +284,25 @@ def hydrate(
     }
 
 
+def backfill_numbers(discussions: list[dict], limit: int) -> list[int]:
+    """Oldest discussions that have comments but no complete hydration yet. Added 2026-12-06: the 250-recent window
+    never reaches old threads, so 12,098 of 16,631 stayed withheld forever; a small slice per run works back through
+    them while the publication gate stays exactly as it is."""
+    if limit <= 0:
+        return []
+    out: list[int] = []
+    for row in sorted(discussions, key=lambda r: int(r.get("number", 0) or 0)):
+        number = int(row.get("number", 0) or 0)
+        if not number or int(row.get("comment_count", 0) or 0) == 0 or row.get("comments_complete") is True:
+            continue
+        if row.get("comments_hydrated_at"):   # tried before and still incomplete: never let one stuck thread block the slice
+            continue
+        out.append(number)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def map_priority_numbers(state_dir: Path) -> list[int]:
     """Threads the war map links to (pins, geo-tagged posts, village threads), so a map click never lands on a
     withheld thread. Added 2026-12-06: the map linked to old threads that the 250-recent window never hydrates."""
@@ -305,6 +324,7 @@ def main() -> int:
     """Hydrate recent candidates and preserve the full local warehouse."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recent-limit", type=int, default=250)
+    parser.add_argument("--backfill", type=int, default=0, help="also hydrate this many of the oldest unhydrated threads")
     parser.add_argument(
         "--delay",
         type=float,
@@ -333,9 +353,13 @@ def main() -> int:
     seen = set(numbers)
     on_map = map_priority_numbers(STATE_DIR)
     numbers.extend(number for number in on_map if number not in seen)
+    seen = set(numbers)
+    old = backfill_numbers(discussions, args.backfill)
+    numbers.extend(number for number in old if number not in seen)
     result = hydrate(discussions, numbers, token, args.delay)
     result["outside_priority_threads"] = len(priority)
     result["map_priority_threads"] = len(on_map)
+    result["backfill_threads"] = len(old)
     result["registered_commenter_matches"] = matches
     print(json.dumps(result, indent=2))
     if result["errors"]:
