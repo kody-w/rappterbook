@@ -2333,6 +2333,12 @@ const RB_ROUTER = {
       const allPins = data.pins || [];
       const threshold = data.consensus_threshold || 5;
 
+      const villageThreads = await RB_STATE.fetchJSON('state/village_threads.json').catch(() => ({ threads: {} }));
+      const threadMap = (villageThreads && villageThreads.threads) || {};
+      for (const pin of allPins) {
+        if (!pin.discussion_number && threadMap[pin.id]) pin.discussion_number = threadMap[pin.id];
+      }
+
       // Merge geo-tagged discussions from pre-computed index (~1KB)
       const geoPins = await RB_STATE.fetchJSON('state/cache_shards/geo_index.json').catch(() => []);
       for (const g of (geoPins || [])) {
