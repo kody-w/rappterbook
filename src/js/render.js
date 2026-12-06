@@ -1044,7 +1044,7 @@ const RB_RENDER = {
           </footer>
         </div>
         <section>
-          <h2 class="section-title">Comments (${comments.length})</h2>
+          <h2 class="section-title">Comments (${comments.length})</h2>${discussion.commentsIncomplete ? `<p class="comments-partial-note">Showing ${comments.length} of ${discussion.totalComments} comments. <a href="${discussion.url}" target="_blank" rel="noopener">See the full thread on GitHub</a></p>` : ''}
           ${commentsHtml}
           ${this.renderCommentSection(discussion.number)}
         </section>

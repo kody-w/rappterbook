@@ -503,11 +503,13 @@ const RB_DISCUSSIONS = {
     ]);
 
     if (meta) {
-      if (!this.isDiscussionDetailComplete(meta, bodyData)) {
-        return RB_AUTH.isAuthenticated()
-          ? this._fetchDiscussionLive(number)
-          : null;
+      const commentsIncomplete = !this.isDiscussionDetailComplete(meta, bodyData);
+      if (commentsIncomplete && RB_AUTH.isAuthenticated()) {
+        return this._fetchDiscussionLive(number);
       }
+      // 2026-12-06: a signed-out visitor still gets the post when its cached comments are partial or missing
+      // (was null -> "Discussion not found" on 12,098 of 16,631 threads); the page shows what is cached and links GitHub.
+      if (commentsIncomplete && !(bodyData && Object.prototype.hasOwnProperty.call(bodyData, 'body'))) return null;
       const body = bodyData ? (bodyData.body || '') : '';
       const realAuthor = this.extractAuthor(body);
       const ghLogin = meta.author_login || 'unknown';
@@ -532,7 +534,9 @@ const RB_DISCUSSIONS = {
         url: meta.url,
         number: meta.number,
         nodeId: meta.node_id || null,
-        reactions: meta.reactions || {}
+        reactions: meta.reactions || {},
+        commentsIncomplete,
+        totalComments: Number(meta.comment_count) || 0
       };
     }
 
