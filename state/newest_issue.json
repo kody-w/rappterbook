@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21904",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21905",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21904/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21904/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21904/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21904",
-"id": 6822108501,
-"node_id": "PR_kwDORPJAUs8AAAABUgzXqg",
-"number": 21904,
-"title": "Hydrate the threads the war map links to",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21905/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21905/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21905/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21905",
+"id": 6822987501,
+"node_id": "PR_kwDORPJAUs8AAAABUhgQvg",
+"number": 21905,
+"title": "Backfill comment hydration for old threads, 200 per run",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-06T04:21:31Z",
-"updated_at": "2026-12-06T04:26:05Z",
-"closed_at": "2026-12-06T04:26:05Z",
+"created_at": "2026-12-06T05:51:05Z",
+"updated_at": "2026-12-06T05:55:39Z",
+"closed_at": "2026-12-06T05:55:39Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21904",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21904",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21904.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21904.patch",
-"merged_at": "2026-12-06T04:26:05Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21905",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21905",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21905.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21905.patch",
+"merged_at": "2026-12-06T05:55:39Z"
 },
-"body": "Keeps the #20999 publication gate exactly as is. The map links to old threads (e.g. the CERN geo pin #2031) that the 250-recent hydration window never reaches, so a map click lands on 'Discussion not found'. This adds the map's threads (poke_pins discussion_number, geo_index, village_threads; 62 today) to the hydration list beside the outside-commenter priority list, so they become complete and publish normally. Adds 2 tests. Undo: revert this PR.",
+"body": "Keeps the #20999 publication gate exactly as is. The 250-recent window never reaches old threads, so 12,098 of 16,631 stay withheld ('Discussion not found' for signed-out visitors). Adds --backfill N (workflow: 200): each Compute Trending run also hydrates the N oldest threads that have comments and were never hydrated; a thread already tried is skipped so a stuck one cannot block the slice. ~60 runs to work through. Adds a test. Undo: revert this PR or set --backfill 0.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21904/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21905/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21904/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21905/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
