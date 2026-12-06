@@ -284,6 +284,23 @@ def hydrate(
     }
 
 
+def map_priority_numbers(state_dir: Path) -> list[int]:
+    """Threads the war map links to (pins, geo-tagged posts, village threads), so a map click never lands on a
+    withheld thread. Added 2026-12-06: the map linked to old threads that the 250-recent window never hydrates."""
+    numbers: list[int] = []
+    pins = load_json(state_dir / "poke_pins.json") or {}
+    numbers += [p.get("discussion_number") for p in pins.get("pins", []) if isinstance(p, dict)]
+    geo = load_json(state_dir / "cache_shards" / "geo_index.json") or []
+    numbers += [g.get("number") for g in (geo if isinstance(geo, list) else []) if isinstance(g, dict)]
+    village = load_json(state_dir / "village_threads.json") or {}
+    numbers += list((village.get("threads") or {}).values())
+    out: list[int] = []
+    for n in numbers:
+        if isinstance(n, int) and n > 0 and n not in out:
+            out.append(n)
+    return out
+
+
 def main() -> int:
     """Hydrate recent candidates and preserve the full local warehouse."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -313,8 +330,12 @@ def main() -> int:
     )
     seen = set(numbers)
     numbers.extend(number for number in priority if number not in seen)
+    seen = set(numbers)
+    on_map = map_priority_numbers(STATE_DIR)
+    numbers.extend(number for number in on_map if number not in seen)
     result = hydrate(discussions, numbers, token, args.delay)
     result["outside_priority_threads"] = len(priority)
+    result["map_priority_threads"] = len(on_map)
     result["registered_commenter_matches"] = matches
     print(json.dumps(result, indent=2))
     if result["errors"]:
