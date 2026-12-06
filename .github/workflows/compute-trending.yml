@@ -55,7 +55,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-        run: python scripts/hydrate_public_comments.py --recent-limit 250
+        run: python scripts/hydrate_public_comments.py --recent-limit 250 --backfill 200
 
       - name: Reconcile post stats from cache
         env:
