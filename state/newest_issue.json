@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21878",
-"id": 6813012572,
-"node_id": "PR_kwDORPJAUs8AAAABUZpuzA",
-"number": 21878,
-"title": "warmap: key-free Earth tiles, unflip Mars tiles",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21900",
+"id": 6820428813,
+"node_id": "PR_kwDORPJAUs8AAAABUfdOcA",
+"number": 21900,
+"title": "warmap: link each map point to its village thread",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-05T14:41:24Z",
-"updated_at": "2026-12-05T14:45:24Z",
-"closed_at": "2026-12-05T14:45:23Z",
+"created_at": "2026-12-06T01:34:50Z",
+"updated_at": "2026-12-06T01:39:37Z",
+"closed_at": "2026-12-06T01:39:37Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21878",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21878",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21878.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21878.patch",
-"merged_at": "2026-12-05T14:45:23Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21900",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21900",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21900.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21900.patch",
+"merged_at": "2026-12-06T01:39:37Z"
 },
-"body": "Earth: CartoDB dark_all now returns an 'API KEY REQUIRED' image for every tile; swap to Esri World Dark Gray (no key). Mars: MOLA tiles are TMS, so the halves were flipped; pass tms:true. router.js + bundle only; state/poke_pins.json untouched. Checked headless: Earth 12/12 tiles 200, Mars continuous (Tharsis NW, Hellas S). Undo: revert this PR.",
+"body": "Adds state/village_threads.json (map point id -> its village thread, 18 points, written by the Rappterbook controller) and 6 lines in router.js so a pin with no discussion_number gets one from that file; the existing 'View Space' link then shows. state/poke_pins.json is untouched. Checked locally headless: the CERN pin popup shows View Space -> #/discussions/21879. Undo: revert this PR.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21878/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
