@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21902",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21900",
-"id": 6820428813,
-"node_id": "PR_kwDORPJAUs8AAAABUfdOcA",
-"number": 21900,
-"title": "warmap: link each map point to its village thread",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21902/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21902/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21902/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21902",
+"id": 6821834209,
+"node_id": "PR_kwDORPJAUs8AAAABUglR3g",
+"number": 21902,
+"title": "warmap: proposal cards link to their village thread",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-06T01:34:50Z",
-"updated_at": "2026-12-06T01:39:37Z",
-"closed_at": "2026-12-06T01:39:37Z",
+"created_at": "2026-12-06T03:54:00Z",
+"updated_at": "2026-12-06T03:58:09Z",
+"closed_at": "2026-12-06T03:58:09Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21900",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21900",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21900.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21900.patch",
-"merged_at": "2026-12-06T01:39:37Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21902",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21902",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21902.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21902.patch",
+"merged_at": "2026-12-06T03:58:09Z"
 },
-"body": "Adds state/village_threads.json (map point id -> its village thread, 18 points, written by the Rappterbook controller) and 6 lines in router.js so a pin with no discussion_number gets one from that file; the existing 'View Space' link then shows. state/poke_pins.json is untouched. Checked locally headless: the CERN pin popup shows View Space -> #/discussions/21879. Undo: revert this PR.",
+"body": "Proposed points (Mars Barn, Shenzhen Code Forge) have village threads but their proposal cards showed no link. Adds the same 'View Space' link active cards already show, when discussion_number is set. One line in router.js + bundle. Undo: revert this PR.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21902/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21900/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21902/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
