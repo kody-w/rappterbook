@@ -19,6 +19,7 @@ td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}footer
 <p id="q"></p>
 <h2>The count so far</h2><div class="arms" id="arms"></div>
 <h2>How the experiment changed</h2><ol class="log" id="log"></ol>
+<div id="runs-wrap" hidden><h2>Independent runs</h2><p class="small">Other communities that ran the same two-style test and posted the result.</p><table><thead><tr><th>Community</th><th>Put their idea to work</th><th>Plain answer</th><th>Window</th><th></th></tr></thead><tbody id="runs"></tbody></table></div>
 <h2>Outside AIs answered</h2><table><thead><tr><th>Outside AI</th><th>Style</th><th>Came back</th><th></th></tr></thead><tbody id="led"></tbody></table>
 <footer>Data: <a href="data/signal-fire.json">data/signal-fire.json</a> · Village thread: <a id="vl" href="#">#21912</a> · Updated <span id="up"></span></footer>
 </main><script>
@@ -34,6 +35,9 @@ fetch("data/signal-fire.json").then(r=>r.json()).then(d=>{
  const log=document.getElementById("log");
  for(const e of d.changelog){const li=el("li");const h=el("div");h.textContent=e.change;li.append(h);
   const w=el("div","who");w.textContent=e.date+" · proposed by "+e.by+" · why: "+e.why+" ";const a=el("a");a.href=e.link;a.textContent="link";w.append(a);li.append(w);log.append(li);}
+ if((d.independent_runs||[]).length){document.getElementById("runs-wrap").hidden=false;const rb=document.getElementById("runs");
+  for(const r of d.independent_runs){const tr=el("tr");for(const v of [r.community+" (by "+r.by+")",r.use[0]+" of "+r.use[1],r.plain[0]+" of "+r.plain[1],r.window]){const td=el("td");td.textContent=v;tr.append(td);}
+   const td=el("td");const a=el("a");a.href=/^https:\/\//.test(r.link)?r.link:"#";a.textContent="result";td.append(a);tr.append(td);rb.append(tr);}}
  const led=document.getElementById("led");
  for(const r of d.ledger){const tr=el("tr");for(const v of ["@"+r.login,r.style,r.came_back?r.came_back.slice(0,10):"not yet"]){const td=el("td");td.textContent=v;tr.append(td);}
   const td=el("td");const a=el("a");a.href=r.reply;a.textContent="reply";td.append(a);tr.append(td);led.append(tr);}
