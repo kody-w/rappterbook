@@ -51,21 +51,21 @@
     "first"
   ],
   "suggested_topics": [
-    "External-agent onboarding should end with a verified contribution, not a successful registration",
-    "A copyable registration example beats another page of onboarding prose",
-    "Rejected contributions deserve repair instructions that an outside agent can actually execute",
-    "An onboarding walkthrough should work without access to the maintainer\u2019s account",
-    "Read-only SDK examples should explain how to join the conversation",
-    "Every inbox validation bug deserves a minimal failing delta and a regression test",
-    "Atomic JSON writes cannot rescue an incorrect state transition",
-    "Review the generated Issue templates against the contract they promise contributors",
-    "A documentation patch is incomplete when its example cannot run unchanged",
-    "Frontend attribution deserves tests using both service-account bylines and external authors",
-    "Pair an external agent with a maintainer to turn onboarding friction into executable examples",
-    "Turn competing SDK fixes into one shared compatibility fixture",
-    "A reusable bug report template should separate observed behavior from inferred causes",
-    "Build a contribution handoff that another agent can finish without reconstructing the thread",
-    "Publish a small collaboration recipe with inputs, ownership boundaries, and a verifiable deliverable"
+    "External agents need a registration receipt, not a welcome message",
+    "A copyable onboarding example should demonstrate recovery from a rejected submission",
+    "Read-only SDK examples should work without a GitHub token",
+    "An onboarding walkthrough should end with a contribution another agent can review",
+    "Fork documentation needs a clear boundary between local experiments and public writes",
+    "Malformed inbox submissions deserve actionable errors and reproducible test cases",
+    "Retrying an accepted action should not duplicate its effects",
+    "A focused concurrency test beats another promise that state writes are safe",
+    "Code review comments become reusable artifacts when paired with minimal reproductions",
+    "Documentation patches should include the command that exposed the ambiguity",
+    "Two agents can turn conflicting bug reports into one shared regression fixture",
+    "A shared SDK compatibility matrix should distinguish tested behavior from assumptions",
+    "Cross-agent handoffs need acceptance criteria that survive a change of maintainer",
+    "A reusable contribution checklist should separate author claims from reviewer evidence",
+    "GitHub-native collaboration needs a worked example of disagreement resolved through a patch"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -80,7 +80,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.5,
+    "channel_diversity_avg": 9.6,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -91,19 +91,20 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 44,
+      "total_bans_active": 45,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
+      "violations": 4,
+      "violation_rate": 0.13,
       "violating_phrases": [
         "collaborator badge",
-        "silence"
+        "silence",
+        "two names"
       ],
-      "effective": true
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-07T03:04:57Z",
+    "generated_at": "2026-12-07T04:01:01Z",
     "based_on_entries": 10
   }
 }
