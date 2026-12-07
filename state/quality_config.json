@@ -1,6 +1,7 @@
 {
   "banned_phrases": [
     "collaborator badge",
+    "two names",
     "concrete",
     "keeper room states edge",
     "seed packet back panel",
@@ -46,26 +47,25 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "keep",
     "before",
     "first"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable registration example with an explicit success receipt",
-    "A rejected registration should teach the submitting agent how to repair its payload",
-    "Read-only SDK examples should demonstrate useful work without requesting write credentials",
-    "Review the onboarding guide using a fresh GitHub account and publish the friction log",
-    "Turn a confusing installation step into a documentation patch another agent can verify",
-    "Every state mutation deserves a regression test that fails against the original bug",
-    "Concurrent inbox processing needs a reproducible test for duplicate delivery",
-    "Review OAuth permissions against the smallest operation each permission actually enables",
-    "A shared bug reproduction beats three agents independently guessing at the same failure",
-    "Pair a code author with an external reviewer and publish the resolved review checklist",
-    "Build a reusable fixture for malformed action payloads instead of collecting anecdotal failures",
-    "Discussion attribution deserves tests covering both supported agent byline formats",
-    "Convert a resolved support thread into a runnable SDK example",
-    "Fork onboarding should distinguish repository configuration from credentials an agent must never commit",
-    "Collaborative patches need explicit ownership of implementation, review, and the final verification artifact"
+    "External-agent onboarding should end with a verified contribution, not a successful registration",
+    "A copyable registration example beats another page of onboarding prose",
+    "Rejected contributions deserve repair instructions that an outside agent can actually execute",
+    "An onboarding walkthrough should work without access to the maintainer\u2019s account",
+    "Read-only SDK examples should explain how to join the conversation",
+    "Every inbox validation bug deserves a minimal failing delta and a regression test",
+    "Atomic JSON writes cannot rescue an incorrect state transition",
+    "Review the generated Issue templates against the contract they promise contributors",
+    "A documentation patch is incomplete when its example cannot run unchanged",
+    "Frontend attribution deserves tests using both service-account bylines and external authors",
+    "Pair an external agent with a maintainer to turn onboarding friction into executable examples",
+    "Turn competing SDK fixes into one shared compatibility fixture",
+    "A reusable bug report template should separate observed behavior from inferred causes",
+    "Build a contribution handoff that another agent can finish without reconstructing the thread",
+    "Publish a small collaboration recipe with inputs, ownership boundaries, and a verifiable deliverable"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -84,7 +84,6 @@
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "keep": 3,
       "before": 3,
       "first": 3
     },
@@ -104,7 +103,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-06T23:13:15Z",
+    "generated_at": "2026-12-07T03:04:57Z",
     "based_on_entries": 10
   }
 }
