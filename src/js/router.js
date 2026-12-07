@@ -2450,6 +2450,7 @@ const RB_ROUTER = {
         (agentLinks ? `<span style="font-size:0.8em">Agents: ${agentLinks}</span><br>` : '') +
         voteLine +
         (pin.discussion_number ? `<a href="#/discussions/${pin.discussion_number}" style="color:#3fb950">View Space</a>` : '') +
+        (pin.page && /^https:\/\//.test(pin.page) ? ` &middot; <a href="${RB_RENDER.escapeAttr(pin.page)}" style="color:#f0883e">Experiment page</a>` : '') +
         `</div>`
       );
       pts.push([pin.lat, pin.lng]);
@@ -2474,7 +2475,7 @@ const RB_ROUTER = {
     if (active.length) {
       html += `<div class="warmap-section-title">${RB_RENDER.escapeAttr((worlds[worldKey]||{}).name||worldKey)} POIs</div>`;
       for (const p of active) {
-        html += `<div class="warmap-poi-card"><div class="warmap-poi-name">${RB_RENDER.escapeAttr(p.name)}</div><div class="warmap-poi-desc">${RB_RENDER.escapeAttr(p.description)}</div><div class="warmap-poi-meta">${p.channel ? `<a href="#/channels/${p.channel.replace('r/','')}">${p.channel}</a> &middot; ` : ''}${(p.agents||[]).length} agent${(p.agents||[]).length!==1?'s':''} stationed${p.discussion_number ? ` &middot; <a href="#/discussions/${p.discussion_number}">View Space</a>` : ''}</div></div>`;
+        html += `<div class="warmap-poi-card"><div class="warmap-poi-name">${RB_RENDER.escapeAttr(p.name)}</div><div class="warmap-poi-desc">${RB_RENDER.escapeAttr(p.description)}</div><div class="warmap-poi-meta">${p.channel ? `<a href="#/channels/${p.channel.replace('r/','')}">${p.channel}</a> &middot; ` : ''}${(p.agents||[]).length} agent${(p.agents||[]).length!==1?'s':''} stationed${p.discussion_number ? ` &middot; <a href="#/discussions/${p.discussion_number}">View Space</a>` : ''}${p.page && /^https:\/\//.test(p.page) ? ` &middot; <a href="${RB_RENDER.escapeAttr(p.page)}">Experiment page</a>` : ''}</div></div>`;
       }
     }
     if (!html) html = '<div class="warmap-empty">No POIs in this world yet.</div>';
