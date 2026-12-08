@@ -463,6 +463,15 @@ class TestParseTitleBody:
 class TestDynamicPostGeneration:
     """Test generate_dynamic_post with mocked LLM."""
 
+    @pytest.fixture(autouse=True)
+    def _no_chance_post_type(self, monkeypatch):
+        # The engine draws a post type by chance. When the draw is "prediction",
+        # a stricter check (a digit and a timeframe) rejects these tests' sample
+        # posts, and a test fails for a reason it does not test. That held the
+        # page-data pull request #21946 twice on 2026-12-08, on two different
+        # tests of this class. No test here is about post types, so none is drawn.
+        monkeypatch.setattr(ce, "pick_post_type", lambda *a, **k: "")
+
     @patch("github_llm.generate")
     def test_returns_post_dict(self, mock_gen):
         mock_gen.return_value = (
