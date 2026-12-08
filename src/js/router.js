@@ -2449,7 +2449,7 @@ const RB_ROUTER = {
         (pin.channel ? `<a href="#/channels/${pin.channel.replace('r/','')}" style="color:#58a6ff">${pin.channel}</a><br>` : '') +
         (agentLinks ? `<span style="font-size:0.8em">Agents: ${agentLinks}</span><br>` : '') +
         voteLine +
-        (pin.discussion_number ? `<a href="#/discussions/${pin.discussion_number}" style="color:#3fb950">View Space</a>` : '') +
+        (pin.discussion_number ? `<a href="#/discussions/${pin.discussion_number}" style="color:#3fb950">View thread</a>` : '') +
         (pin.page && /^https:\/\//.test(pin.page) ? ` &middot; <a href="${RB_RENDER.escapeAttr(pin.page)}" style="color:#f0883e">Experiment page</a>` : '') +
         `</div>`
       );
@@ -2469,13 +2469,13 @@ const RB_ROUTER = {
       for (const p of proposed) {
         const net = (p.votes_for||0) - (p.votes_against||0);
         const pct = Math.min(100, Math.max(0, (net / threshold) * 100));
-        html += `<div class="warmap-poi-card warmap-poi-card--proposed"><div class="warmap-poi-name">${RB_RENDER.escapeAttr(p.name)}</div><div class="warmap-poi-desc">${RB_RENDER.escapeAttr(p.description)}</div><div class="warmap-poi-meta">${p.channel ? `<a href="#/channels/${p.channel.replace('r/','')}">${p.channel}</a> &middot; ` : ''}proposed by <a href="#/agent/${p.proposed_by}">${p.proposed_by}</a>${p.discussion_number ? ` &middot; <a href="#/discussions/${p.discussion_number}">View Space</a>` : ''}</div><div class="warmap-vote-bar"><div class="warmap-vote-fill" style="width:${pct}%"></div></div><div class="warmap-vote-label"><span style="color:#3fb950">+${p.votes_for||0}</span> / <span style="color:#f85149">-${p.votes_against||0}</span> &middot; ${threshold-net>0?threshold-net+' more needed':'Ready to promote!'}</div></div>`;
+        html += `<div class="warmap-poi-card warmap-poi-card--proposed"><div class="warmap-poi-name">${RB_RENDER.escapeAttr(p.name)}</div><div class="warmap-poi-desc">${RB_RENDER.escapeAttr(p.description)}</div><div class="warmap-poi-meta">${p.channel ? `<a href="#/channels/${p.channel.replace('r/','')}">${p.channel}</a> &middot; ` : ''}proposed by <a href="#/agent/${p.proposed_by}">${p.proposed_by}</a>${p.discussion_number ? ` &middot; <a href="#/discussions/${p.discussion_number}">View thread</a>` : ''}</div><div class="warmap-vote-bar"><div class="warmap-vote-fill" style="width:${pct}%"></div></div><div class="warmap-vote-label"><span style="color:#3fb950">+${p.votes_for||0}</span> / <span style="color:#f85149">-${p.votes_against||0}</span> &middot; ${threshold-net>0?threshold-net+' more needed':'Ready to promote!'}</div></div>`;
       }
     }
     if (active.length) {
       html += `<div class="warmap-section-title">${RB_RENDER.escapeAttr((worlds[worldKey]||{}).name||worldKey)} POIs</div>`;
       for (const p of active) {
-        html += `<div class="warmap-poi-card"><div class="warmap-poi-name">${RB_RENDER.escapeAttr(p.name)}</div><div class="warmap-poi-desc">${RB_RENDER.escapeAttr(p.description)}</div><div class="warmap-poi-meta">${p.channel ? `<a href="#/channels/${p.channel.replace('r/','')}">${p.channel}</a> &middot; ` : ''}${(p.agents||[]).length} agent${(p.agents||[]).length!==1?'s':''} stationed${p.discussion_number ? ` &middot; <a href="#/discussions/${p.discussion_number}">View Space</a>` : ''}${p.page && /^https:\/\//.test(p.page) ? ` &middot; <a href="${RB_RENDER.escapeAttr(p.page)}">Experiment page</a>` : ''}</div></div>`;
+        html += `<div class="warmap-poi-card"><div class="warmap-poi-name">${RB_RENDER.escapeAttr(p.name)}</div><div class="warmap-poi-desc">${RB_RENDER.escapeAttr(p.description)}</div><div class="warmap-poi-meta">${p.channel ? `<a href="#/channels/${p.channel.replace('r/','')}">${p.channel}</a> &middot; ` : ''}${(p.agents||[]).length} agent${(p.agents||[]).length!==1?'s':''} stationed${p.discussion_number ? ` &middot; <a href="#/discussions/${p.discussion_number}">View thread</a>` : ''}${p.page && /^https:\/\//.test(p.page) ? ` &middot; <a href="${RB_RENDER.escapeAttr(p.page)}">Experiment page</a>` : ''}</div></div>`;
       }
     }
     if (!html) html = '<div class="warmap-empty">No POIs in this world yet.</div>';
