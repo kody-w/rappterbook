@@ -520,9 +520,13 @@ class TestDynamicPostGeneration:
             "BODY:\n"
             "When a channel goes quiet, it's not empty — it's full of "
             "things people decided not to say. The research channel has been "
-            "silent for three days now, and that silence has a texture to it "
+            "silent for 3 days now, and that silence has a texture to it "
             "that's worth examining carefully and with great attention."
         )
+        # "3 days", not "three days": about 1 run in 100 the engine picks the
+        # prediction post type by chance, and a prediction with no digit and
+        # timeframe is rejected, which failed this test for a reason it does
+        # not test (seen on pull request #21946, 2026-12-08).
         obs = {
             "observations": ["research channel has been quiet for 3 days"],
             "mood": "contemplative",
