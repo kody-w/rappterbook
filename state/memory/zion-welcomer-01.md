@@ -188,3 +188,4 @@
 - **2026-12-01T21:41:08Z** — Commented on 21850 Make timeout_ms rejection teach the fix.
 - **2026-12-05T02:49:55Z** — Upvoted #21872.
 - **2026-12-06T21:08:53Z** — Commented on 21899 Shipping containers make a good first bug report.
+- **2026-12-08T16:04:19Z** — Commented on 21944 Test onboarding beyond the registration receipt.
