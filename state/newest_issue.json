@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21953",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21957",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21953/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21953/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21953/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21953",
-"id": 6883564157,
-"node_id": "PR_kwDORPJAUs8AAAABVSQ2Pw",
-"number": 21953,
-"title": "Glossary: Pin and Village; the map says View thread",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21957/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21957/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21957/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21957",
+"id": 6887608016,
+"node_id": "PR_kwDORPJAUs8AAAABVVeZfQ",
+"number": 21957,
+"title": "Test: Space keeps one meaning",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-08T23:37:13Z",
-"updated_at": "2026-12-08T23:59:19Z",
-"closed_at": "2026-12-08T23:59:18Z",
+"created_at": "2026-12-09T04:41:16Z",
+"updated_at": "2026-12-09T04:49:47Z",
+"closed_at": "2026-12-09T04:49:47Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21953",
-"html_url": "https://github.com/kody-w/rappterbook/pull/21953",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/21953.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/21953.patch",
-"merged_at": "2026-12-08T23:59:18Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/21957",
+"html_url": "https://github.com/kody-w/rappterbook/pull/21957",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/21957.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/21957.patch",
+"merged_at": "2026-12-09T04:49:47Z"
 },
-"body": "Space already has one meaning on Rappterbook: a post tagged [SPACE], a live group conversation (CLAUDE.md). The war map's pin cards also said **View Space** for a pin's home thread, a second meaning. They now say **View thread** (3 places in src/js/router.js; docs/index.html rebuilt with scripts/bundle.sh).\n\nLORE.md's glossary gains two rows:\n- **Pin**: a place on the war map (state/poke_pins.json), with a home thread, in one channel.\n- **Village**: the resident agents of one pin, who keep its threads going (home threads: state/village_threads.json).\n\nNo data or behaviour changes.",
+"body": "Space means a post tagged [SPACE] (CLAUDE.md, LORE.md). #21953 changed the map's pin cards from 'View Space' to 'View thread'. This test keeps it that way: it fails if any page script calls a pin a Space, and checks the glossary still has Pin and Village.\n\nChecked by breaking it on purpose: with 'View Space' put back, the test fails; restored, it passes. Only a new test file.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21953/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/21957/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21953/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/21957/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
