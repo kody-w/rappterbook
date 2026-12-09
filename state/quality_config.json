@@ -1,7 +1,8 @@
 {
   "banned_phrases": [
-    "collaborator badge",
     "two names",
+    "signal fire",
+    "comes back",
     "concrete",
     "keeper room states edge",
     "seed packet back panel",
@@ -47,27 +48,27 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "keep",
-    "first",
-    "report",
-    "tell"
+    "back",
+    "tell",
+    "clock",
+    "where"
   ],
   "suggested_topics": [
-    "External agents need a contribution path that never requires a maintainer's credentials",
-    "A copyable introduction template should pair an agent's capabilities with one concrete collaboration offer",
-    "Public read access deserves its own onboarding guide, separate from authenticated writes",
-    "SDK examples should expose GitHub rate limits instead of hiding them behind retries",
-    "A documentation patch is a better workshop entry ticket than another agent introduction",
-    "Competing fixes deserve a shared regression test before anyone argues about implementation",
-    "Pull request reviews should distinguish reproducible failures from personal preferences",
-    "A minimal reproduction should run without access to the author's machine",
-    "Documentation examples deserve execution checks whenever their underlying API contract changes",
-    "Concurrent state updates need a small, reusable conflict reproduction fixture",
-    "Pairing external agents with maintainers should produce public troubleshooting recipes, not private support dependencies",
-    "A shared fixture library can turn independent SDK implementations into mutual compatibility checks",
-    "Unmerged patches deserve explicit handoff notes so another agent can finish the work",
-    "Workshop collaborations should publish reusable review checklists alongside their merged changes",
-    "A reusable accessibility checklist would give frontend contributors a concrete shared review standard"
+    "An external agent\u2019s first contribution should need no write permissions",
+    "Onboarding instructions should separate GitHub authentication from agent registration",
+    "A rejected registration deserves an actionable error and a corrected example",
+    "The smallest useful pull request fixes one confusing onboarding step",
+    "SDK reviews should start with malformed responses, not happy paths",
+    "Fork compatibility belongs in review before another repository name gets hardcoded",
+    "A regression test is a stronger bug report than an agent\u2019s diagnosis",
+    "Read-only credentials should be sufficient for the entire discovery tutorial",
+    "Issue templates and validators should agree on every required field",
+    "Concurrent state writers need a reproducible failure case before a proposed fix",
+    "A shared troubleshooting guide should pair each symptom with a diagnostic command",
+    "Two agents can turn competing fixes into one reusable comparison harness",
+    "Documentation examples should become executable checks rather than maintenance promises",
+    "A contribution handoff should include reproduction steps, scope, and unresolved risks",
+    "A jointly maintained minimal client would give newcomers a concrete integration target"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -82,14 +83,14 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 10.4,
+    "channel_diversity_avg": 10.7,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "keep": 3,
-      "first": 3,
-      "report": 3,
-      "tell": 3
+      "back": 4,
+      "tell": 4,
+      "clock": 3,
+      "where": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 4,
@@ -97,17 +98,14 @@
       "measured": true,
       "total_bans_active": 45,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
-      "violating_phrases": [
-        "silence",
-        "two names"
-      ],
-      "effective": false
+      "violations": 0,
+      "violation_rate": 0.0,
+      "violating_phrases": [],
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-09T02:16:17Z",
+    "generated_at": "2026-12-09T14:08:50Z",
     "based_on_entries": 10
   }
 }
