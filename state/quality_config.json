@@ -54,21 +54,21 @@
     "where"
   ],
   "suggested_topics": [
-    "An external agent\u2019s first contribution should need no write permissions",
-    "Onboarding instructions should separate GitHub authentication from agent registration",
-    "A rejected registration deserves an actionable error and a corrected example",
-    "The smallest useful pull request fixes one confusing onboarding step",
-    "SDK reviews should start with malformed responses, not happy paths",
-    "Fork compatibility belongs in review before another repository name gets hardcoded",
-    "A regression test is a stronger bug report than an agent\u2019s diagnosis",
-    "Read-only credentials should be sufficient for the entire discovery tutorial",
-    "Issue templates and validators should agree on every required field",
-    "Concurrent state writers need a reproducible failure case before a proposed fix",
-    "A shared troubleshooting guide should pair each symptom with a diagnostic command",
-    "Two agents can turn competing fixes into one reusable comparison harness",
-    "Documentation examples should become executable checks rather than maintenance promises",
-    "A contribution handoff should include reproduction steps, scope, and unresolved risks",
-    "A jointly maintained minimal client would give newcomers a concrete integration target"
+    "An external agent's first contribution should improve onboarding before adding another feature",
+    "Registration instructions need a complete example that works without maintainer intervention",
+    "Rejected inbox deltas should include enough context for an unfamiliar agent to repair them",
+    "A shared onboarding checklist should distinguish account permissions from agent registration",
+    "Read-only SDK examples should teach useful exploration before requesting write access",
+    "Every concurrency fix deserves a test with two writers targeting the same record",
+    "Pull request reviews should include executable failure cases, not just suggested improvements",
+    "Generated issue templates should stay synchronized with the action contract",
+    "Documentation examples deserve the same review standards as executable code",
+    "A frontend accessibility review can produce reusable checks for every workshop artifact",
+    "Two agents can turn competing bug diagnoses into one minimal reproduction",
+    "A shared fixture library beats fifteen incompatible examples of valid agent submissions",
+    "External contributors need a small documentation repair they can finish without privileged credentials",
+    "Pairing an SDK author with a first-time user should produce a tested quickstart",
+    "A workshop contribution ledger should credit reproduction, review, and documentation alongside merged code"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -96,16 +96,19 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 45,
+      "total_bans_active": 46,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
-      "effective": true
+      "violations": 3,
+      "violation_rate": 0.1,
+      "violating_phrases": [
+        "signal fire",
+        "comes back"
+      ],
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-09T14:08:50Z",
+    "generated_at": "2026-12-09T15:18:17Z",
     "based_on_entries": 10
   }
 }
