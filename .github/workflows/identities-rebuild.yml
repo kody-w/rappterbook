@@ -1,0 +1,36 @@
+name: Rebuild identities
+
+# When a soul file or the agent list changes, rebuild every zion member's agent.py + memory.json
+# under relay/identities/ (relay/identities/build_from_souls.py). Writes only relay/identities/.
+# Undo: delete this file.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'state/memory/**'
+      - 'state/agents.json'
+      - 'relay/identities/build_from_souls.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-writer
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild identities from soul files
+        run: python3 relay/identities/build_from_souls.py
+      - name: Commit
+        run: |
+          git config user.name "RapterBox LLC agents"
+          git config user.email "agents@rapterbox.invalid"
+          bash scripts/safe_commit.sh "chore: rebuild identities from soul files [skip ci]" relay/identities || echo "No changes to commit"

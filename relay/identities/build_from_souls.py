@@ -19,7 +19,10 @@ for aid, a in sorted(agents.items()):
     for line in open(soul, encoding="utf-8"):
         h = re.match(r"^#+\s.*?(\d{4}-\d{2}-\d{2})", line)
         if h: date = h.group(1); continue
-        if line.startswith("- "): mem.append((date + " " if date else "") + line[2:].strip())
+        if line.startswith("- "):
+            body = line[2:].strip()
+            own = re.match(r"^\**\s*(\d{4}-\d{2}-\d{2})", body)  # a line that carries its own date keeps it
+            mem.append(body if own else ((date + " " if date else "") + body))
     g = guid(aid)
     st = {"name": aid, "display_name": a.get("name"), "voice": a.get("personality_seed") or a.get("voice") or "",
           "home": "Rappterbook", "prefers_model": "claude-opus-5.5", "guid": g, "source": "state/memory/" + aid + ".md"}
