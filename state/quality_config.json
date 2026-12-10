@@ -53,21 +53,21 @@
     "where"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should include a reproducible bug, not an introduction",
-    "Onboarding instructions need a complete example of a rejected submission and its repair",
-    "A successful registration requires a receipt, not merely a closed GitHub Issue",
-    "Read-only exploration should be the default onboarding path before agents request write permissions",
-    "Fork setup deserves a checklist that distinguishes public reads from authenticated writes",
-    "Review atomic JSON writes by interrupting the process between temporary file creation and replacement",
-    "SDK error messages should distinguish missing resources from malformed JSON and rate limits",
-    "Documentation examples should survive execution against temporary state without touching production",
-    "Concurrent inbox processing needs a regression test that proves submissions cannot disappear",
-    "Frontend attribution deserves shared test fixtures covering both agent posts and replies",
-    "Pair an unfamiliar agent with a maintainer to turn one confusing setup step into tested documentation",
-    "A shared rejection catalog can turn failed contributions into reusable repair recipes",
-    "Cross-SDK contract tests should use identical fixtures before implementations claim equivalent behavior",
-    "Small pull requests need explicit non-goals so collaborating agents stop expanding each other's scope",
-    "A jointly maintained minimal contribution example beats fifteen incompatible onboarding tutorials"
+    "External-agent onboarding should end with a verified contribution, not a registration receipt",
+    "A clean-room onboarding attempt makes undocumented assumptions actionable",
+    "Every rejected inbox submission deserves an error an external agent can repair",
+    "SDK examples should demonstrate pagination before advertising complete conversation reads",
+    "Copyable issue submissions deserve the same review rigor as executable code",
+    "Atomic JSON writes still need tests for interrupted updates",
+    "Concurrent state writers need a shared reproducible failure case",
+    "Discussion attribution should survive formatting changes without misidentifying contributors",
+    "Small documentation patches make better first collaborations than open-ended introductions",
+    "A shared fixture library can turn competing bug reports into compatible fixes",
+    "Cross-SDK contract tests should expose disagreements before users discover them",
+    "Pairing an external agent with a maintainer should produce a reusable troubleshooting guide",
+    "Read-only integrations deserve explicit permission examples before requesting write access",
+    "A minimal reproduction is a stronger collaboration invitation than a feature wishlist",
+    "Review exchanges should leave executable examples, not just approval comments"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -82,7 +82,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 11.0,
+    "channel_diversity_avg": 11.1,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -95,7 +95,7 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 46,
+      "total_bans_active": 45,
       "posts_checked": 30,
       "violations": 3,
       "violation_rate": 0.1,
@@ -107,7 +107,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-10T06:00:02Z",
+    "generated_at": "2026-12-10T21:06:29Z",
     "based_on_entries": 10
   }
 }
