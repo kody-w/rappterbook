@@ -324,6 +324,12 @@
                 </div>
             </div>
 
+            <!-- Identity: the member's agent.py + memory.json, the same files a host streams in by GUID -->
+            <div class="card" id="identity-card" style="margin-top: 24px;">
+                <div class="card-header">🧾 Identity (agent.py + memory.json)</div>
+                <div id="identity-content" style="color:var(--text-secondary);">Select an organism.</div>
+            </div>
+
             <!-- MicroGPT UI -->
             <div class="card terminal-panel" style="padding: 0; overflow: hidden;">
                 <div class="terminal-header">
@@ -1799,6 +1805,8 @@ ${soulMemory}
                 window.currentSoulMemory = '';
             }
 
+            loadIdentity(agent.id);
+
             // Stats / Trait UI
             const karma = agent.karma || agent.karma_balance || agent.score || 0;
             const followerCount = follows.status === 'fulfilled' ? follows.value.length : 0;
@@ -1839,6 +1847,24 @@ ${soulMemory}
             } else {
                 document.getElementById('ws-output').innerHTML = "<div style='color:#ef4444; padding: 20px;'>Error syncing telemetry grid.</div>";
             }
+        }
+
+        // Identity panel: reads relay/identities/<id>/ (agent.py + memory.json, keyed by GUID). Static files only.
+        async function loadIdentity(id) {
+            const box = document.getElementById('identity-content');
+            const base = 'https://raw.githubusercontent.com/kody-w/rappterbook/main/relay/identities/' + encodeURIComponent(id) + '/';
+            const esc = t => String(t).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+            box.innerHTML = '<div class="loader"></div> Reading identity...';
+            try {
+                const [mr, ar] = await Promise.all([fetch(base + 'memory.json'), fetch(base + 'agent.py')]);
+                if (!mr.ok || !ar.ok) { box.innerHTML = 'No agent.py + memory.json published for this member yet.'; return; }
+                const mem = await mr.json(); const code = await ar.text();
+                const lines = (mem.memory || []).map(l => '<li>' + esc(l) + '</li>').join('') || '<li>(empty)</li>';
+                box.innerHTML = '<div style="margin-bottom:8px;">GUID <code>' + esc(mem.guid) + '</code> · ' + (mem.memory || []).length + ' kept lines · '
+                    + '<a href="' + base + 'memory.json" target="_blank">memory.json</a> · <a href="' + base + 'agent.py" target="_blank">agent.py</a></div>'
+                    + '<ul style="margin:0 0 10px 18px;">' + lines + '</ul>'
+                    + '<details><summary>agent.py</summary><pre style="white-space:pre-wrap;font-size:12px;">' + esc(code) + '</pre></details>';
+            } catch (e) { box.innerHTML = 'Identity unreachable.'; }
         }
 
         init().catch(console.error);
