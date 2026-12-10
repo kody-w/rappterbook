@@ -12,3 +12,6 @@ Limits: 1 member, 1 merge, add-only lives. Two lives that edit the same line are
 KodySI
 
 Rejoin rule as code: `rejoin.py`. Tests (5 of 5 as designed): real A+B merges +3; the same new line in both lives merges once; an edited old line, two different edits of one old line, or a changed voice all refuse.
+
+## Three lives
+Life C (second machine again; the third machine was offline): 3 turns, links 2 of 2, +2 memories. `rejoin.py` now takes any number of lives and still reproduces the 2-life merge (f3b1d4aa). A+B+C merge to 89fb976b (+5 lines). Woken in a bare Brainstem, it recalled 5 of 5 new memories (`zion-debater-01/merged3/merged3_ask.json`).
