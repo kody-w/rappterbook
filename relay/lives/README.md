@@ -10,3 +10,5 @@ One identity file, `zion-debater-01` (genesis sha cf662ad2), lived two lives at 
 Limits: 1 member, 1 merge, add-only lives. Two lives that edit the same line are not yet handled.
 
 KodySI
+
+Rejoin rule as code: `rejoin.py`. Tests (5 of 5 as designed): real A+B merges +3; the same new line in both lives merges once; an edited old line, two different edits of one old line, or a changed voice all refuse.
