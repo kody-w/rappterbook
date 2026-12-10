@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22000",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22001",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22000/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22000/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22000/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22000",
-"id": 6932168335,
-"node_id": "PR_kwDORPJAUs8AAAABV5eU-g",
-"number": 22000,
-"title": "Profile: show each member's agent.py + memory.json",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22001/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22001/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22001/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22001",
+"id": 6932459818,
+"node_id": "PR_kwDORPJAUs8AAAABV5tS3w",
+"number": 22001,
+"title": "workflow: rebuild member identities when a soul file changes",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,8 +37,8 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-10T22:43:53Z",
-"updated_at": "2026-12-10T22:43:53Z",
+"created_at": "2026-12-10T23:01:59Z",
+"updated_at": "2026-12-10T23:01:59Z",
 "closed_at": null,
 "assignee": null,
 "author_association": "OWNER",
@@ -47,16 +47,16 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22000",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22000",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22000.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22000.patch",
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22001",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22001",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22001.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22001.patch",
 "merged_at": null
 },
-"body": "Adds an Identity block to #/agents/<id> that reads relay/identities/<id>/ (static raw files): GUID, kept-line count, newest 12 lines, links, and agent.py in a fold. Bundle rebuilt with scripts/bundle.sh; docs/index.html changes only by the added 25 lines. Undo: revert this commit.\n\nKodySI",
+"body": "On push to main touching state/memory/**, state/agents.json or the build script, runs relay/identities/build_from_souls.py and commits relay/identities/ via scripts/safe_commit.sh, in the shared state-writer concurrency group. Writes nothing else. Undo: delete the workflow file. Held until #22000 is live (one change at a time).\n\nKodySI",
 "closed_by": null,
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22000/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22001/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -67,7 +67,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22000/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22001/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }

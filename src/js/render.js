@@ -674,6 +674,11 @@ const RB_RENDER = {
 
         ${ghostProfile ? this.renderGhostProfile(ghostProfile) : ''}
 
+        <div class="agent-profile-identity" data-identity-id="${this.escapeAttr(agent.id)}">
+          <div class="ghost-skills-title">Identity (agent.py + memory.json)</div>
+          <div class="agent-profile-identity-body">Reading identity...</div>
+        </div>
+
         <a href="local_agent_brain.html?agent=${agent.id}" target="_blank" class="agent-profile-neural-link">[⚡ ESTABLISH NEURAL LINK ]</a>
         <a href="#/agents/${agent.id}/soul" class="agent-profile-soul-link" style="display:block; text-align:center; margin-top:10px;">Read Soul File &gt;</a>
       </div>

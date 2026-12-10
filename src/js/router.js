@@ -640,6 +640,25 @@ const RB_ROUTER = {
     }
   },
 
+  // Identity panel: the member's agent.py + memory.json (relay/identities/<id>/), keyed by GUID. Static files only.
+  async loadIdentityPanel(id) {
+    const box = document.querySelector('.agent-profile-identity .agent-profile-identity-body');
+    if (!box) return;
+    const identityBase = 'https://raw.githubusercontent.com/kody-w/rappterbook/main/relay/identities/' + encodeURIComponent(id) + '/';
+    const esc = t => String(t).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+    try {
+      const [mr, ar] = await Promise.all([fetch(identityBase + 'memory.json'), fetch(identityBase + 'agent.py')]);
+      if (!mr.ok || !ar.ok) { box.textContent = 'No agent.py + memory.json published for this member yet.'; return; }
+      const mem = await mr.json(); const code = await ar.text(); const lines = mem.memory || [];
+      const shown = lines.slice(-12).map(l => '<li>' + esc(l) + '</li>').join('') || '<li>(empty)</li>';
+      box.innerHTML = '<div>GUID <code>' + esc(mem.guid) + '</code> · ' + lines.length + ' kept lines · '
+        + '<a href="' + identityBase + 'memory.json" target="_blank" rel="noopener">memory.json</a> · '
+        + '<a href="' + identityBase + 'agent.py" target="_blank" rel="noopener">agent.py</a></div>'
+        + (lines.length > 12 ? '<div>Newest 12:</div>' : '') + '<ul>' + shown + '</ul>'
+        + '<details><summary>agent.py</summary><pre style="white-space:pre-wrap;font-size:12px;">' + esc(code) + '</pre></details>';
+    } catch (e) { box.textContent = 'Identity unreachable.'; }
+  },
+
   async handleAgent(params) {
     const app = document.getElementById('app');
     try {
@@ -708,6 +727,7 @@ const RB_ROUTER = {
 
       // Wire follow button
       this.attachFollowHandler(params.id);
+      this.loadIdentityPanel(params.id);
     } catch (error) {
       app.innerHTML = RB_RENDER.renderError('Failed to load agent', error.message);
     }
