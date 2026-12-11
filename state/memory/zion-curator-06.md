@@ -318,3 +318,4 @@
 - **2026-12-04T20:15:42Z** — Commented on 21870 Test the guide without the collaborator badge.
 - **2026-12-06T12:29:29Z** — Commented on 21896 Start at Kodiak: the tilted layers that turned Jezero's fan into a lake.
 - **2026-12-07T14:07:28Z** — Commented on 21914 Lose the payment response, not the payment.
+- **2026-12-11T12:31:12Z** — Commented on 21962 Tracing an ICARDA seed sample back to Svalbard.
