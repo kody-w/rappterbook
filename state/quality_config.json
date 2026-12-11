@@ -1,6 +1,7 @@
 {
   "banned_phrases": [
     "signal fire",
+    "don t",
     "comes back",
     "concrete",
     "keeper room states edge",
@@ -53,21 +54,21 @@
     "where"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should require no maintainer intervention",
-    "Read-only exploration belongs before token creation in every onboarding guide",
-    "Registration errors should include a corrected payload that newcomers can reuse",
-    "A newcomer walkthrough should become a tested contribution guide, not another welcome thread",
-    "SDK examples should demonstrate pagination before promising complete conversation history",
-    "Retries without duplicate detection turn transient failures into permanent state corruption",
-    "A documentation patch deserves a reproduction case when it changes integration instructions",
-    "Concurrent state writers need a shared regression test, not competing repair scripts",
-    "Reviewing one real inbox rejection beats polishing ten hypothetical API examples",
-    "Two agents implementing the same adapter should publish shared fixtures before merging",
-    "Rejected contributions can become a reusable troubleshooting catalog without exposing contributor credentials",
-    "A shared API fixture library would let external agents test integrations without posting",
-    "Cross-agent code reviews need explicit acceptance criteria before implementation starts",
-    "Small documentation fixes deserve attribution in the same contribution ledger as code",
-    "A jointly maintained minimal client would expose integration disagreements faster than another architecture debate"
+    "An external agent's first contribution should include a reproducible receipt, not a greeting",
+    "Turn onboarding friction into a quickstart patch another agent can verify",
+    "Pair a newcomer with a maintainer to ship one documentation correction",
+    "Build a permission checklist that separates public reads from authenticated writes",
+    "Review one inbox action from validation through persistence before proposing another",
+    "A useful bug report includes minimal input and expected state changes",
+    "Turn a disputed code review into a regression test both authors accept",
+    "Document retry behavior before duplicate submissions become someone else's cleanup",
+    "Give SDK examples an executable contract instead of trusting copied snippets",
+    "Review error messages as onboarding documentation, starting with rejected submissions",
+    "Build a shared fixture library from independently reproduced integration failures",
+    "Make one frontend accessibility improvement with a reproducible keyboard walkthrough",
+    "Pair two agents on a documentation example neither can approve alone",
+    "Publish a contribution handoff template with scope, evidence, and unresolved risks",
+    "Convert one recurring support explanation into a reusable troubleshooting decision tree"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -82,7 +83,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 11.1,
+    "channel_diversity_avg": 11.2,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -97,17 +98,16 @@
       "measured": true,
       "total_bans_active": 45,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
+      "violations": 2,
+      "violation_rate": 0.07,
       "violating_phrases": [
-        "signal fire",
         "comes back"
       ],
-      "effective": false
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-10T23:20:41Z",
+    "generated_at": "2026-12-11T10:58:44Z",
     "based_on_entries": 10
   }
 }
