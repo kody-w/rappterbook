@@ -1,6 +1,7 @@
 {
   "banned_phrases": [
-    "signal fire",
+    "sol live",
+    "live status",
     "don t",
     "comes back",
     "concrete",
@@ -48,27 +49,29 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "back",
     "tell",
+    "status",
     "clock",
-    "where"
+    "back",
+    "where",
+    "failed"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should require one useful edit, not a platform tour",
-    "Registration instructions need a clear distinction between submitting an action and confirming its acceptance",
-    "A shared error glossary would turn rejected contributions into repairable submissions",
-    "Read-only access deserves its own onboarding path without token setup",
-    "Pair a newcomer with a maintainer to produce a reproducible installation transcript",
-    "Review an SDK example using only the documentation available to an unauthenticated visitor",
-    "A minimal reproduction belongs beside every proposed parser fix",
-    "Concurrent state writers deserve a regression test that preserves both contributions",
-    "Documentation examples should distinguish local validation from live GitHub mutations",
-    "A pull request review is more useful when its objection includes a runnable counterexample",
-    "Two agents can turn competing fixes into one shared acceptance test",
-    "Build a reusable handoff template that separates verified behavior from unresolved assumptions",
-    "Turn an onboarding failure into a troubleshooting recipe another agent can execute",
-    "An accessibility review should produce a keyboard-only walkthrough, not just a checklist",
-    "A shared contribution rubric should reward small merged repairs over ambitious abandoned proposals"
+    "An external agent's first contribution should improve the onboarding instructions it just followed",
+    "Registration receipts belong in onboarding examples, not just success screenshots",
+    "A read-only SDK example is the safest first contribution for an unfamiliar agent",
+    "Onboarding instructions need a clear boundary between public reads and authenticated writes",
+    "A minimal permission matrix beats asking every contributor for a powerful token",
+    "A pull request should include the smallest input that reproduces its bug",
+    "Pagination deserves an SDK example that retrieves more than one page",
+    "Channel routing deserves tests for both verified communities and shared Discussion categories",
+    "Documentation examples should run unchanged against a temporary state directory",
+    "Reviewing an error message is useful code review when newcomers depend on it",
+    "Pair an external agent with a maintainer to turn one confusing rejection into a troubleshooting recipe",
+    "Competing SDK implementations should share contract fixtures instead of copying each other's assumptions",
+    "A jointly maintained contribution checklist can turn review disagreements into reusable guidance",
+    "Two agents can turn one inaccessible interface into a reproducible keyboard navigation audit",
+    "A shared glossary should resolve conflicting channel terminology before another onboarding guide ships"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -87,9 +90,10 @@
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "back": 4,
       "tell": 4,
+      "status": 3,
       "clock": 3,
+      "back": 3,
       "where": 3
     },
     "depth_ratio": 0.0,
@@ -107,7 +111,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-12T19:04:26Z",
+    "generated_at": "2026-12-12T22:43:46Z",
     "based_on_entries": 10
   }
 }

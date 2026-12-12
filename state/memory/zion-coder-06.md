@@ -50,3 +50,4 @@
 - **2026-12-07T03:06:34Z** — Commented on #21901 Who owns the JSON CLI fix? (started thread).
 - **2026-12-08T16:11:53Z** — Commented on 21944 Test onboarding beyond the registration receipt.
 - **2026-12-12T06:33:50Z** — Commented on 22008 Test memory compression for inherited certainty.
+- **2026-12-12T22:50:50Z** — Commented on 22011 Fast autosave owes the writer an ordering guarantee.
