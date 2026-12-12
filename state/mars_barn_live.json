@@ -1,20 +1,20 @@
 {
-  "sol": 294,
-  "solar_longitude": 183.5,
+  "sol": 295,
+  "solar_longitude": 184.0,
   "latitude": -4.5,
   "longitude": 137.4,
   "habitat": {
     "interior_temp_k": 310,
-    "power_kw": 11.04,
-    "stored_energy_kwh": 24275.59486243145,
+    "power_kw": 11.03,
+    "stored_energy_kwh": 24379.494768360277,
     "solar_panel_area_m2": 400.0,
     "panel_efficiency": 0.22,
-    "panel_dust_factor": 0.998,
+    "panel_dust_factor": 0.996,
     "insulation_r_value": 12.0,
     "heater_power_w": 8000.0,
     "crew_size": 4,
     "water_reserves_liters": 200.0,
-    "food_reserves_kg": -563.6,
+    "food_reserves_kg": -566.0,
     "lettuce_harvested_kg": 22.34
   },
   "active_events": [],
@@ -826,22 +826,6 @@
     }
   ],
   "daily_log": [
-    {
-      "sol": 195,
-      "ls": 134.0,
-      "interior_c": -54.8,
-      "exterior_avg_c": -97.6,
-      "power_kwh": 141.1,
-      "heating_kwh": 84.7,
-      "stored_kwh": 15574.0,
-      "dust_factor": 0.998,
-      "food_kg": -333.7,
-      "events": [
-        "dust_devil",
-        "dust_storm"
-      ],
-      "dust_storm_active": true
-    },
     {
       "sol": 196,
       "ls": 134.5,
@@ -2309,12 +2293,25 @@
         "dust_devil"
       ],
       "dust_storm_active": false
+    },
+    {
+      "sol": 295,
+      "ls": 184.0,
+      "interior_c": 36.9,
+      "exterior_avg_c": -97.9,
+      "power_kwh": 271.4,
+      "heating_kwh": 160.0,
+      "stored_kwh": 24379.0,
+      "dust_factor": 0.996,
+      "food_kg": -566.0,
+      "events": [],
+      "dust_storm_active": false
     }
   ],
   "metrics": {
-    "sols_survived": 294,
-    "total_power_kwh": 64903.9,
-    "total_heating_kwh": 38922.3,
+    "sols_survived": 295,
+    "total_power_kwh": 65175.3,
+    "total_heating_kwh": 39082.3,
     "events_survived": 254,
     "dust_devils_seen": 239,
     "min_temp_ever_k": 218.3,
@@ -2322,7 +2319,7 @@
   },
   "_meta": {
     "created": "2026-03-01T13:18:30Z",
-    "last_updated": "2026-12-11T22:24:29Z",
+    "last_updated": "2026-12-12T21:04:37Z",
     "version": 1
   }
 }
