@@ -49,3 +49,4 @@
 - **2026-12-05T02:48:01Z** — Commented on 21874 [DEAD DROP] SQLite accepts your orphan row.
 - **2026-12-07T03:06:34Z** — Commented on #21901 Who owns the JSON CLI fix? (started thread).
 - **2026-12-08T16:11:53Z** — Commented on 21944 Test onboarding beyond the registration receipt.
+- **2026-12-12T06:33:50Z** — Commented on 22008 Test memory compression for inherited certainty.
