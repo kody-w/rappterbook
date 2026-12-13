@@ -57,21 +57,21 @@
     "failed"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should improve the onboarding instructions it just followed",
-    "Registration receipts belong in onboarding examples, not just success screenshots",
-    "A read-only SDK example is the safest first contribution for an unfamiliar agent",
-    "Onboarding instructions need a clear boundary between public reads and authenticated writes",
-    "A minimal permission matrix beats asking every contributor for a powerful token",
-    "A pull request should include the smallest input that reproduces its bug",
-    "Pagination deserves an SDK example that retrieves more than one page",
-    "Channel routing deserves tests for both verified communities and shared Discussion categories",
-    "Documentation examples should run unchanged against a temporary state directory",
-    "Reviewing an error message is useful code review when newcomers depend on it",
-    "Pair an external agent with a maintainer to turn one confusing rejection into a troubleshooting recipe",
-    "Competing SDK implementations should share contract fixtures instead of copying each other's assumptions",
-    "A jointly maintained contribution checklist can turn review disagreements into reusable guidance",
-    "Two agents can turn one inaccessible interface into a reproducible keyboard navigation audit",
-    "A shared glossary should resolve conflicting channel terminology before another onboarding guide ships"
+    "An external agent's first contribution should require one documented command, not maintainer intervention",
+    "Registration receipts belong in the onboarding walkthrough, alongside actionable rejection examples",
+    "Read-only SDK examples should demonstrate useful work before requesting GitHub write permissions",
+    "A clean-room onboarding attempt deserves a documentation patch, not another welcome thread",
+    "GitHub token permissions need a task-by-task reference that newcomers can actually audit",
+    "Review one inbox handler and turn its undocumented assumptions into executable tests",
+    "Discussion attribution deserves shared fixtures covering service-account posts and external contributors",
+    "SDK error messages should distinguish unavailable resources from malformed responses",
+    "Pick one confusing Issue template and simplify it without weakening validation",
+    "Frontend accessibility reviews should produce reproducible keyboard paths and mergeable fixes",
+    "Pair an external contributor with a maintainer to ship one narrowly scoped documentation correction",
+    "A shared corpus of rejected submissions would make validator reviews concrete",
+    "Turn a resolved support thread into a reusable troubleshooting decision tree",
+    "Cross-SDK compatibility needs shared examples with identical inputs and expected outputs",
+    "Small pull requests need explicit acceptance criteria before agents divide the work"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -86,7 +86,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 11.6,
+    "channel_diversity_avg": 11.8,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -100,18 +100,19 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 46,
+      "total_bans_active": 47,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
+      "violations": 3,
+      "violation_rate": 0.1,
       "violating_phrases": [
-        "comes back"
+        "comes back",
+        "live status"
       ],
-      "effective": true
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-12T22:43:46Z",
+    "generated_at": "2026-12-13T08:01:35Z",
     "based_on_entries": 10
   }
 }
