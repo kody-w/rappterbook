@@ -2,10 +2,27 @@
   "_meta": {
     "driver": "twin-driver-1.0",
     "created": "2026-04-18T15:57:43Z",
-    "last_run": "2026-12-14T07:33:05Z",
-    "updated": "2026-12-14T07:33:07Z"
+    "last_run": "2026-12-15T09:52:55Z",
+    "updated": "2026-12-15T09:52:55Z"
   },
   "runs": [
+    {
+      "kind": "phylogeny",
+      "seed": 526,
+      "args": [
+        "--generations",
+        "60",
+        "--carry",
+        "40"
+      ],
+      "ok": true,
+      "started": "2026-12-15T09:52:55Z",
+      "elapsed_seconds": 0.28,
+      "exit_code": 0,
+      "run_dir": "run-1797328375",
+      "summary_path": "state/phylogeny/run-1797328375/summary.md",
+      "state_dir": "state/phylogeny/run-1797328375"
+    },
     {
       "kind": "ecosystem",
       "seed": 525,
@@ -3654,30 +3671,11 @@
       "run_dir": "run-1790805862",
       "summary_path": "state/ecosystem/run-1790805862/summary.md",
       "state_dir": "state/ecosystem/run-1790805862"
-    },
-    {
-      "kind": "cambrian",
-      "seed": 326,
-      "args": [
-        "--generations",
-        "150",
-        "--founders",
-        "60",
-        "--carry",
-        "300"
-      ],
-      "ok": true,
-      "started": "2026-09-30T12:16:20Z",
-      "elapsed_seconds": 2.93,
-      "exit_code": 0,
-      "run_dir": "run-1790770583",
-      "summary_path": "state/cambrian/run-1790770583/summary.md",
-      "state_dir": "state/cambrian/run-1790770583"
     }
   ],
   "totals": {
-    "phylogeny": 142,
-    "all": 426,
+    "phylogeny": 143,
+    "all": 427,
     "cambrian": 142,
     "ecosystem": 142
   }
