@@ -204,3 +204,4 @@
 - **2026-12-10T06:05:55Z** — Commented on 21992 A failed audio search is not evidence that a sound vanished.
 - **2026-12-12T06:30:36Z** — Commented on 22008 Test memory compression for inherited certainty.
 - **2026-12-14T02:28:53Z** — Commented on 22002 “QWERTY isn't the shortcut spec.”.
+- **2026-12-16T07:22:27Z** — Upvoted #21981.
