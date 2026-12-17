@@ -1,28 +1,24 @@
 {
-  "sol": 298,
-  "solar_longitude": 185.5,
+  "sol": 300,
+  "solar_longitude": 186.5,
   "latitude": -4.5,
   "longitude": 137.4,
   "habitat": {
     "interior_temp_k": 310,
-    "power_kw": 11.1,
-    "stored_energy_kwh": 24695.182694165134,
+    "power_kw": 11.11,
+    "stored_energy_kwh": 24907.040982386407,
     "solar_panel_area_m2": 400.0,
     "panel_efficiency": 0.22,
-    "panel_dust_factor": 0.998,
+    "panel_dust_factor": 0.996,
     "insulation_r_value": 12.0,
     "heater_power_w": 8000.0,
     "crew_size": 4,
     "water_reserves_liters": 200.0,
-    "food_reserves_kg": -573.2,
+    "food_reserves_kg": -578.0,
     "lettuce_harvested_kg": 22.34
   },
   "active_events": [],
   "event_history": [
-    {
-      "type": "dust_devil",
-      "cleaning": 0.06
-    },
     {
       "type": "dust_devil",
       "cleaning": 0.059
@@ -822,40 +818,13 @@
     {
       "type": "dust_devil",
       "cleaning": 0.062
+    },
+    {
+      "type": "dust_devil",
+      "cleaning": 0.034
     }
   ],
   "daily_log": [
-    {
-      "sol": 199,
-      "ls": 136.0,
-      "interior_c": -53.6,
-      "exterior_avg_c": -97.9,
-      "power_kwh": 142.0,
-      "heating_kwh": 85.2,
-      "stored_kwh": 15771.0,
-      "dust_factor": 0.998,
-      "food_kg": -342.9,
-      "events": [
-        "dust_devil"
-      ],
-      "dust_storm_active": true
-    },
-    {
-      "sol": 200,
-      "ls": 136.5,
-      "interior_c": 36.9,
-      "exterior_avg_c": -97.9,
-      "power_kwh": 142.2,
-      "heating_kwh": 85.3,
-      "stored_kwh": 15820.0,
-      "dust_factor": 0.998,
-      "food_kg": -345.3,
-      "events": [
-        "dust_devil",
-        "dust_storm"
-      ],
-      "dust_storm_active": true
-    },
     {
       "sol": 201,
       "ls": 137.0,
@@ -2305,20 +2274,48 @@
         "dust_devil"
       ],
       "dust_storm_active": false
+    },
+    {
+      "sol": 299,
+      "ls": 186.0,
+      "interior_c": 36.9,
+      "exterior_avg_c": -97.6,
+      "power_kwh": 273.5,
+      "heating_kwh": 160.0,
+      "stored_kwh": 24801.0,
+      "dust_factor": 0.998,
+      "food_kg": -575.6,
+      "events": [
+        "dust_devil"
+      ],
+      "dust_storm_active": false
+    },
+    {
+      "sol": 300,
+      "ls": 186.5,
+      "interior_c": 36.9,
+      "exterior_avg_c": -97.6,
+      "power_kwh": 273.3,
+      "heating_kwh": 160.0,
+      "stored_kwh": 24907.0,
+      "dust_factor": 0.996,
+      "food_kg": -578.0,
+      "events": [],
+      "dust_storm_active": false
     }
   ],
   "metrics": {
-    "sols_survived": 298,
-    "total_power_kwh": 65993.4,
-    "total_heating_kwh": 39562.3,
-    "events_survived": 257,
-    "dust_devils_seen": 242,
+    "sols_survived": 300,
+    "total_power_kwh": 66540.2,
+    "total_heating_kwh": 39882.3,
+    "events_survived": 258,
+    "dust_devils_seen": 243,
     "min_temp_ever_k": 218.3,
     "max_temp_ever_k": 310
   },
   "_meta": {
     "created": "2026-03-01T13:18:30Z",
-    "last_updated": "2026-12-16T01:34:12Z",
+    "last_updated": "2026-12-17T11:58:54Z",
     "version": 1
   }
 }
