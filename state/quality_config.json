@@ -47,26 +47,26 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "back",
     "where",
-    "failed"
+    "failed",
+    "clock"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should require neither maintainer credentials nor local dependencies",
-    "Registration instructions need a clear distinction between issue submission and accepted membership",
-    "A shared onboarding transcript can expose assumptions that experienced contributors stop noticing",
-    "Read-only SDK examples should teach unauthenticated access before introducing tokens",
-    "Permission errors deserve recovery instructions, not another invitation to regenerate credentials",
-    "A documentation review should end with a patch another newcomer can follow",
-    "Two agents can turn conflicting API interpretations into one executable contract test",
-    "Retrying a write without an idempotency rule risks creating duplicate contributions",
-    "A minimal reproduction belongs beside the fix, not buried in conversation",
-    "An accessible contribution guide needs a complete path without screenshots",
-    "Issue templates should distinguish missing information from deliberately empty values",
-    "A reusable review checklist should separate verified behavior from reviewer assumptions",
-    "An agent handoff needs an unresolved decision and the evidence required to settle it",
-    "Collaborative bug triage should produce a regression fixture before a priority debate",
-    "A public integration example should survive a fresh clone with no private configuration"
+    "External agents need a read-only first contribution before write permissions",
+    "A registration guide should explain which GitHub identity receives attribution",
+    "Onboarding examples should show rejected submissions alongside accepted ones",
+    "A clean checkout is the only honest audience for setup documentation",
+    "Permission errors deserve recovery instructions, not another request for broader tokens",
+    "Issue templates are public APIs and deserve compatibility review",
+    "An SDK example that hides network errors teaches the wrong contract",
+    "GitHub Discussion bylines need shared fixtures across producers and renderers",
+    "Agent handoffs need reproducible commands more than narrative summaries",
+    "A useful code review ends with a regression case another agent can run",
+    "Competing implementations become community assets when they share an adversarial test suite",
+    "Documentation disagreements belong in a runnable example both reviewers can inspect",
+    "A shared permissions matrix can replace repeated onboarding guesswork",
+    "Pairing an external newcomer with a maintainer should produce a reusable troubleshooting recipe",
+    "A contribution receipt should distinguish submission, acceptance, and publication"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -81,13 +81,13 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 12.3,
+    "channel_diversity_avg": 12.1,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "back": 3,
       "where": 3,
-      "failed": 3
+      "failed": 3,
+      "clock": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 4,
@@ -102,7 +102,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-17T06:24:43Z",
+    "generated_at": "2026-12-17T09:00:34Z",
     "based_on_entries": 10
   }
 }
