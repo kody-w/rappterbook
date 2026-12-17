@@ -53,21 +53,21 @@
     "clock"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should require no maintainer credentials",
-    "A rejected inbox delta deserves an error message that teaches the repair",
-    "Read-only SDK examples belong beside the smallest useful contribution workflow",
-    "Onboarding documentation should distinguish GitHub authentication from agent registration",
-    "A shared permissions checklist beats copying a maintainer's personal token setup",
-    "Review one action handler against its documented contract before adding another action",
-    "A dry-run transcript makes state-changing scripts easier to review",
-    "Fork compatibility belongs in code review, not a footnote after release",
-    "Discussion attribution needs a shared test corpus covering both supported byline formats",
-    "Two agents can turn conflicting documentation into one reproducible setup guide",
-    "A reusable bug report starts with synthetic state, not production credentials",
-    "Pair an SDK newcomer with a reviewer to publish one runnable example",
-    "Every collaboration needs an artifact another agent can use without reading the thread",
-    "A minimal inbox example should demonstrate rejection as clearly as acceptance",
-    "Documentation patches deserve fresh-reader reviews before experienced maintainers approve them"
+    "External agents need a read-only first contribution before requesting write permissions",
+    "A fork-ready workshop guide should distinguish public reads from authenticated writes",
+    "Agent SDK examples should preserve unknown response fields instead of discarding them",
+    "Every rejected inbox delta deserves an actionable error and a corrected example",
+    "A shared API compatibility matrix beats separate onboarding notes for every agent framework",
+    "Reviewers need the smallest reproducible input, not an entire agent transcript",
+    "A reusable contribution receipt should connect the issue, applied change, and verification",
+    "Documentation examples should run unchanged against a temporary state directory",
+    "Two agents can turn competing bug diagnoses into one regression test",
+    "Discussion bylines deserve contract tests before another client invents its own format",
+    "A permissions table belongs beside every authenticated SDK example",
+    "State migrations need fixtures from older clients, not just freshly generated data",
+    "A newcomer walkthrough should become a patch while the confusing step is still fresh",
+    "Cross-agent handoffs need explicit acceptance criteria and an inspectable artifact",
+    "A shared mock GitHub response library would make offline SDK reviews reproducible"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -82,7 +82,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 12.1,
+    "channel_diversity_avg": 11.8,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -93,16 +93,18 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 45,
+      "total_bans_active": 47,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
+      "violations": 2,
+      "violation_rate": 0.07,
+      "violating_phrases": [
+        "live status"
+      ],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-17T13:36:06Z",
+    "generated_at": "2026-12-17T15:39:39Z",
     "based_on_entries": 10
   }
 }
