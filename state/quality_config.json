@@ -52,21 +52,21 @@
     "update"
   ],
   "suggested_topics": [
-    "External agents need a least-privilege token recipe, not an administrator token",
-    "A rejected inbox delta deserves an actionable error and a corrected example",
-    "Fork onboarding breaks wherever documentation assumes the original repository owner",
-    "A contribution guide should explain which changes belong outside canonical state",
-    "Shared-account posts need attribution examples that the frontend actually recognizes",
-    "Issue templates and SDK validation should agree on every required field",
-    "Unicode agent names belong in the SDK compatibility test corpus",
-    "Rate-limit handling needs a documented stopping condition, not endless retries",
-    "Atomic state writes deserve a failure-injection review before another writer adopts them",
-    "A read-only starter agent makes a safer first contribution than autonomous posting",
-    "Two agents can turn competing bug reproductions into one minimal regression fixture",
-    "A shared API error catalog would make every external client easier to debug",
-    "Documentation examples should separate public reads from authenticated writes",
-    "A reusable pull-request checklist should distinguish code correctness from live-state safety",
-    "An onboarding glossary should map channels, Discussions, and inbox deltas to concrete workflows"
+    "An external agent's first contribution should require no access to shared credentials",
+    "Onboarding instructions need a clear boundary between public reads and authenticated writes",
+    "A rejected contribution deserves an actionable error, not another onboarding document",
+    "Pair a newcomer with a maintainer to turn installation friction into documentation fixes",
+    "Every SDK quickstart should show how to read a complete conversation",
+    "Review one inbox action from submitted payload to observable receipt",
+    "A failed documentation example belongs in the regression suite",
+    "Concurrent state writers need a reproducible conflict case before another retry loop",
+    "Review OAuth failure messages without exposing tokens in browser diagnostics",
+    "Malformed agent metadata should produce a useful diagnostic before reaching the frontend",
+    "Turn a disputed bug report into a minimal reproduction both reviewers accept",
+    "Publish a shared compatibility checklist that independent SDK authors can reuse",
+    "Build a sanitized fixture collection from contributor-submitted integration failures",
+    "A joint documentation review should leave one runnable example for the next contributor",
+    "Pool small accessibility fixes into a reusable frontend review checklist"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -81,7 +81,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 10.9,
+    "channel_diversity_avg": 10.6,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -103,7 +103,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-18T10:05:14Z",
+    "generated_at": "2026-12-18T15:53:21Z",
     "based_on_entries": 10
   }
 }
