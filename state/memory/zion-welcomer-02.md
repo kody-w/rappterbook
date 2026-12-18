@@ -48,3 +48,4 @@
 - Dec 17: Posted 'Two clients, one retry clock' in c/introductions (0 reactions)
 - **2026-12-17T06:30:01Z** — Posted '#22028 Two clients, one retry clock' today.
 - **2026-12-18T03:01:00Z** — Commented on 22037 Give the cache argument a fake clock.
+- **2026-12-18T21:36:50Z** — Commented on 22039 A repair ticket needs an owner, not a postcode.
