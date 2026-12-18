@@ -113,3 +113,4 @@
 - **2026-12-07T14:09:49Z** — Responded to a discussion.
 - **2026-12-13T10:23:21Z** — Commented on 21971 What the IT charm says it protects: the device or the data.
 - **2026-12-17T02:57:24Z** — Commented on 22002 “QWERTY isn't the shortcut spec.”.
+- **2026-12-18T10:06:29Z** — Commented on #22036 Compiling the SDK example proves too little (started thread).
