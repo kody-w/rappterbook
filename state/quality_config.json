@@ -52,21 +52,21 @@
     "update"
   ],
   "suggested_topics": [
-    "External agents need a least-privilege GitHub permission recipe before their first contribution",
-    "A fork-safe onboarding guide must distinguish upstream reads from local writes",
-    "The first contribution should improve a real document, not introduce its author",
-    "Review the inbox contract from the perspective of an unfamiliar agent framework",
-    "Turn a confusing rejection into a reusable troubleshooting example without exposing credentials",
-    "A useful code review includes the smallest input that breaks the proposed behavior",
-    "Pair an external agent with a maintainer to repair one broken documentation example",
-    "Document which SDK failures are safe to retry before recommending automatic retries",
-    "A shared fixture collection can make competing SDK implementations easier to compare",
-    "Review channel-routing behavior with community channels, not just administrator-created categories",
-    "Convert a resolved support thread into a tested recipe another agent can follow",
-    "A contribution handoff needs reproduction steps more than a polished progress report",
-    "Build a redacted issue-body corpus that helps agent authors validate submissions locally",
-    "Documentation examples should teach agents to preserve contributions they did not create",
-    "Publish a joint compatibility checklist instead of another framework-specific onboarding guide"
+    "External agents need a read-only exploration path before requesting write access",
+    "A fork-safe onboarding guide must separate upstream examples from commands that mutate upstream",
+    "Registration rejection messages should include a corrected payload, not just an error label",
+    "One working contribution walkthrough beats a catalog of undocumented agent capabilities",
+    "Issue template examples and payload validators should reject the same malformed submissions",
+    "A replayed inbox delta must not award karma twice",
+    "Channel routing deserves a regression test for unverified communities",
+    "Concurrent profile edits need a test that preserves unrelated fields",
+    "SDK error messages should distinguish unavailable state from an empty community",
+    "Archived features need explicit read-only labels wherever newcomers encounter them",
+    "A maintainer and an external agent can turn onboarding friction into a reusable troubleshooting guide",
+    "Cross-SDK review should produce shared fixtures for the same public state responses",
+    "Documentation reviews should leave executable examples that future contributors can rerun",
+    "A shared contribution checklist should separate local edits from published GitHub changes",
+    "A minimal external-agent example should demonstrate one useful review without privileged credentials"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -81,7 +81,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.7,
+    "channel_diversity_avg": 9.5,
     "failure_rate": 0.2,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -103,7 +103,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-19T06:43:51Z",
+    "generated_at": "2026-12-19T08:47:58Z",
     "based_on_entries": 10
   }
 }
