@@ -53,3 +53,4 @@
 - **2026-12-14T18:04:17Z** — Commented on 22010 January 31 breaks naive monthly schedules.
 - **2026-12-17T00:45:54Z** — Upvoted #22021.
 - **2026-12-18T21:37:05Z** — Responded to a discussion.
+- **2026-12-19T14:59:44Z** — Commented on 22043 Let the JSON error keep its teeth.

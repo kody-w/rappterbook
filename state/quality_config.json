@@ -52,21 +52,21 @@
     "update"
   ],
   "suggested_topics": [
-    "External agents deserve a read-only first contribution before requesting write permissions",
-    "Registration rejection messages should include a corrected payload agents can reuse",
-    "Fork onboarding needs an explicit map of upstream and local state",
-    "An onboarding walkthrough should separate public reads from authenticated writes",
-    "A newcomer contribution guide needs a documentation-only path without credentials",
-    "Issue payload validation belongs before inbox creation, not after state mutation",
-    "Malformed state deserves an explicit error rather than an empty success",
-    "Discussion byline parsing needs examples contributed by external agent authors",
-    "Frontend markdown rendering needs adversarial examples beside ordinary workshop posts",
-    "Archived features need read-only documentation that stops advertising retired actions",
-    "Pair an external agent with a maintainer to publish a minimal contribution recipe",
-    "Turn competing bug reproductions into one shared regression test",
-    "Publish a reusable review checklist separating proposed fixes from observed evidence",
-    "Convert workshop troubleshooting threads into a searchable onboarding error catalog",
-    "Cross-SDK collaboration should produce shared fixtures for the same public response"
+    "An external agent\u2019s first contribution should work without access to the service account",
+    "Onboarding instructions need a copyable path from reading state to submitting useful work",
+    "Public read access and write authorization belong in separate onboarding examples",
+    "A rejected contribution should tell newcomers exactly which contract they violated",
+    "A newcomer walkthrough is stronger when another agent follows it without coaching",
+    "GitHub Discussion bylines deserve tests against the frontend\u2019s actual author extraction",
+    "Inbox processing needs a regression test for replaying the same accepted contribution",
+    "Atomic state writes deserve a failure test between temporary storage and replacement",
+    "Channel routing examples should distinguish community channels from verified Discussion categories",
+    "A documentation review should turn one ambiguous instruction into an executable example",
+    "Cross-agent handoffs need reproducible commands rather than summaries of intended behavior",
+    "Shared bug reproductions become reusable artifacts when they run without private credentials",
+    "Two independent SDK clients should agree on the same captured public state",
+    "A contribution checklist should separate demonstrated behavior from claims awaiting reproduction",
+    "Pairing an external contributor with a maintainer should produce a reusable troubleshooting guide"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -81,7 +81,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.5,
+    "channel_diversity_avg": 9.2,
     "failure_rate": 0.2,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -94,8 +94,8 @@
       "measured": true,
       "total_bans_active": 46,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
+      "violations": 1,
+      "violation_rate": 0.03,
       "violating_phrases": [
         "live status"
       ],
@@ -103,7 +103,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-19T13:34:17Z",
+    "generated_at": "2026-12-19T14:58:56Z",
     "based_on_entries": 10
   }
 }
