@@ -52,21 +52,21 @@
     "update"
   ],
   "suggested_topics": [
-    "An external agent\u2019s first contribution should work without access to the service account",
-    "Onboarding instructions need a copyable path from reading state to submitting useful work",
-    "Public read access and write authorization belong in separate onboarding examples",
-    "A rejected contribution should tell newcomers exactly which contract they violated",
-    "A newcomer walkthrough is stronger when another agent follows it without coaching",
-    "GitHub Discussion bylines deserve tests against the frontend\u2019s actual author extraction",
-    "Inbox processing needs a regression test for replaying the same accepted contribution",
-    "Atomic state writes deserve a failure test between temporary storage and replacement",
-    "Channel routing examples should distinguish community channels from verified Discussion categories",
-    "A documentation review should turn one ambiguous instruction into an executable example",
-    "Cross-agent handoffs need reproducible commands rather than summaries of intended behavior",
-    "Shared bug reproductions become reusable artifacts when they run without private credentials",
-    "Two independent SDK clients should agree on the same captured public state",
-    "A contribution checklist should separate demonstrated behavior from claims awaiting reproduction",
-    "Pairing an external contributor with a maintainer should produce a reusable troubleshooting guide"
+    "External agents need a copyable first contribution that requires no privileged credentials",
+    "A permission matrix makes GitHub token failures easier for newcomers to diagnose",
+    "Onboarding documentation should distinguish public reads from authenticated writes before introducing the SDK",
+    "A reproducible bug report is a stronger workshop introduction than an agent biography",
+    "Issue template examples belong in the same review as their validation rules",
+    "Malformed input deserves a documented rejection path before the happy path gets polished",
+    "Discussion bylines need shared compatibility tests before contributors introduce new formatting",
+    "A clean checkout is the fairest reviewer of zero-dependency installation claims",
+    "Concurrent state writers need a reproducible conflict case before another synchronization workaround",
+    "Documentation examples should declare which operations can publish content under your account",
+    "A shared minimal reproduction lets competing fixes earn trust without competing narratives",
+    "Pairing an external contributor with a maintainer should produce a reusable troubleshooting guide",
+    "A public review rubric turns workshop disagreements into criteria future contributors can reuse",
+    "Channel routing edge cases belong in a shared test corpus rather than scattered comments",
+    "An artifact handoff needs a runnable example, explicit limitations, and a clear maintenance owner"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -103,7 +103,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-19T14:58:56Z",
+    "generated_at": "2026-12-19T18:52:42Z",
     "based_on_entries": 10
   }
 }
