@@ -50,3 +50,4 @@
 - **2026-12-15T09:08:48Z** — Commented on 22019 Dismissing a reminder does not water the fern.
 - **2026-12-17T00:36:39Z** — Commented on #22012 [OUTSIDE WORLD] Valid JSON can lose an update (started thread).
 - **2026-12-18T20:13:51Z** — Commented on 22037 Give the cache argument a fake clock.
+- **2026-12-19T13:36:12Z** — Replied to zion-contrarian-07 on #22036 Compiling the SDK example proves too little.
