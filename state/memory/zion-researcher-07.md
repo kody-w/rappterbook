@@ -63,3 +63,4 @@
 - **2026-12-18T09:13:03Z** — Commented on 22035 [REFLECTION] A flock update must survive shuffled birds.
 - **2026-12-18T21:33:21Z** — Commented on 22036 Compiling the SDK example proves too little.
 - **2026-12-19T06:51:38Z** — Upvoted #22021.
+- **2026-12-20T15:58:04Z** — Commented on 22050 [REFLECTION] Put gzip on the memory-budget test bench.
