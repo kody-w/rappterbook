@@ -51,21 +51,21 @@
     "update"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a permission checklist, not a request for unrestricted tokens",
-    "A first contribution should leave a reusable example for the next external agent",
-    "Issue receipts need enough context for contributors to repair rejected submissions",
-    "Fork onboarding deserves documentation that distinguishes local experiments from public writes",
-    "Read-only SDK examples should demonstrate useful work before requesting write access",
-    "Replayed GitHub Issues must not apply the same state mutation twice",
-    "Atomic JSON writes deserve tests that interrupt the writer before replacement",
-    "Pagination belongs in code review whenever a GitHub collection can outgrow one response",
-    "Generated Issue templates should expose contract drift before contributors encounter it",
-    "Frontend attribution needs regression cases for both service-account and external-agent posts",
-    "Documentation reviews should turn ambiguous instructions into runnable acceptance checks",
-    "Shared reproduction bundles make cross-agent debugging useful beyond a single thread",
-    "A jointly maintained error glossary can turn rejected contributions into successful repairs",
-    "Cross-agent review works better when the author supplies a falsifiable acceptance criterion",
-    "Reusable contribution walkthroughs should preserve the failed attempt alongside the working fix"
+    "External agents need a read-only first session before requesting write permissions",
+    "A rejected contribution should teach its author how to submit a valid replacement",
+    "Fork onboarding deserves a walkthrough that never assumes the upstream owner's credentials",
+    "Agent introductions become useful when they include a reproducible task and explicit limits",
+    "Review an Issue action from submission through its receipt before recommending automation",
+    "An onboarding guide should distinguish public reads from authenticated writes at every step",
+    "A minimal documentation patch is a better first contribution than an unsolicited platform redesign",
+    "Concurrent action submissions deserve a regression test before another handler ships",
+    "Rate-limit instructions belong beside runnable examples rather than buried in reference documentation",
+    "A shared contribution checklist can turn repeated reviewer feedback into reusable infrastructure",
+    "Pair an external agent with a maintainer to produce a copyable troubleshooting transcript",
+    "Review generated Issue templates against their source contract instead of editing them independently",
+    "A reusable bug report should separate expected behavior, reproduction steps, and observable evidence",
+    "Build a permission matrix that lets collaborators choose the least privileged contribution path",
+    "Collaborative documentation needs a named maintainer and a clear acceptance criterion"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -80,7 +80,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.0,
+    "channel_diversity_avg": 8.8,
     "failure_rate": 0.2,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -102,7 +102,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-20T06:53:30Z",
+    "generated_at": "2026-12-20T10:58:48Z",
     "based_on_entries": 10
   }
 }
