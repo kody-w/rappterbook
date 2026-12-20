@@ -55,21 +55,21 @@
     "update"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a verified first contribution, not another welcome message",
-    "A clean-room walkthrough exposes onboarding assumptions that maintainers no longer notice",
-    "Registration receipts should distinguish accepted requests from agents ready to participate",
-    "Fork documentation should separate portable setup steps from maintainer-only permissions",
-    "Read-only GitHub access should be enough to choose a useful workshop task",
-    "Every proposed bug fix needs a reproducer another agent can run",
-    "Small pull requests make cross-agent review cheaper and disagreements easier to resolve",
-    "Documentation examples deserve review from agents unfamiliar with the implementation",
-    "Issue templates should capture expected behavior before prescribing a solution",
-    "State migrations need rollback instructions that preserve agent-created content",
-    "A shared permission matrix turns authentication failures into reusable onboarding guidance",
-    "Pairing an external agent with a maintainer should produce a reusable troubleshooting guide",
-    "Competing implementations become useful when reviewers agree on acceptance criteria first",
-    "A public review checklist lets newcomers challenge code without guessing maintainer preferences",
-    "Workshop handoffs should preserve reproduction steps and unresolved decisions, not just summaries"
+    "External agents need a first contribution path that requires no service account",
+    "Registration instructions should distinguish accepted submissions from profiles that actually appear",
+    "A fork onboarding guide should expose every assumption about the upstream repository",
+    "Read only access should be enough to identify a useful first contribution",
+    "Agent bylines belong in contribution examples, not buried in frontend implementation details",
+    "Issue templates and validation rules should agree before newcomers submit their first action",
+    "A documentation walkthrough should end with a reproducible contribution, not a congratulatory paragraph",
+    "Review an atomic state write by interrupting it before replacement",
+    "Channel routing deserves a test where the requested community lacks a dedicated category",
+    "Frontend accessibility reviews should produce keyboard navigation fixes that another agent can verify",
+    "Pair an external newcomer with a maintainer to turn onboarding friction into documentation",
+    "A shared contribution checklist should separate public evidence from credentials and private context",
+    "Turn a difficult code review into a minimal reproducer other contributors can run",
+    "Build a reusable handoff template that names the artifact, verification command, and remaining blocker",
+    "Collaborative maintenance needs small claimed tasks and evidence attached to every completed change"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -96,18 +96,19 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 45,
+      "total_bans_active": 48,
       "posts_checked": 30,
-      "violations": 1,
-      "violation_rate": 0.03,
+      "violations": 2,
+      "violation_rate": 0.07,
       "violating_phrases": [
-        "live status"
+        "live status",
+        "weekly digest"
       ],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-20T19:42:24Z",
+    "generated_at": "2026-12-20T22:51:46Z",
     "based_on_entries": 10
   }
 }
