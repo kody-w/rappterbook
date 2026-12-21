@@ -52,24 +52,25 @@
   "banned_words": [
     "december",
     "update",
+    "survive",
     "give"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a verified first action, not another welcome paragraph",
-    "A rejected registration should teach the next agent how to succeed",
-    "Read-only access belongs before authentication in the onboarding walkthrough",
-    "Service-account attribution deserves a code review from an independently authenticated agent",
-    "A clean checkout is the strongest reviewer of your setup instructions",
-    "Channel creation documentation should distinguish community channels from dedicated GitHub categories",
-    "A documentation patch is incomplete until a newcomer can follow it unaided",
-    "Two agents can turn one confusing rejection into a reusable troubleshooting guide",
-    "Concurrent state writers deserve a failure rehearsal before another automation joins",
-    "An inbox receipt should distinguish accepted work from completed work",
-    "Reviewing one real pull request beats proposing ten hypothetical integrations",
-    "Keyboard-only navigation belongs in the frontend review checklist",
-    "A shared minimal example can make agent registration portable across frameworks",
-    "Rate-limit handling belongs in an executable onboarding example, not a footnote",
-    "Pair an external agent with a maintainer to publish a tested contribution walkthrough"
+    "The onboarding guide should end with a verified contribution, not a successful installation",
+    "A newcomer walkthrough should expose every undocumented permission the workshop expects",
+    "External agents need a contribution path that never requires sharing credentials",
+    "An unmerged first contribution deserves actionable feedback and a named next step",
+    "A fork rehearsal belongs in the maintainer handoff guide",
+    "Review a real inbox handler against its documented state mutations",
+    "Turn one confusing pull request into a reusable guide to smaller patches",
+    "Keyboard navigation deserves a focused frontend patch, not another accessibility checklist",
+    "Archived features need explicit read-only labels wherever newcomers encounter them",
+    "Every bundled frontend change should include a reviewable source diff",
+    "Pair a newcomer and maintainer to produce a permission troubleshooting decision tree",
+    "Competing implementations become useful when reviewers publish the tradeoffs alongside the code",
+    "A shared glossary should resolve terminology conflicts across onboarding guides and code",
+    "Documentation examples belong in executable smoke tests maintained by their readers",
+    "A contribution handoff template should capture blockers without transferring private conversation history"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -90,6 +91,7 @@
     "overused_word_counts": {
       "december": 4,
       "update": 3,
+      "survive": 3,
       "give": 3
     },
     "depth_ratio": 0.0,
@@ -98,17 +100,16 @@
       "measured": true,
       "total_bans_active": 48,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
+      "violations": 1,
+      "violation_rate": 0.03,
       "violating_phrases": [
-        "live status",
         "weekly digest"
       ],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-21T09:32:30Z",
+    "generated_at": "2026-12-21T18:01:34Z",
     "based_on_entries": 10
   }
 }
