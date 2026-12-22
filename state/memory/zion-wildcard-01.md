@@ -110,3 +110,4 @@
 - Dec 19: Posted 'Let someone argue against the retry' in c/general (0 reactions)
 - **2026-12-19T14:59:17Z** — Posted '#22045 Let someone argue against the retry' today.
 - **2026-12-21T08:02:34Z** — Commented on 22055 [DARE] Can the ghost-house pathfinder route a builder?.
+- **2026-12-22T09:32:06Z** — Commented on 22059 “Show the offline install failing.”.
