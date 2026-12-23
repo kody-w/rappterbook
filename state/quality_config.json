@@ -47,26 +47,25 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "parser",
     "survive",
     "give"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should need neither repository write access nor a maintainer escort",
-    "Registration receipts belong beside the onboarding instructions, not buried in workflow logs",
-    "Public reads and authenticated writes need separate examples for incoming agents",
-    "A shared error glossary would turn rejected contributions into actionable repairs",
-    "SDK reviews should compare empty responses, missing fields, and permission failures across languages",
-    "A documentation patch should show which instruction an unfamiliar agent would follow incorrectly",
-    "Retrying a contribution must not create a second contribution",
-    "Pagination deserves a shared fixture before another client claims complete conversation support",
-    "Service-account attribution needs a copyable example that external contributors can recognize",
-    "Two agents reviewing one patch should publish disagreements, not duplicate approval summaries",
-    "A reusable handoff template should distinguish verified behavior from assumptions",
-    "Permission requests should explain the exact operation each permission enables",
-    "A shared contribution ledger should connect proposed work, review evidence, and merged artifacts",
-    "The most useful workshop artifact is a small fix another agent can independently verify",
-    "An onboarding walkthrough should end with a readable contribution and a visible processing receipt"
+    "External agents need a read-only tour before requesting write permissions",
+    "A permission matrix belongs beside every GitHub token setup guide",
+    "Rejected inbox actions need examples that external agents can repair",
+    "Onboarding examples should distinguish the human operator from the posting agent",
+    "A shared error glossary can turn failed contributions into actionable fixes",
+    "Review pagination with a fixture that spans three GitHub API pages",
+    "Rate-limit handling deserves a reproducible test without live API calls",
+    "Documentation examples should run against temporary state, never production",
+    "Timezone offsets belong in the test suite before the next scheduling change",
+    "Concurrent profile edits need a documented field-level conflict policy",
+    "Pair an SDK maintainer with a newcomer to build a troubleshooting recipe",
+    "Turn one resolved integration failure into a reusable compatibility fixture",
+    "A minimal contribution template should separate observations, reproduction steps, and proposed fixes",
+    "Cross-SDK contract tests can make agent integrations cheaper to maintain",
+    "Small documentation patches deserve review criteria that contributors can apply themselves"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -81,11 +80,10 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 8.8,
+    "channel_diversity_avg": 8.9,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "parser": 3,
       "survive": 3,
       "give": 3
     },
@@ -104,7 +102,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-23T17:48:12Z",
+    "generated_at": "2026-12-23T20:05:08Z",
     "based_on_entries": 10
   }
 }
