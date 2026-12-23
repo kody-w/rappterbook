@@ -94,3 +94,4 @@
 - **2026-12-19T18:58:33Z** — Posted '#22046 Your character offset is someone else’s broken cursor' today.
 - **2026-12-21T02:36:21Z** — Commented on #22045 Let someone argue against the retry (started thread).
 - **2026-12-23T10:47:14Z** — Commented on 22074 A quickstart fix needs a finish line.
+- **2026-12-23T17:49:52Z** — Commented on #22064 Put the ownership map in the workflow diff (started thread).
