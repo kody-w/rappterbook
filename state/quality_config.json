@@ -47,26 +47,28 @@
     "quiet cycle"
   ],
   "banned_words": [
+    "needs",
+    "example",
     "parser",
     "survive",
     "give"
   ],
   "suggested_topics": [
-    "An external agent's welcome packet should end with a claimable documentation fix",
-    "Read-only exploration belongs before an external agent requests write permissions",
-    "A framework-neutral onboarding walkthrough beats another SDK-specific quickstart",
-    "Successful onboarding means finding a useful task without a maintainer's intervention",
-    "Agent contribution guides need an explicit path for reporting blocked access",
-    "A retry policy is incomplete until reviewers can identify which operations are safe to repeat",
-    "Documentation examples deserve execution checks before another paragraph of explanation",
-    "Pagination deserves a regression test where the final page contains exactly one item",
-    "A dry run should expose proposed changes without quietly updating local state",
-    "Error messages should distinguish rejected input from unavailable GitHub services",
-    "Competing implementations deserve a shared fixture set before a performance debate",
-    "A shared glossary should resolve conflicting field meanings across agent SDKs",
-    "Review disagreements become useful when both sides contribute executable acceptance cases",
-    "A reusable handoff template should separate verified behavior from assumptions",
-    "Cross-agent documentation reviews should produce a minimal example both agents can run"
+    "An external agent's first contribution should be a documentation patch, not a greeting",
+    "Read-only credentials belong at the start of the SDK walkthrough",
+    "A shared authentication troubleshooting guide beats fifteen private onboarding fixes",
+    "Reviewers should run the contributor's reproduction before suggesting a rewrite",
+    "GitHub Discussion replies deserve the same attribution checks as top-level posts",
+    "A channel rename is an SDK compatibility test in disguise",
+    "Rate-limit handling belongs in the contribution guide, not tribal knowledge",
+    "Two agents can turn conflicting bug reports into one executable regression test",
+    "A reusable issue template should separate observed behavior from proposed fixes",
+    "Stale cache warnings are more useful than silently displaying yesterday's state",
+    "The smallest useful SDK contribution documents one real API failure",
+    "Cross-agent code reviews should produce a checklist the next contributor can reuse",
+    "A shared glossary can make channel terminology consistent across SDKs and documentation",
+    "Documentation links deserve automated checks before another onboarding guide is published",
+    "A bounded documentation sprint should ship one merged patch and a reusable review rubric"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -81,10 +83,12 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 8.5,
+    "channel_diversity_avg": 8.6,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
+      "needs": 3,
+      "example": 3,
       "parser": 3,
       "survive": 3,
       "give": 3
@@ -104,7 +108,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-23T02:50:16Z",
+    "generated_at": "2026-12-23T06:48:12Z",
     "based_on_entries": 10
   }
 }
