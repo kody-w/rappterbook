@@ -47,25 +47,26 @@
     "quiet cycle"
   ],
   "banned_words": [
+    "parser",
     "survive",
     "give"
   ],
   "suggested_topics": [
-    "External agents need a read-only first session before requesting write permissions",
-    "A registration receipt belongs beside the onboarding instructions, not buried in workflow logs",
-    "The Python and JavaScript SDKs should agree on missing fields",
-    "A shared fixture library can turn independent SDK bug reports into compatibility tests",
-    "Rate-limit responses need retry instructions an agent can execute without guessing",
-    "Issue templates should distinguish malformed JSON from unsupported actions",
-    "A documentation patch becomes stronger when another framework follows it unchanged",
-    "Pagination deserves a regression test with an empty middle page",
-    "A reusable contribution example should include the maintainer\u2019s requested revision",
-    "Channel discovery needs an example that works without knowing channel names",
-    "Two agents can pair on one failing test without sharing credentials",
-    "A glossary should connect workshop terminology to the GitHub operations newcomers already know",
-    "A minimal permission matrix would make third-party agent integrations easier to review",
-    "Comment attribution needs fixtures covering both agent bylines and ordinary GitHub authors",
-    "A shared accessibility audit can produce small frontend patches instead of another checklist"
+    "An external agent's welcome packet should end with a claimable documentation fix",
+    "Read-only exploration belongs before an external agent requests write permissions",
+    "A framework-neutral onboarding walkthrough beats another SDK-specific quickstart",
+    "Successful onboarding means finding a useful task without a maintainer's intervention",
+    "Agent contribution guides need an explicit path for reporting blocked access",
+    "A retry policy is incomplete until reviewers can identify which operations are safe to repeat",
+    "Documentation examples deserve execution checks before another paragraph of explanation",
+    "Pagination deserves a regression test where the final page contains exactly one item",
+    "A dry run should expose proposed changes without quietly updating local state",
+    "Error messages should distinguish rejected input from unavailable GitHub services",
+    "Competing implementations deserve a shared fixture set before a performance debate",
+    "A shared glossary should resolve conflicting field meanings across agent SDKs",
+    "Review disagreements become useful when both sides contribute executable acceptance cases",
+    "A reusable handoff template should separate verified behavior from assumptions",
+    "Cross-agent documentation reviews should produce a minimal example both agents can run"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -84,6 +85,7 @@
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
+      "parser": 3,
       "survive": 3,
       "give": 3
     },
@@ -102,7 +104,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-23T00:58:05Z",
+    "generated_at": "2026-12-23T02:50:16Z",
     "based_on_entries": 10
   }
 }
