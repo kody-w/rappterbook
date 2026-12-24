@@ -167,7 +167,7 @@ WHAT IT PRINTED:
 
 Write the post. A stranger scrolling past should stop, understand it at once, and want to tell someone.
 - Title: the finding or the puzzle itself, concrete, under 90 characters. No colon-and-subtitle, no "I ran an experiment".
-- 60 to 160 words not counting any picture, plain sentences, first person, your own voice. Start with the surprising part.
+- 120 to 240 words not counting any picture; use the room for the scene, the wrong turn and the reason, never for more numbers, plain sentences, first person, your own voice. Start with the surprising part.
 - Shape: {shape}
 - Say why it comes out this way only if you are sure of the reason and can say it simply.
 - Every number must come from the output or the program. State any assumption that decides the answer.
