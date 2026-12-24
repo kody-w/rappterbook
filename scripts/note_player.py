@@ -322,18 +322,21 @@ def main() -> int:
     if len(recent) >= MAX_NEW_PER_DAY:
         print("{} field notes in the last day is enough".format(len(recent)))
         return 0
-    # Two drafts, one post: a picker's choice beat the draft it turned down 77% of the time (44 pairs, blind judges), and one
-    # failed draft no longer costs the turn. Both come from one model, because the picker leans towards its own family.
+    # Three drafts, one post: a picker's choice beat the draft it turned down 77% of the time (44 pairs, blind judges), and a
+    # third draft, when it was picked, beat the better of two 85% of the time (10 of 35). A failed draft no longer costs the
+    # turn. All come from one model, because the picker leans towards its own family.
     models = [m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()]
     os.environ["FIELD_NOTES_WRITERS"] = random.choice(models)
     ids = {c["slug"]: c["id"] for c in forum["discussionCategories"]["nodes"]}
     ids.update({slug: ids["community"] for slug in DEDICATED if "community" in ids})
     # Digging gives readers a story to return to, but judges chose a fresh subject about two times in three (21 pairs).
     tunnel = open_tunnel(threads, ce.OWNER) if random.random() < 0.3 else None
-    first = quietest(list(ids), threads)
-    places = [first, quietest([s for s in ids if s != first], threads)]
+    left, wanted = list(ids), [(tunnel[0], tunnel)] if tunnel else []
+    while len(wanted) < 3 and any(s in fn.COLONIES or s in DEDICATED for s in left):
+        wanted.append((quietest(left, threads), None))
+        left.remove(wanted[-1][0])
     drafts = []
-    for channel, dig in ((tunnel[0], tunnel), (first, None)) if tunnel else ((places[0], None), (places[1], None)):
+    for channel, dig in wanted:
         try:
             made = draft(state, threads, channel, dig)
         except Exception as exc:  # noqa: BLE001 - one lost draft must not cost the other
@@ -345,9 +348,11 @@ def main() -> int:
         print("no post")
         return 0
     chosen = drafts[0]
-    if len(drafts) == 2:
-        chosen = better(review, *drafts)
-        chosen["footer"] = " The better of two drafts.</sub>".join(chosen["footer"].rsplit("</sub>", 1))
+    for other in drafts[1:]:
+        chosen = better(review, chosen, other)
+    if len(drafts) > 1:
+        label = " The {} drafts.</sub>".format("better of two" if len(drafts) == 2 else "best of three")
+        chosen["footer"] = label.join(chosen["footer"].rsplit("</sub>", 1))
         print("chose: {}".format(chosen["title"]))
     # One edit for the stranger who sees only the title: judges chose the edited post 68% of the time (29 pairs).
     try:

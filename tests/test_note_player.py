@@ -193,3 +193,20 @@ def test_a_settled_thread_says_so_in_its_opening_post(monkeypatch):
     live["body"] = "edited by someone"
     np.say_where_it_stands(d, lambda p: "It snows too.", lambda p: "SOUND", False)
     assert len(sent) == 1
+
+
+def test_a_third_draft_can_win(quiet, monkeypatch):
+    opened, wrote = quiet
+    forum = {"discussionCategories": {"nodes": [{"slug": s, "id": "id-" + s} for s in ("random", "stories", "ideas", "code")]},
+             "discussions": {"nodes": []}}
+    monkeypatch.setattr(np.ce, "github_graphql", lambda *a: {"data": {"repository": forum}})
+
+    def pick(p, *a):
+        if "last edit" in p:
+            return "no edit"
+        last = "On " + wrote[-1][0]
+        return "A" if last in p and p.index(last) < p.index("=== B") else "B" if last in p else "A"
+    monkeypatch.setattr(fn, "ask_model", pick)
+    assert np.main() == 0
+    assert len({c for c, _ in wrote}) == 3 and len({m for _, m in wrote}) == 1
+    assert opened[0][1] == "On " + wrote[-1][0] and "The best of three drafts." in opened[0][2]
