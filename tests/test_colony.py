@@ -62,6 +62,12 @@ def test_a_snapshot_follows_the_threads_where_something_was_run():
     assert len(colony.due(places, [post(7), talk], "owner", NOW)[0][2]) == 2   # one alone is not a place
 
 
+def test_the_community_keeps_only_its_own_threads():
+    places = {"community": {"verified": True}, "lispy": {"tag": "lispy"}}
+    threads = [post(7, slug="community"), post(8, slug="community"), post(9, slug="community", title="[LISPY] x")]
+    assert [d["number"] for d in colony.due(places, threads, "owner", NOW)[0][2]] == [8, 7]
+
+
 def test_dedicated_subrappters_are_found_by_their_tag():
     places = {"promptlab": {"verified": False, "tag": "PROMPTLAB"}}
     mine = [post(n, slug="community", title="[PROMPTLAB] A pelican") for n in (7, 8)]

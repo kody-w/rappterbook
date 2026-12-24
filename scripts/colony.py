@@ -180,9 +180,11 @@ def due(channels: dict, discussions: list, owner: str, now: dt.datetime) -> list
     """Places worth a snapshot, never-seen ones first, then the liveliest: [(news, channel, threads, last snapshot)]."""
     fresh = (now - dt.timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = []
+    tags = [c.get("tag") or slug for slug, c in channels.items() if not c.get("verified")]
     for slug, c in channels.items():
         tag = "" if c.get("verified") else (c.get("tag") or slug)
-        mine = [d for d in discussions if belongs(d, slug, tag)]
+        # Dedicated subrappters share the community category and go by a title tag, so theirs are not r/community's.
+        mine = [d for d in discussions if belongs(d, slug, tag) and (tag or not any(belongs(d, "", t) for t in tags))]
         shots = sorted((d for d in mine if is_snapshot(d, owner)), key=lambda d: d["createdAt"], reverse=True)
         last = shots[0] if shots else None
         # Only members' own words: a thread an outside account wrote in is never handed to a model.
