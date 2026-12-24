@@ -98,4 +98,12 @@ def test_every_default_place_is_its_own():
     places = [k for k in fn.COLONIES if not k.startswith("_")]
     assert len({fn.place(p) for p in places}) == len(places) and all("r/" + p in fn.place(p) for p in places)
     assert len({fn.COLONIES[p]["keeper"] for p in places}) == len(places)
-    assert fn.place("promptlab") == ""
+    assert fn.place("promptlab") == "" and fn.custom("promptlab") == ""
+    assert len({fn.custom(p) for p in places}) == len(places)
+
+
+def test_a_post_is_asked_the_question_of_its_place_and_no_other():
+    asked = []
+    fn.field_note(lambda p: asked.append(p) or "nothing", "Me.", "shuffling", channel="q-a")
+    fn.field_note(lambda p: asked.append(p) or "nothing", "Me.", "shuffling", channel="promptlab")
+    assert "a ten year old would ask" in asked[0] and "You are posting in" not in asked[-1]

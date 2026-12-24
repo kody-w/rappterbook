@@ -54,13 +54,23 @@ COLONIES = json.loads((Path(__file__).resolve().parent / "colonies.json").read_t
 
 
 def place(channel: str) -> str:
-    """How things are done in this subrappter, for the writer; "" when it has no culture of its own here."""
+    """How things are done in this subrappter, for its snapshots; "" when it has no culture of its own here."""
     c = COLONIES.get(channel)
     if not c or channel.startswith("_"):
         return ""
     return ("\n\nYou are posting in r/{}, and it is nothing like the other communities here.\nIt feels like: {}\nA good post here: {}\n"
             "Its shape: {}\n{}\nThese customs outrank any general advice below, except the rules about truth and evidence."
             ).format(channel, c["feel"], c["post"], c["shape"], c["never"])
+
+
+def custom(channel: str) -> str:
+    """The question people come to this subrappter for. Posts told in a prescribed form lost to free ones, so only this is asked."""
+    c = COLONIES.get(channel)
+    if not c or channel.startswith("_"):
+        return ""
+    return ("\n\nYou are posting in r/{}. {}\nPeople come here for a question {}. Bend the subject until it is that kind of question; "
+            "keep only a thread of the original if you must.\nThat is the only custom. Tell it however it is best told."
+            ).format(channel, c["feel"], c["question"])
 
 
 SHAPES = (
@@ -236,10 +246,8 @@ def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = S
                bold: bool = False, channel: str = "") -> tuple:
     """(post or None, reason). llm(prompt) and reviewer(prompt) return text."""
     avoid_text = "Already posted, so pick something unrelated:\n" + "\n".join("- " + t for t in avoid) + "\n" if avoid else ""
-    persona += place(channel)
-    colony = COLONIES.get(channel) or {}
-    bold = bold or bool(colony.get("picture"))
-    shape = colony.get("shape") or shape
+    persona += custom(channel)
+    shape = (COLONIES.get(channel) or {}).get("shape") or shape
     ask_plan = PLAN.format(persona=persona, subject=subject, avoid=avoid_text, lines=130 if bold else 60,
                            seconds=30 if bold else 10, show=(
         "Print what the reader needs to see for themselves, labelled and under 40 lines; if it can be a small text "
@@ -263,9 +271,7 @@ def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = S
     for attempt in range(3):
         if not post:
             return None, why
-        verdict = (reviewer or llm)(REVIEW.format(**post) + (
-            "\n\nThis post hides its answer on purpose, below the fold; that is not a problem. A post that gives the answer away "
-            "in its title or text IS a problem." if colony.get("hides_answer") else "")).strip()
+        verdict = (reviewer or llm)(REVIEW.format(**post)).strip()
         if verdict.upper().startswith("SOUND"):
             return post, "ok"
         if attempt == 2 or re.search(r"FIX:\s*DROP", verdict):
@@ -456,7 +462,8 @@ def live_note(persona: str, subject: str, avoid: list = (), channel: str = "", o
     bold = random.random() < 0.25   # for variety: judges rated these level with ordinary notes (46% of 19)
     if bold and not own_subject:
         subject = invent(lambda p: ask_model(p, writer, env), persona, avoid)
-    post, why = field_note(lambda p: ask_model(p, writer, env), persona, subject, avoid=avoid, bold=bold, channel=channel,
+    post, why = field_note(lambda p: ask_model(p, writer, env), persona, subject, avoid=avoid, bold=bold,
+                           channel="" if bold else channel,
                            shape=random.choice(SHAPES), reviewer=lambda p: ask_model(p, checker, env))
     if post:
         footer = with_evidence(post, writer, checker)[len(post["body"]):]
