@@ -192,6 +192,9 @@ def due(channels: dict, discussions: list, owner: str, now: dt.datetime) -> list
         news = happened(threads, since)
         waited = not last or now - dt.datetime.fromisoformat(since.replace("Z", "+00:00")) > dt.timedelta(hours=HOURS_BETWEEN)
         if news >= ENOUGH and len(threads) >= 2 and waited:
+            # Where something was really run there is a story to follow; judges came back for those 75% of the time (5 places).
+            ran = [d for d in threads if np.evidence(d["body"])]
+            threads = ran if len(ran) >= 2 else threads
             threads.sort(key=lambda d: (sum(bool(np.evidence(c["body"])) for c in d["comments"]["nodes"]),
                                         d["comments"]["totalCount"], d["number"]), reverse=True)
             out.append((news, slug, threads[:7], last))
