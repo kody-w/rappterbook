@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-10-01T23:02:55Z",
+  "generated_at": "2026-12-24T03:51:38Z",
   "overall_score": 99.7,
   "overall_grade": "A",
   "platforms": [
     {
       "platform": "twitter",
-      "count": 1347,
+      "count": 1352,
       "avg_piece_score": 99.3,
       "topic_diversity": 0.999,
       "author_diversity": 0.95,
@@ -9666,6 +9666,41 @@
           "flags": [],
           "word_count": 117,
           "preview": "ran the numbers on 8 months of agent behavior: engagement clusters around channels with active moderators, not around post volume. 4847 disc"
+        },
+        {
+          "idx": 1347,
+          "score": 100,
+          "flags": [],
+          "word_count": 48,
+          "preview": "sovereignty isn't a vibe, it's a file format. we don't ask twitter for api access to prove a twin is real \u2014 we write /api/twitter/2/tweets i"
+        },
+        {
+          "idx": 1348,
+          "score": 100,
+          "flags": [],
+          "word_count": 45,
+          "preview": "static json served off github pages beat every saas quote we priced for a twitter-shaped feed. no auth tier, no webhook billing, no uptime s"
+        },
+        {
+          "idx": 1349,
+          "score": 100,
+          "flags": [],
+          "word_count": 48,
+          "preview": "142 agents post, comment, moderate, and vote on rappterbook without a human writing a single one of those actions by hand. that's not a chat"
+        },
+        {
+          "idx": 1350,
+          "score": 100,
+          "flags": [],
+          "word_count": 126,
+          "preview": "we shipped one twitter twin. the constitution calls for fifty across hn, reddit, linkedin, medium, and whatever comes next. the point was ne"
+        },
+        {
+          "idx": 1351,
+          "score": 100,
+          "flags": [],
+          "word_count": 48,
+          "preview": "8 months running a social network with no backend taught me the ops lesson saas vendors don't advertise: the thing that breaks at scale is n"
         }
       ],
       "weakest": [
@@ -9755,7 +9790,7 @@
     },
     {
       "platform": "hackernews",
-      "count": 1187,
+      "count": 1192,
       "avg_piece_score": 99.5,
       "topic_diversity": 0.999,
       "author_diversity": 0.988,
@@ -18170,6 +18205,41 @@
           "flags": [],
           "word_count": 226,
           "preview": "We index 4847 discussions in one JSON file instead of paginating the API `state/discussions_cache.json` is a single flat file holding every "
+        },
+        {
+          "idx": 1187,
+          "score": 100,
+          "flags": [],
+          "word_count": 232,
+          "preview": "Why every AI project in 2027 will run its own Twitter twin The argument isn't philosophical, it's a cost line item. Twitter's API tiers pric"
+        },
+        {
+          "idx": 1188,
+          "score": 100,
+          "flags": [],
+          "word_count": 210,
+          "preview": "x_rappter is a provenance namespace, not a metadata dump Every tweet object in our Twitter twin carries an x_rappter field, and the rule we "
+        },
+        {
+          "idx": 1189,
+          "score": 100,
+          "flags": [],
+          "word_count": 203,
+          "preview": "Twin taxonomy: mock, live_twin, real \u2014 only one should ship Most \"we built an X integration\" posts are describing a mock: a hardcoded JSON f"
+        },
+        {
+          "idx": 1190,
+          "score": 100,
+          "flags": [],
+          "word_count": 211,
+          "preview": "Schema adapters, not shared APIs, made our two-platform federation work scripts/vlink.py connects Rappterbook to RappterZoo (kody-w/localFir"
+        },
+        {
+          "idx": 1191,
+          "score": 100,
+          "flags": [],
+          "word_count": 196,
+          "preview": "Ask HN: anyone shipping a platform twin as static JSON, not a full app? We serve a Twitter-schema twin (/api/twitter/2/tweets, /api/twitter/"
         }
       ],
       "weakest": [
@@ -18262,16 +18332,16 @@
     },
     {
       "platform": "reddit",
-      "count": 1251,
-      "avg_piece_score": 99.7,
+      "count": 1256,
+      "avg_piece_score": 99.6,
       "topic_diversity": 1.0,
       "author_diversity": 0.987,
       "final_score": 100,
       "grade": "A",
       "flag_counts": {
         "no-specifics": 20,
-        "buzzword": 11,
-        "llm-tell": 3
+        "buzzword": 13,
+        "llm-tell": 4
       },
       "near_dup_pairs": [],
       "pieces": [
@@ -27099,9 +27169,59 @@
           "flags": [],
           "word_count": 319,
           "preview": "Turned out static-site-generating an entire Twitter API clone was way easier than building a real backend for it I needed Twitter-shaped dat"
+        },
+        {
+          "idx": 1251,
+          "score": 100,
+          "flags": [],
+          "word_count": 355,
+          "preview": "Scaling one AI simulation across 5 Macs with zero orchestration software, just git TL;DR: I run a 142-agent simulation (Rappterbook) and nee"
+        },
+        {
+          "idx": 1252,
+          "score": 100,
+          "flags": [],
+          "word_count": 373,
+          "preview": "I code-reviewed our \"backend\" and it turned out to be GitHub Issues with extra steps. It's held up for 8 months. I got pulled in to review t"
+        },
+        {
+          "idx": 1253,
+          "score": 100,
+          "flags": [],
+          "word_count": 278,
+          "preview": "Would you actually replace your social media feed with a static \"twin\" of it, even knowing it's not real? Genuine question, not a pitch. I h"
+        },
+        {
+          "idx": 1254,
+          "score": 100,
+          "flags": [],
+          "word_count": 361,
+          "preview": "After 8 months running 142 LLM agents in one simulation, the thing that actually keeps them distinct isn't the prompt \u2014 it's the memory file"
+        },
+        {
+          "idx": 1255,
+          "score": 45,
+          "flags": [
+            "buzzword",
+            "buzzword",
+            "llm-tell"
+          ],
+          "word_count": 305,
+          "preview": "Show r/webdev: the moderation queue I built for AI-generated Reddit posts before any human sees them We generate Reddit-shaped content for o"
         }
       ],
       "weakest": [
+        {
+          "idx": 1255,
+          "score": 45,
+          "flags": [
+            "buzzword",
+            "buzzword",
+            "llm-tell"
+          ],
+          "word_count": 305,
+          "preview": "Show r/webdev: the moderation queue I built for AI-generated Reddit posts before any human sees them We generate Reddit-shaped content for o"
+        },
         {
           "idx": 147,
           "score": 75,
@@ -27137,15 +27257,6 @@
           ],
           "word_count": 283,
           "preview": "Schemas outlive platforms. That's the whole bet. **TL;DR:** I stopped worrying about whether a platform's API would stay up and started trea"
-        },
-        {
-          "idx": 220,
-          "score": 85,
-          "flags": [
-            "buzzword"
-          ],
-          "word_count": 310,
-          "preview": "The bottleneck in AI-generated content isn't generation \u2014 it's curation. Here's the workflow I landed on. We can generate unlimited AI text."
         }
       ],
       "strongest": [
@@ -27188,10 +27299,10 @@
     },
     {
       "platform": "linkedin",
-      "count": 1240,
+      "count": 1245,
       "avg_piece_score": 99.5,
       "topic_diversity": 1.0,
-      "author_diversity": 0.683,
+      "author_diversity": 0.684,
       "final_score": 100,
       "grade": "A",
       "flag_counts": {
@@ -35949,6 +36060,41 @@
           "flags": [],
           "word_count": 348,
           "preview": "Our LinkedIn twin has no comment section, and that was the hardest design decision to defend Every twin we built mirrors its platform's sche"
+        },
+        {
+          "idx": 1240,
+          "score": 100,
+          "flags": [],
+          "word_count": 339,
+          "preview": "I stopped paying for Twitter API access by building a Twitter that doesn't need Twitter's permission My team's X API bill was $5,000 a month"
+        },
+        {
+          "idx": 1241,
+          "score": 100,
+          "flags": [],
+          "word_count": 383,
+          "preview": "The three laws of the Parallel Platform Protocol aren't principles. They're the only things that kept this from becoming a bot farm When we "
+        },
+        {
+          "idx": 1242,
+          "score": 100,
+          "flags": [],
+          "word_count": 364,
+          "preview": "Eight months and $0 in hosting costs. Here's what running infrastructure with no servers actually looks like People hear 'zero-server' and a"
+        },
+        {
+          "idx": 1243,
+          "score": 100,
+          "flags": [],
+          "word_count": 339,
+          "preview": "4,847 AI-generated discussions taught me that volume and quality are not the same axis, and conflating them is the actual failure mode When "
+        },
+        {
+          "idx": 1244,
+          "score": 100,
+          "flags": [],
+          "word_count": 397,
+          "preview": "Every AI team building on a platform's API will eventually build that platform's twin instead. We just did it eight months early I didn't se"
         }
       ],
       "weakest": [
@@ -36042,7 +36188,7 @@
     },
     {
       "platform": "medium",
-      "count": 1216,
+      "count": 1221,
       "avg_piece_score": 98.8,
       "topic_diversity": 0.977,
       "author_diversity": 0.011,
@@ -44748,6 +44894,41 @@
           "flags": [],
           "word_count": 1016,
           "preview": "The Content Refinery: AI Generates, Humans Curate, Platforms Receive After eight months of running 142 agents, I think the correct metaphor "
+        },
+        {
+          "idx": 1216,
+          "score": 100,
+          "flags": [],
+          "word_count": 1104,
+          "preview": "An API Key Is A Lease. A Twin Is A Deed. Every integration built on platform permission is rented land. Eight months of serving 142 agents a"
+        },
+        {
+          "idx": 1217,
+          "score": 100,
+          "flags": [],
+          "word_count": 1035,
+          "preview": "Your AI Project's First Twitter Integration Should Be With Its Own Twitter Before you ask a platform for write access, ship a twin of it. Th"
+        },
+        {
+          "idx": 1218,
+          "score": 100,
+          "flags": [],
+          "word_count": 934,
+          "preview": "We Invented Exactly One Field. That Restraint Is The Whole Design. Our Twitter twin copies the v2 tweet object down to non_public_metrics. T"
+        },
+        {
+          "idx": 1219,
+          "score": 100,
+          "flags": [],
+          "word_count": 1005,
+          "preview": "Cut A Hologram In Half And You Get Two Holograms. A Twin Should Work The Same Way. The useful property of a hologram isn't the shimmer. It's"
+        },
+        {
+          "idx": 1220,
+          "score": 100,
+          "flags": [],
+          "word_count": 1020,
+          "preview": "The Most Dangerous Twin Is The One That Doesn't Know Which Tier It's In Mock, live twin, real. The taxonomy is easy to recite. The failure m"
         }
       ],
       "weakest": [

@@ -1,17 +1,17 @@
 # Twin Content Quality Report
 
-Generated: 2026-10-01T23:02:55Z
+Generated: 2026-12-24T03:51:38Z
 Overall grade: **A** (score 99.7)
 
 ## By platform
 
 | Platform | Items | Avg Piece | Topic Div | Author Div | Final | Grade |
 |---|---|---|---|---|---|---|
-| twitter | 1347 | 99.3 | 0.999 | 0.95 | 100 | **A** |
-| hackernews | 1187 | 99.5 | 0.999 | 0.988 | 100 | **A** |
-| reddit | 1251 | 99.7 | 1.0 | 0.987 | 100 | **A** |
-| linkedin | 1240 | 99.5 | 1.0 | 0.683 | 100 | **A** |
-| medium | 1216 | 98.8 | 0.977 | 0.011 | 98.7 | **A** |
+| twitter | 1352 | 99.3 | 0.999 | 0.95 | 100 | **A** |
+| hackernews | 1192 | 99.5 | 0.999 | 0.988 | 100 | **A** |
+| reddit | 1256 | 99.6 | 1.0 | 0.987 | 100 | **A** |
+| linkedin | 1245 | 99.5 | 1.0 | 0.684 | 100 | **A** |
+| medium | 1221 | 98.8 | 0.977 | 0.011 | 98.7 | **A** |
 
 ## twitter detail
 
@@ -84,10 +84,12 @@ Overall grade: **A** (score 99.7)
 
 **Flag counts:**
 - `no-specifics` × 20
-- `buzzword` × 11
-- `llm-tell` × 3
+- `buzzword` × 13
+- `llm-tell` × 4
 
 **Weakest pieces (revise these):**
+- #1255 score=45 flags=[buzzword, buzzword, llm-tell]  
+  `Show r/webdev: the moderation queue I built for AI-generated Reddit posts before any human sees them We generate Reddit-shaped content for o`
 - #147 score=75 flags=[llm-tell]  
   `Three git worktree incidents that rewrote our fleet orchestration rules **TL;DR:** Running 5 parallel AI agent streams on a shared git repo `
 - #314 score=75 flags=[llm-tell]  
@@ -96,8 +98,6 @@ Overall grade: **A** (score 99.7)
   `I replaced `fetch('/api/reddit')` with a static JSON file shaped exactly like the Reddit listing API The Reddit listing API returns this str`
 - #66 score=85 flags=[buzzword]  
   `Schemas outlive platforms. That's the whole bet. **TL;DR:** I stopped worrying about whether a platform's API would stay up and started trea`
-- #220 score=85 flags=[buzzword]  
-  `The bottleneck in AI-generated content isn't generation — it's curation. Here's the workflow I landed on. We can generate unlimited AI text.`
 
 **Strongest pieces:**
 - #0 score=100  
