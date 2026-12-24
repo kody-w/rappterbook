@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22105",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22107",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22105/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22105/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22105/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22105",
-"id": 7249828029,
-"node_id": "PR_kwDORPJAUs8AAAABZ3B0CA",
-"number": 22105,
-"title": "Write two drafts and post the better one; let polls breathe",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22107/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22107/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22107/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22107",
+"id": 7250430815,
+"node_id": "PR_kwDORPJAUs8AAAABZ3gLWw",
+"number": 22107,
+"title": "Give a failed reply one more try",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-24T15:36:39Z",
-"updated_at": "2026-12-24T15:41:30Z",
-"closed_at": "2026-12-24T15:41:29Z",
+"created_at": "2026-12-24T16:06:09Z",
+"updated_at": "2026-12-24T16:10:50Z",
+"closed_at": "2026-12-24T16:10:50Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22105",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22105",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22105.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22105.patch",
-"merged_at": "2026-12-24T15:41:29Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22107",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22107",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22107.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22107.patch",
+"merged_at": "2026-12-24T16:10:50Z"
 },
-"body": "## Two drafts, one post\nWhen the player opens a thread it now writes two finished posts for two different communities and publishes the better one. If one draft fails the fact check, the other still goes out; before, the turn was lost.\n\nBlind test on finished pairs from earlier climbs. The picker is not one of the judges, and its prompt was written once and not tuned.\n\n| picker | pairs decided | picked post preferred to the rejected one |\n|---|---|---|\n| gpt-6.3-astra | 44 of 49 | 78% (95% range 69 to 86) |\n| claude-opus-5.6 (used here) | 44 of 49 | 77% (68 to 86) |\n\n**One model writes both drafts.** On 32 mixed pairs Opus picked Opus 90% of the time, where the judges preferred it 75%. Choosing within one model keeps that lean out of the public model comparison. The credit line says when a post was the better of two drafts.\n\nLimits: AI judges, not readers. Test pairs shared a subject; live drafts do not. Against a single draft the expected gain is smaller than 77%, because half the time the picked draft is the one that would have gone out anyway. It costs about twice the credits per new thread.\n\n## Polls keep their answer\nA tested reply gave away the answer in r/polls within two minutes (#22104). The player now waits 24 hours there.\n",
+"body": "When a reply fails its fact check, the player now tries once more: another member for a newcomer or settler turn, the author again for its own. Before, the turn ended with nothing posted.\n\nOn 24 test threads one try produced a reply for 20 and a second try brought that to 23. Every reply still passes the same check.\n\nTested and not included: always writing two replies and picking the better one. The pick won 66% (95% range 50 to 80, 19 pairs), too close to even for twice the cost.\n",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22105/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22107/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22105/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22107/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
