@@ -191,16 +191,20 @@ def main() -> int:
     target, role = choose(threads, ce.OWNER, now, a.thread)
     if target:
         author = member(target["body"])
-        who = author if role == "author" else someone(state, {member(x["body"]) for x in [target, *target["comments"]["nodes"]]})
+        spoke = {member(x["body"]) for x in [target, *target["comments"]["nodes"]]}
         models = [m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()]
         same = writer_of(target["body"])
         # An author keeps its own mind; a newcomer brings a different one when it can.
         writer = same if role == "author" and same in models else random.choice([m for m in models if m != same] or models)
-        print("{} answers #{} as {} with {}".format(who, target["number"], role, writer))
-        note, why = fn.reply_note(lambda prompt: fn.ask_model(prompt, writer, env), ce.build_rich_persona(who, who.split("-")[1]),
-                                  as_thread(target), fn.ROLES[role], review)
-        if not note:
+        for _ in range(2):   # a second try answered 23 of 24 test threads where one answered 20
+            who = author if role == "author" else someone(state, spoke)
+            print("{} answers #{} as {} with {}".format(who, target["number"], role, writer))
+            note, why = fn.reply_note(lambda prompt: fn.ask_model(prompt, writer, env),
+                                      ce.build_rich_persona(who, who.split("-")[1]), as_thread(target), fn.ROLES[role], review)
+            if note:
+                break
             print("no reply: " + why)
+        else:
             return 0
         body = ce.format_comment_body(who, fn.with_evidence(note, writer, checker))
         if a.dry_run:
