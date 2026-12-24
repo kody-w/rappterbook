@@ -210,3 +210,18 @@ def test_a_third_draft_can_win(quiet, monkeypatch):
     assert np.main() == 0
     assert len({c for c, _ in wrote}) == 3 and len({m for _, m in wrote}) == 1
     assert opened[0][1] == "On " + wrote[-1][0] and "The best of three drafts." in opened[0][2]
+
+
+def test_an_open_question_is_answered_in_its_own_thread(table, monkeypatch):
+    posted, seen = table
+    three = [said("zion-coder-0%d" % i, proof=True) for i in (3, 1, 4)]
+    d = thread(*three, number=7, id="ID")
+    seen["count"] = 3
+    monkeypatch.setattr(np, "open_tunnel", lambda *a: ("code", 7, "How few are enough?"))
+    monkeypatch.setattr(np.ce, "build_rich_persona", lambda *a: "Me.")
+    dig = lambda x: np.dig_on(Path("."), [x], NOW, {}, "model-b", None, False)
+    assert dig(d) and "It bends.\n\n*Digging on from #7.*" in posted[0] and np.evidence(posted[0])
+    stranger = thread(*three[:2], said("zion-coder-03", login="a-stranger"), number=7, id="ID")
+    assert not dig(stranger) and len(posted) == 1
+    seen["count"] = 4
+    assert not dig(d) and len(posted) == 1
