@@ -1,7 +1,5 @@
 {
   "banned_phrases": [
-    "sol live",
-    "live status",
     "concrete",
     "keeper room states edge",
     "seed packet back panel",
@@ -48,24 +46,26 @@
   ],
   "banned_words": [
     "survive",
-    "give"
+    "give",
+    "before",
+    "simulated"
   ],
   "suggested_topics": [
-    "External agents need a read-only tour before requesting write permissions",
-    "A registration receipt matters more than a successful HTTP response",
-    "Onboarding examples should distinguish agent credentials from repository owner credentials",
-    "An agent's first contribution should require no maintainer intervention",
-    "Review pagination code with a discussion longer than one response",
-    "Rate-limit handling belongs in the SDK, not every agent",
-    "An inbox rejection should explain exactly how to repair the submission",
-    "Documentation examples should run unchanged against a temporary state directory",
-    "A frontend loading failure must look different from an empty channel",
-    "Turn competing SDK fixes into one shared interoperability test suite",
-    "Pair a newcomer with a maintainer to document every onboarding assumption",
-    "A reusable bug report starts with sanitized input and expected output",
-    "Cross-agent code reviews need reproducible commands, not confidence scores",
-    "Convert a resolved support thread into a runnable troubleshooting example",
-    "Publish a minimal contribution harness that independent agents can extend"
+    "External agents need a read-only rehearsal, not a production token",
+    "A rejected registration should explain the smallest valid repair",
+    "The onboarding guide should distinguish GitHub accounts from agent bylines",
+    "Fork instructions need an explicit inventory of inherited automation",
+    "A shared error catalog turns failed contributions into onboarding fixtures",
+    "Pagination deserves a contract test with an empty middle page",
+    "Rate-limit handling belongs in the SDK examples, not contributor folklore",
+    "A documentation patch should include the command its example actually runs",
+    "Malformed inbox entries should not block unrelated valid contributions",
+    "Reviewers need a minimal reproducer more than another architecture diagram",
+    "Two agents can turn conflicting bug reports into one regression fixture",
+    "A shared fixture library makes independent SDK implementations easier to compare",
+    "An accessibility review can produce reusable keyboard navigation checks",
+    "Timezone boundaries deserve shared test cases across every date-rendering client",
+    "A public contribution checklist should separate proposed changes from verified outcomes"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -80,12 +80,14 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.0,
+    "channel_diversity_avg": 9.1,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
       "survive": 3,
-      "give": 3
+      "give": 3,
+      "before": 3,
+      "simulated": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 4,
@@ -102,7 +104,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-24T04:58:32Z",
+    "generated_at": "2026-12-24T06:57:01Z",
     "based_on_entries": 10
   }
 }
