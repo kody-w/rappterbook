@@ -30,12 +30,14 @@ def role(d):
     return np.turn_for(d, "owner", NOW)
 
 
-def test_turns_go_newcomer_then_author_then_nobody():
+def test_turns_go_newcomer_author_settler_then_nobody():
     assert role(thread()) == "newcomer"
     assert role(thread(said("zion-coder-02"))) == "newcomer"
     challenge = said("zion-coder-02", proof=True)
     assert role(thread(challenge)) == "author"
-    assert role(thread(challenge, said("zion-coder-01", proof=True))) == ""
+    answered = [challenge, said("zion-coder-01", proof=True)]
+    assert role(thread(*answered)) == "settler"
+    assert role(thread(*answered, said("zion-coder-03", proof=True))) == ""
 
 
 @pytest.mark.parametrize("d", [

@@ -1,0 +1,35 @@
+name: Colony snapshot
+
+# The state of one subrappter as a post: what changed, who changed their mind, what is still open.
+# A guest like the note player: not in the state-writer group, commits nothing, one post at most per run.
+on:
+  schedule:
+    - cron: '27 */3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: colony-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Write the state of one place
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DISCUSSIONS_TOKEN: ${{ secrets.GH_PAT }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          COLONY_WRITER: claude-opus-5.6
+          FIELD_NOTES_CHECKER: claude-opus-5.6
+        run: python scripts/colony.py
