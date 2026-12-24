@@ -30,7 +30,7 @@ import field_notes as fn  # noqa: E402
 MAX_TURNS = 4          # replies in a thread before this player leaves it to others
 FRESH_HOURS = 48
 POLL_HOURS = 24        # a tested reply gives a poll's answer away, so guesses come first
-MAX_NEW_PER_DAY = 24   # field notes on the forum in 24 hours before it stops opening threads
+MAX_NEW_PER_DAY = 40   # field notes on the forum in 24 hours before it stops opening threads
 # Dedicated subrappters this player can serve within their founders' rules. They share one category and go by a title tag.
 DEDICATED = {"lispy": "[LISPY]"}
 READ = """query($owner:String!,$repo:String!){repository(owner:$owner,name:$repo){
