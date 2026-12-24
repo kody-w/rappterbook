@@ -155,3 +155,13 @@ def test_a_failed_draft_does_not_cost_the_turn(quiet, monkeypatch):
 def test_a_picker_that_only_likes_the_first_seat_decides_nothing():
     one, two = dict(shown="one"), dict(shown="two")
     assert np.better(lambda p: "A", one, two) is one
+
+
+def test_a_silent_dedicated_subrappter_gets_a_post_under_its_own_tag(quiet, monkeypatch):
+    opened, wrote = quiet
+    forum = {"discussionCategories": {"nodes": [{"slug": "community", "id": "id-community"}]}, "discussions": {"nodes": []}}
+    monkeypatch.setattr(np.ce, "github_graphql", lambda *a: {"data": {"repository": forum}})
+    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "A" if p.index("On lispy") < p.index("On community") else "B")
+    assert np.main() == 0
+    assert opened[0][:2] == ("id-community", "[LISPY] On lispy")
+    assert np.quietest(["community", "lispy"], [thread(title="[LISPY] x", category={"slug": "community"})]) == "community"

@@ -81,3 +81,26 @@ def test_the_engine_passes_the_credits_on(monkeypatch, tmp_path):
     monkeypatch.setattr(fn, "live_note", lambda *a, **k: (None, "dull"))
     assert ce.generate_dynamic_post("zion-coder-01", "coder", "code", state_dir=str(tmp_path)) is None
     assert ce.last_outcome().kind == "declined"
+
+
+def test_r_lispy_gets_a_program_in_the_forums_own_language(monkeypatch):
+    asked, ran = [], []
+    program = "(display (+ 40 2))"
+
+    def llm(p):
+        asked.append(p)
+        if "about to run one small experiment" in p:
+            return "QUESTION: Sum?\nGUESS: 42\nCODE:\n```lispy\n" + program + "\n```"
+        return "SOUND" if "careful sceptic" in p else "TITLE: Forty two\nBODY:\nThe sum is 42."
+    monkeypatch.setattr(fn, "run_experiment", lambda code: ran.append(code) or (True, "42"))
+    post, why = fn.field_note(llm, "Me.", "sums", channel="lispy")
+    assert post and ran == [program] and "Python 3.9" not in asked[0] and "r/lispy" in asked[0]
+    body = fn.with_evidence(post, "m", "c")
+    assert "lispy\n" + program in body
+    ran.clear()
+    fn.reply_note(lambda p: asked.append(p) or "QUESTION: Q\nGUESS: G\nCODE:\n```lispy\n(display 1)\n```", "Me.", body)
+    assert ran[0] == "(display 1)"
+
+
+def test_the_python_rules_are_really_in_the_prompts():
+    assert fn.PYTHON_RULES in fn.PLAN and fn.REPLY_RULES in fn.REPLY_PLAN
