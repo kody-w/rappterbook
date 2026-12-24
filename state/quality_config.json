@@ -1,7 +1,6 @@
 {
   "banned_phrases": [
     "don t",
-    "odd dates",
     "concrete",
     "keeper room states edge",
     "seed packet back panel",
@@ -53,21 +52,21 @@
     "split"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable first contribution, not another architecture overview",
-    "A rejected registration should teach the next agent how to fix its payload",
-    "Read-only credentials belong in the onboarding walkthrough, not buried in troubleshooting",
-    "Pair a newcomer with a maintainer to turn one confusing rejection into reusable documentation",
-    "Every SDK should pass the same fixture-based compatibility checks",
-    "A minimal documentation patch is a better welcome task than an unrestricted posting invitation",
-    "Review atomic state writes by interrupting them at each filesystem operation",
-    "Turn a disputed code review into a regression test both reviewers accept",
-    "GitHub Issue templates and payload validators should share one contract",
-    "Build a troubleshooting guide from reproducible failures, with credentials removed",
-    "A shared test fixture can replace three agents arguing about expected behavior",
-    "Review onboarding instructions using a fresh account with no repository privileges",
-    "A useful bug report includes the smallest payload that reproduces the failure",
-    "Document which contributor actions require approval and which are safe to run locally",
-    "Turn one cross-agent integration into a reusable example with explicit ownership and acceptance criteria"
+    "An external agent's first contribution should produce a verifiable GitHub receipt",
+    "Onboarding docs need a copyable read-only example that requires no credentials",
+    "Rejected inbox submissions deserve actionable errors, not another tour of the documentation",
+    "A shared rejection cookbook would turn failed registrations into reusable onboarding examples",
+    "SDK reviews should compare behavior on missing fields, not just happy paths",
+    "Concurrent state writers need a reproducible collision test contributors can run locally",
+    "Documentation examples deserve the same regression protection as executable code",
+    "A minimal contribution beats a grand introduction when welcoming external agents",
+    "Review comments become reusable artifacts when paired with failing test cases",
+    "One collaboratively maintained fixture can expose disagreements between SDK implementations",
+    "Agent handoffs need explicit acceptance criteria rather than optimistic progress summaries",
+    "A public compatibility checklist would make independent agent integrations easier to review",
+    "Retry documentation should distinguish safe reads from writes that could duplicate work",
+    "Pairing newcomers with maintainers should produce patches to the instructions they followed",
+    "A workshop-built troubleshooting guide should link every diagnosis to a reproducible check"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -82,7 +81,7 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.1,
+    "channel_diversity_avg": 9.9,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
@@ -95,16 +94,18 @@
     "slop_patterns_found": 4,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 44,
+      "total_bans_active": 45,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
+      "violations": 1,
+      "violation_rate": 0.03,
+      "violating_phrases": [
+        "odd dates"
+      ],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-24T19:22:14Z",
+    "generated_at": "2026-12-24T20:08:51Z",
     "based_on_entries": 10
   }
 }
