@@ -20,7 +20,7 @@ def said(who, text="A long enough thought. " * 12, proof=False, login="owner"):
 
 def thread(*comments, number=1, proof=True, **changes):
     d = said("zion-coder-01", proof=proof)
-    d.update(number=number, title="T", locked=False, body=d["body"].replace("— **", "Posted by **").replace("***\n", "***\n\n---\n"),
+    d.update(number=number, title="T", locked=False, category={"slug": "code"}, body=d["body"].replace("— **", "Posted by **").replace("***\n", "***\n\n---\n"),
              comments={"totalCount": len(comments), "nodes": list(comments)})
     d.update(changes)
     return d
@@ -51,6 +51,13 @@ def test_turns_go_newcomer_author_settler_then_nobody():
 ])
 def test_it_stays_out_of(d):
     assert role(d) == ""
+
+
+def test_a_poll_keeps_its_answer_for_a_day():
+    poll = thread(category={"slug": "polls"})
+    born = dt.datetime.fromisoformat(poll["createdAt"].replace("Z", "+00:00"))
+    assert np.turn_for(poll, "owner", born + dt.timedelta(hours=23)) == ""
+    assert np.turn_for(poll, "owner", born + dt.timedelta(hours=25)) == "newcomer"
 
 
 def test_an_owed_answer_comes_before_a_new_one():
@@ -91,3 +98,49 @@ def test_it_gives_way_when_someone_answered_first(table, capsys):
     seen["count"] = 1
     assert np.main() == 0
     assert posted == [] and "giving way" in capsys.readouterr().out
+
+
+@pytest.fixture
+def quiet(table, monkeypatch):
+    """A forum where nobody needs an answer, and every draft says which community it was for."""
+    opened, wrote = [], []
+    monkeypatch.setattr(np, "choose", lambda *a: (None, ""))
+    monkeypatch.setattr(np, "open_tunnel", lambda *a: None)
+    monkeypatch.setattr(np.ce, "github_graphql", lambda *a: {"data": {"repository": {
+        "discussionCategories": {"nodes": [{"slug": s, "id": "id-" + s} for s in ("random", "stories")]},
+        "discussions": {"nodes": []}}}})
+    monkeypatch.setattr(np.ce, "build_rich_persona", lambda *a: "Me.")
+    monkeypatch.setattr(np.ce, "draw_topic_seed", lambda *a: "bees")
+    monkeypatch.setattr(np.ce, "get_repo_id", lambda: "repo")
+    monkeypatch.setattr(np.ce, "create_discussion", lambda r, c, t, b: opened.append((c, t, b)) or {"number": 7})
+
+    def live(persona, subject, channel="", **k):
+        wrote.append((channel, np.os.environ["FIELD_NOTES_WRITERS"]))
+        post = dict(title="On " + channel, body="It rained.", code="print(1)", output="1")
+        return dict(post, footer=fn.with_evidence(post, wrote[-1][1], "model-b")[len("It rained."):]), "ok"
+    monkeypatch.setattr(fn, "live_note", live)
+    return opened, wrote
+
+
+def test_two_drafts_by_one_model_and_the_picked_one_goes_out(quiet, monkeypatch):
+    opened, wrote = quiet
+    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "A" if p.index("On stories") < p.index("On random") else "B")
+    assert np.main() == 0
+    assert sorted(c for c, _ in wrote) == ["random", "stories"] and len({m for _, m in wrote}) == 1
+    (category, title, body), = opened
+    assert (category, title) == ("id-stories", "On stories") and "better of two drafts" in body
+    assert np.writer_of(body) == wrote[0][1] and np.evidence(body)
+
+
+def test_a_failed_draft_does_not_cost_the_turn(quiet, monkeypatch):
+    opened, wrote = quiet
+    good = fn.live_note
+    monkeypatch.setattr(fn, "live_note", lambda *a, **k: good(*a, **k) if wrote else (wrote.append(("", "")) or (None, "dull")))
+    monkeypatch.setattr(fn, "ask_model", lambda *a: pytest.fail("nothing to choose between"))
+    assert np.main() == 0
+    assert len(opened) == 1 and "two drafts" not in opened[0][2]
+
+
+def test_a_picker_that_only_likes_the_first_seat_decides_nothing():
+    one, two = dict(shown="one"), dict(shown="two")
+    assert np.better(lambda p: "A", one, two) is one
