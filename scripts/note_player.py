@@ -176,7 +176,7 @@ def say_where_it_stands(d: dict, ask, review, dry_run: bool) -> None:
     prompt = STANDS.format(persona=ce.build_rich_persona(who, who.split("-")[1]), thread=thread)
     problem = ""
     for _ in range(3):
-        said = ask(prompt + problem).strip()
+        said = re.sub(r"^\W*update\W+", "", ask(prompt + problem).strip(), flags=re.I)
         bad = fn.invented_numbers(said, thread)
         verdict = "numbers not in the thread: " + ", ".join(bad) if bad else review(STANDS_CHECK.format(thread=thread, u=said)).strip()
         if verdict.upper().startswith("SOUND"):

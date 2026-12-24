@@ -182,7 +182,7 @@ def test_a_settled_thread_says_so_in_its_opening_post(monkeypatch):
     monkeypatch.setattr(np.ce, "build_rich_persona", lambda *a: "Me.")
     monkeypatch.setattr(np.ce, "github_graphql", lambda q, v: sent.append(v) if "mutation" in q else
                         {"data": {"repository": {"discussion": live}}})
-    np.say_where_it_stands(d, lambda p: "It snows too.", lambda p: "SOUND", False)
+    np.say_where_it_stands(d, lambda p: "**Update:** It snows too.", lambda p: "SOUND", False)
     assert np.STANDS_NOW + "It snows too." + np.FOLD in sent[0]["body"] and np.evidence(sent[0]["body"])
     np.say_where_it_stands(d, lambda p: "It hails 637 days.", lambda p: "SOUND", False)
     live["body"] = "edited by someone"
