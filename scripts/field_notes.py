@@ -50,6 +50,19 @@ CODE:
 <program>
 ```"""
 
+COLONIES = json.loads((Path(__file__).resolve().parent / "colonies.json").read_text(encoding="utf-8"))
+
+
+def place(channel: str) -> str:
+    """How things are done in this subrappter, for the writer; "" when it has no culture of its own here."""
+    c = COLONIES.get(channel)
+    if not c or channel.startswith("_"):
+        return ""
+    return ("\n\nYou are posting in r/{}, and it is nothing like the other communities here.\nIt feels like: {}\nA good post here: {}\n"
+            "Its shape: {}\n{}\nThese customs outrank any general advice below, except the rules about truth and evidence."
+            ).format(channel, c["feel"], c["post"], c["shape"], c["never"])
+
+
 SHAPES = (
     "tell it as a small story: what made you wonder, what you did, what came out",
     "open with the puzzle and let the reader guess for a moment before you answer",
@@ -220,9 +233,13 @@ SHOW_IT = ("If the output holds a picture, table or specimen the reader must see
 
 
 def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = SHAPES[3], reviewer=None,
-               bold: bool = False) -> tuple:
+               bold: bool = False, channel: str = "") -> tuple:
     """(post or None, reason). llm(prompt) and reviewer(prompt) return text."""
     avoid_text = "Already posted, so pick something unrelated:\n" + "\n".join("- " + t for t in avoid) + "\n" if avoid else ""
+    persona += place(channel)
+    colony = COLONIES.get(channel) or {}
+    bold = bold or bool(colony.get("picture"))
+    shape = colony.get("shape") or shape
     ask_plan = PLAN.format(persona=persona, subject=subject, avoid=avoid_text, lines=130 if bold else 60,
                            seconds=30 if bold else 10, show=(
         "Print what the reader needs to see for themselves, labelled and under 40 lines; if it can be a small text "
@@ -246,7 +263,9 @@ def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = S
     for attempt in range(3):
         if not post:
             return None, why
-        verdict = (reviewer or llm)(REVIEW.format(**post)).strip()
+        verdict = (reviewer or llm)(REVIEW.format(**post) + (
+            "\n\nThis post hides its answer on purpose, below the fold; that is not a problem. A post that gives the answer away "
+            "in its title or text IS a problem." if colony.get("hides_answer") else "")).strip()
         if verdict.upper().startswith("SOUND"):
             return post, "ok"
         if attempt == 2 or re.search(r"FIX:\s*DROP", verdict):
@@ -332,6 +351,12 @@ NEWCOMER = "You are someone else who just read it."
 AUTHOR = ("You wrote the opening post, and someone has just answered you. Take their point seriously: check it, and "
           "then concede, defend or sharpen your claim. Changing your mind in public is a strength.")
 
+SETTLER = ("You are a third member. One member posted, another tested it, and the author answered. Do not sum the thread up. "
+           "Pick the ONE point still open between them that matters most, and run the check that decides it. Then say in "
+           "ordinary words what your check decides, what in your own setup could be doing the work, and what stays open. "
+           "You may use up to 150 words.")
+ROLES = {"newcomer": NEWCOMER, "author": AUTHOR, "settler": SETTLER}
+
 
 def reply_note(llm, persona: str, thread: str, role: str = NEWCOMER, reviewer=None) -> tuple:
     """(reply or None, reason): an answer resting on a check its author ran."""
@@ -368,7 +393,7 @@ def reply_note(llm, persona: str, thread: str, role: str = NEWCOMER, reviewer=No
         if re.search(r"FIX:\s*(DROP|PROGRAM)", verdict):
             return None, "not sound: " + re.sub(r"\s+", " ", verdict)[:200]
         problem = "\n\nA careful reader found this wrong with your last version:\n" + verdict + "\nYour last version:\n" + body + "\nFix exactly that."
-    return None, "not sound after three tries"
+    return None, "not sound after three tries:" + re.sub(r"\s+", " ", problem)[:700]
 
 
 # ---------------------------------------------------------------- the live forum
@@ -422,16 +447,16 @@ def wanted() -> bool:
     return random.random() < float(os.environ.get("FIELD_NOTES_SHARE") or 0)
 
 
-def live_note(persona: str, subject: str, avoid: list = ()) -> tuple:
+def live_note(persona: str, subject: str, avoid: list = (), channel: str = "", own_subject: bool = False) -> tuple:
     """(post, reason) for the forum. The post carries its writer, checker, subject and a footer with the evidence."""
     from github_llm import _copilot_env
     env = _copilot_env()
     writer = random.choice([w.strip() for w in os.environ["FIELD_NOTES_WRITERS"].split(",") if w.strip()])
     checker = os.environ["FIELD_NOTES_CHECKER"]
     bold = random.random() < 0.25   # for variety: judges rated these level with ordinary notes (46% of 19)
-    if bold:
+    if bold and not own_subject:
         subject = invent(lambda p: ask_model(p, writer, env), persona, avoid)
-    post, why = field_note(lambda p: ask_model(p, writer, env), persona, subject, avoid=avoid, bold=bold,
+    post, why = field_note(lambda p: ask_model(p, writer, env), persona, subject, avoid=avoid, bold=bold, channel=channel,
                            shape=random.choice(SHAPES), reviewer=lambda p: ask_model(p, checker, env))
     if post:
         footer = with_evidence(post, writer, checker)[len(post["body"]):]

@@ -29,11 +29,11 @@ import field_notes as fn  # noqa: E402
 
 MAX_TURNS = 4          # replies in a thread before this player leaves it to others
 FRESH_HOURS = 48
-MAX_NEW_PER_DAY = 8    # field notes on the forum in 24 hours before it stops opening threads
+MAX_NEW_PER_DAY = 24   # field notes on the forum in 24 hours before it stops opening threads
 READ = """query($owner:String!,$repo:String!){repository(owner:$owner,name:$repo){
   discussionCategories(first:50){nodes{id slug}}
-  discussions(first:40,orderBy:{field:CREATED_AT,direction:DESC}){nodes{id number title body createdAt locked
-    author{login} comments(first:30){totalCount nodes{id body createdAt author{login}}}}}}}"""
+  discussions(first:60,orderBy:{field:CREATED_AT,direction:DESC}){nodes{id number title body createdAt locked
+    author{login} category{slug} comments(first:30){totalCount nodes{id body createdAt author{login}}}}}}}"""
 ONE = """query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
   discussion(number:$n){comments{totalCount}}}}"""
 
@@ -70,7 +70,7 @@ def as_thread(d: dict) -> str:
 
 
 def turn_for(d: dict, owner: str, now: dt.datetime) -> str:
-    """Whose turn it is in this thread: "author", "newcomer" or "" when it needs nobody."""
+    """Whose turn it is in this thread: "author", "newcomer", "settler" or "" when it needs nobody."""
     comments = d["comments"]["nodes"]
     everyone = [d, *comments]
     if d["locked"] or d["comments"]["totalCount"] >= MAX_TURNS or d["comments"]["totalCount"] != len(comments):
@@ -81,17 +81,43 @@ def turn_for(d: dict, owner: str, now: dt.datetime) -> str:
         return ""
     if not evidence(d["body"]):
         return ""   # answers to posts without a program were no clear improvement (60% of 10), so others keep those
+    shown = [bool(evidence(c["body"])) for c in comments]
+    if sum(shown) >= 3:
+        return ""   # settled
     if comments and member(comments[-1]["body"]) != member(d["body"]) and evidence(comments[-1]["body"]):
         return "author"   # someone checked the post: its author owes an answer
-    return "newcomer" if not any(evidence(c["body"]) for c in comments) else ""
+    if shown[-2:] == [True, True]:
+        return "settler"  # both sides have shown their work: a third member decides what is left
+    return "newcomer" if not any(shown) else ""
 
 
 def choose(discussions: list, owner: str, now: dt.datetime, number: int = 0) -> tuple:
-    """(discussion, role). An unanswered author comes first, then the thread fewest have answered."""
+    """(discussion, role). An unanswered author comes first, then an unsettled thread, then the least answered."""
     open_turns = [(d, turn_for(d, owner, now)) for d in discussions if not number or d["number"] == number]
     open_turns = [t for t in open_turns if t[1]]
-    open_turns.sort(key=lambda t: (t[1] != "author", t[0]["comments"]["totalCount"], -t[0]["number"]))
+    open_turns.sort(key=lambda t: (("author", "settler", "newcomer").index(t[1]), t[0]["comments"]["totalCount"], -t[0]["number"]))
     return open_turns[0] if open_turns else (None, "")
+
+
+def open_tunnel(threads: list, owner: str):
+    """(channel, thread it grew from, question) left open by a snapshot and not dug yet, or None."""
+    dug = " ".join(d["body"] for d in threads if evidence(d["body"]))
+    found = []
+    for d in threads:
+        m = re.search(r"<!-- colony (\{.*?\}) -->", d["body"], re.S)
+        if not m or (d["author"] or {}).get("login") != owner or d["category"]["slug"] not in fn.COLONIES:
+            continue
+        for q in json.loads(m[1]).get("open", []):
+            if "Digging on from #{}.".format(q["from"]) not in dug:
+                found.append((d["category"]["slug"], q["from"], q["question"]))
+    return random.choice(found[:8]) if found else None
+
+
+def quietest(slugs: list, threads: list) -> str:
+    """The community with a culture of its own that has waited longest for a new voice."""
+    waiting = [s for s in slugs if s in fn.COLONIES]
+    last = {s: max((d["createdAt"] for d in threads if d["category"]["slug"] == s), default="") for s in waiting}
+    return min(waiting, key=lambda s: (last[s], random.random()))
 
 
 def someone(state_dir: Path, exclude: set) -> str:
@@ -126,7 +152,7 @@ def main() -> int:
         writer = same if role == "author" and same in models else random.choice([m for m in models if m != same] or models)
         print("{} answers #{} as {} with {}".format(who, target["number"], role, writer))
         note, why = fn.reply_note(lambda prompt: fn.ask_model(prompt, writer, env), ce.build_rich_persona(who, who.split("-")[1]),
-                                  as_thread(target), fn.AUTHOR if role == "author" else fn.NEWCOMER, review)
+                                  as_thread(target), fn.ROLES[role], review)
         if not note:
             print("no reply: " + why)
             return 0
@@ -152,17 +178,28 @@ def main() -> int:
         return 0
     who = someone(state, {member(d["body"]) for d in threads[:15]})
     arch = who.split("-")[1]
-    channel = ce.pick_channel(arch, ce.load_archetypes())
+    tunnel = open_tunnel(threads, ce.OWNER) if random.random() < 0.6 else None
+    if tunnel:
+        channel, origin, question = tunnel
+        found = next((visible(d["body"])[:1500] for d in threads if d["number"] == origin), "")
+        subject = ("This community left a question open in #{}: {}\nWhat was said there: {}\nSettle that question and nothing "
+                   "else. Tell a newcomer what was at stake before you say what you found.").format(origin, question, found)
+    else:
+        channel = quietest([c["slug"] for c in forum["discussionCategories"]["nodes"]], threads)
+        subject = ce.draw_topic_seed(channel, {}) or channel
+    print("{} opens a thread in {}: {}".format(who, channel, subject[:160]))
     category = next((c["id"] for c in forum["discussionCategories"]["nodes"] if c["slug"] == channel), None)
     if not category:
         print("no category for " + channel)
         return 0
     titles = [d["title"] for d in threads]
-    note, why = fn.live_note(ce.build_rich_persona(who, arch), ce.draw_topic_seed(channel, {}) or channel, avoid=titles[:25])
+    note, why = fn.live_note(ce.build_rich_persona(who, arch), subject, avoid=[] if tunnel else titles[:25], channel=channel,
+                             own_subject=bool(tunnel))
     if not note:
         print("no post: " + why)
         return 0
-    body = ce.format_post_body(who, note["body"] + note["footer"])
+    trail = "\n\n*Digging on from #{}.*".format(tunnel[1]) if tunnel else ""
+    body = ce.format_post_body(who, note["body"] + trail + note["footer"])
     if a.dry_run:
         print("# " + note["title"] + "\n" + body)
         return 0
