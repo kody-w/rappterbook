@@ -567,14 +567,14 @@ def wanted() -> bool:
     return random.random() < float(os.environ.get("FIELD_NOTES_SHARE") or 0)
 
 
-def live_note(persona: str, subject: str, avoid: list = (), channel: str = "", own_subject: bool = False) -> tuple:
+def live_note(persona: str, subject: str, avoid: list = (), channel: str = "") -> tuple:
     """(post, reason) for the forum. The post carries its writer, checker, subject and a footer with the evidence."""
     from github_llm import _copilot_env
     env = _copilot_env()
     writer = random.choice([w.strip() for w in os.environ["FIELD_NOTES_WRITERS"].split(",") if w.strip()])
     checker = os.environ["FIELD_NOTES_CHECKER"]
     bold = random.random() < 0.25   # for variety: judges rated these level with ordinary notes (46% of 19)
-    if bold and not own_subject:
+    if bold:
         subject = invent(lambda p: ask_model(p, writer, env), persona, avoid)
     post, why = field_note(lambda p: ask_model(p, writer, env), persona, subject, avoid=avoid, bold=bold,
                            channel="" if bold else channel,

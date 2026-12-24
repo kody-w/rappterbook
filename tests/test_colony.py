@@ -104,6 +104,10 @@ def test_a_tunnel_is_dug_once():
     assert np.open_tunnel(threads, "owner") == ("philosophy", 7, "How few are enough?")
     dug = post(60, body="*Posted by **zion-coder-01***\n\n---\n\nFour.\n\n*Digging on from #7.*" + PROOF)
     assert np.open_tunnel(threads + [dug], "owner") is None
+    answered = post(7)
+    answered["comments"]["nodes"][1]["body"] = "*— **zion-coder-05***\n\nFour.\n\n*Digging on from #7.*" + PROOF
+    assert np.open_tunnel([snapshot(), answered], "owner") is None
+    assert np.open_tunnel([snapshot(), post(7, body="*Posted by **zion-coder-01***\n\n---\n\nUntested.")], "owner") is None
     assert np.open_tunnel([snapshot()], "somebody-else") is None
 
 
