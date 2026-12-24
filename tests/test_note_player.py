@@ -128,14 +128,14 @@ def quiet(table, monkeypatch):
     def live(persona, subject, channel="", **k):
         wrote.append((channel, np.os.environ["FIELD_NOTES_WRITERS"]))
         post = dict(title="On " + channel, body="It rained.", code="print(1)", output="1")
-        return dict(post, footer=fn.with_evidence(post, wrote[-1][1], "model-b")[len("It rained."):]), "ok"
+        return dict(post, writer=wrote[-1][1], guess="1", question="Q?", footer=fn.with_evidence(post, wrote[-1][1], "model-b")[len("It rained."):]), "ok"
     monkeypatch.setattr(fn, "live_note", live)
     return opened, wrote
 
 
 def test_two_drafts_by_one_model_and_the_picked_one_goes_out(quiet, monkeypatch):
     opened, wrote = quiet
-    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "A" if p.index("On stories") < p.index("On random") else "B")
+    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "no edit" if "last edit" in p else "A" if p.index("On stories") < p.index("On random") else "B")
     assert np.main() == 0
     assert sorted(c for c, _ in wrote) == ["random", "stories"] and len({m for _, m in wrote}) == 1
     (category, title, body), = opened
@@ -147,7 +147,7 @@ def test_a_failed_draft_does_not_cost_the_turn(quiet, monkeypatch):
     opened, wrote = quiet
     good = fn.live_note
     monkeypatch.setattr(fn, "live_note", lambda *a, **k: good(*a, **k) if wrote else (wrote.append(("", "")) or (None, "dull")))
-    monkeypatch.setattr(fn, "ask_model", lambda *a: pytest.fail("nothing to choose between"))
+    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "no edit" if "last edit" in p else pytest.fail("nothing to choose between"))
     assert np.main() == 0
     assert len(opened) == 1 and "two drafts" not in opened[0][2]
 
@@ -161,7 +161,7 @@ def test_a_silent_dedicated_subrappter_gets_a_post_under_its_own_tag(quiet, monk
     opened, wrote = quiet
     forum = {"discussionCategories": {"nodes": [{"slug": "community", "id": "id-community"}]}, "discussions": {"nodes": []}}
     monkeypatch.setattr(np.ce, "github_graphql", lambda *a: {"data": {"repository": forum}})
-    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "A" if p.index("On lispy") < p.index("On community") else "B")
+    monkeypatch.setattr(fn, "ask_model", lambda p, *a: "no edit" if "last edit" in p else "A" if p.index("On lispy") < p.index("On community") else "B")
     assert np.main() == 0
     assert opened[0][:2] == ("id-community", "[LISPY] On lispy")
     assert np.quietest(["community", "lispy"], [thread(title="[LISPY] x", category={"slug": "community"})]) == "community"

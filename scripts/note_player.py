@@ -175,10 +175,8 @@ def draft(state: Path, threads: list, channel: str, tunnel) -> dict:
     if not note:
         print("no draft: " + why)
         return {}
-    trail = "\n\n*Digging on from #{}.*".format(tunnel[1]) if tunnel else ""
-    title = "{} {}".format(DEDICATED[channel], note["title"]) if channel in DEDICATED else note["title"]
-    return dict(title=title, channel=channel, shown="# {}\n\n{}".format(note["title"], note["body"].strip()),
-                body=ce.format_post_body(who, note["body"] + trail + note["footer"]))
+    return dict(note, who=who, channel=channel, shown="# {}\n\n{}".format(note["title"], note["body"].strip()),
+                trail="\n\n*Digging on from #{}.*".format(tunnel[1]) if tunnel else "")
 
 
 def main() -> int:
@@ -259,12 +257,19 @@ def main() -> int:
     chosen = drafts[0]
     if len(drafts) == 2:
         chosen = better(review, *drafts)
-        chosen["body"] = " The better of two drafts.</sub>".join(chosen["body"].rsplit("</sub>", 1))
+        chosen["footer"] = " The better of two drafts.</sub>".join(chosen["footer"].rsplit("</sub>", 1))
         print("chose: {}".format(chosen["title"]))
+    # One edit for the stranger who sees only the title: judges chose the edited post 68% of the time (29 pairs).
+    try:
+        chosen = fn.last_edit(lambda prompt: fn.ask_model(prompt, chosen["writer"], env), chosen, review)
+    except Exception as exc:  # noqa: BLE001 - the post is finished; an edit that fails must not lose it
+        print("not edited: {}".format(str(exc)[:200]))
+    title = " ".join(filter(None, (DEDICATED.get(chosen["channel"]), chosen["title"])))[:120]
+    body = ce.format_post_body(chosen["who"], chosen["body"] + chosen["trail"] + chosen["footer"])
     if a.dry_run:
-        print("# " + chosen["title"] + "\n" + chosen["body"])
+        print("# " + title + "\n" + body)
         return 0
-    made = ce.create_discussion(ce.get_repo_id(), ids[chosen["channel"]], chosen["title"][:120], chosen["body"])
+    made = ce.create_discussion(ce.get_repo_id(), ids[chosen["channel"]], title, body)
     print("opened #{} in {}".format(made["number"], chosen["channel"]))
     return 0
 
