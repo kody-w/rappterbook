@@ -115,3 +115,14 @@ def test_the_python_rules_are_really_in_the_prompts():
 def test_a_last_edit_must_pass_the_same_checks(said, verdict, kept):
     post = dict(title="Old", body="5.188007 drops.", question="Q", guess="G", code="print(5.188007)", output="5.188007")
     assert fn.last_edit(lambda p: said, post, lambda p: verdict)["title"] == kept
+
+
+@pytest.mark.parametrize("said,verdict,kept", [
+    ("About one in three. Your claim stands.", "SOUND", "About one in three. Your claim stands."),
+    ("About one in three.", "It drops the verdict.", "Old"),
+    ("About 77 of them.", "SOUND", "Old"),
+    ("", "SOUND", "Old"),
+])
+def test_a_reply_keeps_its_verdict_through_the_last_edit(said, verdict, kept):
+    reply = dict(body="Old", guess="G", code="print(0.3149)", output="0.3149")
+    assert fn.last_reply_edit(lambda p: said, reply, "The thread.", lambda p: verdict)["body"] == kept

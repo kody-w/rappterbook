@@ -297,6 +297,11 @@ def main() -> int:
             print("no reply: " + why)
         else:
             return 0
+        # Half the figures, same verdict: judges preferred the edited reply 64% of the time (36 live replies).
+        try:
+            note = fn.last_reply_edit(lambda prompt: fn.ask_model(prompt, writer, env), note, as_thread(target), review)
+        except Exception as exc:  # noqa: BLE001 - the reply is finished; an edit that fails must not lose it
+            print("not edited: {}".format(str(exc)[:200]))
         body = ce.format_comment_body(who, fn.with_evidence(note, writer, checker))
         if a.dry_run:
             print(body)
