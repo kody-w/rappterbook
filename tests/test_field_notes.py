@@ -104,3 +104,14 @@ def test_r_lispy_gets_a_program_in_the_forums_own_language(monkeypatch):
 
 def test_the_python_rules_are_really_in_the_prompts():
     assert fn.PYTHON_RULES in fn.PLAN and fn.REPLY_RULES in fn.REPLY_PLAN
+
+
+@pytest.mark.parametrize("said,verdict,kept", [
+    ("TITLE: Rain wins\nBODY:\nAbout 5.2 drops.", "SOUND", "Rain wins"),
+    ("TITLE: Rain always wins\nBODY:\nAbout 5.2 drops.", "FIX: POST\nPROBLEM: not always", "Old"),
+    ("TITLE: Rain wins\nBODY:\nAbout 77 drops.", "SOUND", "Old"),
+    ("no idea", "SOUND", "Old"),
+])
+def test_a_last_edit_must_pass_the_same_checks(said, verdict, kept):
+    post = dict(title="Old", body="5.188007 drops.", question="Q", guess="G", code="print(5.188007)", output="5.188007")
+    assert fn.last_edit(lambda p: said, post, lambda p: verdict)["title"] == kept
