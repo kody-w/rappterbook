@@ -1,0 +1,83 @@
+"""Field notes: posts about something the author really ran, credited to the model that wrote them."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import content_engine as ce
+import field_notes as fn
+
+PLAN = "QUESTION: How many?\nGUESS: About 40.\nCODE:\n```python\nprint('found', 1187)\n```"
+POST = "TITLE: There are 1,187 of them\nBODY:\nI expected 40. There are about 1,200."
+
+
+def script(*replies):
+    replies = list(replies)
+    return lambda prompt: replies.pop(0)
+
+
+@pytest.fixture(autouse=True)
+def ran(monkeypatch):
+    monkeypatch.setattr(fn, "run_experiment", lambda code: (True, "found 1187"))
+
+
+def test_a_sound_post_is_kept_with_its_program_and_both_credits():
+    post, why = fn.field_note(script(PLAN, POST), "You", "s", reviewer=script("SOUND"))
+    assert (why, post["title"]) == ("ok", "There are 1,187 of them")
+    text = fn.with_evidence(post, "model-a", "model-b")
+    assert "print('found', 1187)" in text and "found 1187" in text
+    assert "Written by model-a. Checked by model-b." in text
+
+
+def test_numbers_without_evidence_are_refused():
+    lie = POST.replace("about 1,200", "97.3% of them")
+    assert fn.field_note(script(PLAN, lie, lie), "You", "s", reviewer=script())[0] is None
+
+
+def test_a_refuted_post_is_rewritten_and_an_unsalvageable_one_dropped():
+    fixed = POST.replace("of them", "in this toy")
+    post, _ = fn.field_note(script(PLAN, POST, fixed), "You", "s", reviewer=script("FIX: POST\nPROBLEM: too broad", "SOUND"))
+    assert post["title"] == "There are 1,187 in this toy"
+    assert fn.field_note(script(PLAN, POST), "You", "s", reviewer=script("FIX: DROP\nPROBLEM: rigged"))[0] is None
+
+
+def test_a_post_is_never_credited_to_a_model_that_did_not_answer(monkeypatch):
+    def reply(model):
+        line = json.dumps({"type": "assistant.message", "data": {"content": "hello", "model": model}})
+        monkeypatch.setattr(subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=line, stderr=""))
+    reply("model-a")
+    assert fn.ask_model("p", "model-a", {}) == "hello"
+    reply("a-quiet-replacement")
+    with pytest.raises(fn.WrongModel):
+        fn.ask_model("p", "model-a", {})
+
+
+def test_the_box_has_no_network_and_no_credentials(monkeypatch, tmp_path):
+    monkeypatch.setattr(fn.shutil, "which", lambda name: "/usr/bin/docker")
+    command = " ".join(fn.box(tmp_path))
+    for rule in ("--network none", "--read-only", "--cap-drop ALL", "--user 65534", ":/box:ro"):
+        assert rule in command
+    assert "-e " not in command and "--env" not in command
+
+
+def test_off_unless_asked_for(monkeypatch):
+    monkeypatch.delenv("FIELD_NOTES_SHARE", raising=False)
+    assert not fn.wanted()
+    monkeypatch.setenv("FIELD_NOTES_SHARE", "1")
+    assert fn.wanted()
+
+
+def test_the_engine_passes_the_credits_on(monkeypatch, tmp_path):
+    monkeypatch.setattr(fn, "wanted", lambda: True)
+    monkeypatch.setattr(ce, "pick_post_type", lambda *a, **k: "")
+    note = dict(title="T", body="B", footer="F", writer="model-a", checker="model-b", subject="S")
+    monkeypatch.setattr(fn, "live_note", lambda *a, **k: (note, "ok"))
+    post = ce.generate_dynamic_post("zion-coder-01", "coder", "code", state_dir=str(tmp_path))
+    assert {k: post[k] for k in note} == note and post["author"] == "zion-coder-01"
+    monkeypatch.setattr(fn, "live_note", lambda *a, **k: (None, "dull"))
+    assert ce.generate_dynamic_post("zion-coder-01", "coder", "code", state_dir=str(tmp_path)) is None
+    assert ce.last_outcome().kind == "declined"
