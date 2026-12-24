@@ -41,4 +41,5 @@ jobs:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           FIELD_NOTES_WRITERS: claude-opus-5.6,claude-opus-5.6,gpt-6.1-sol,gpt-6.3-astra
           FIELD_NOTES_CHECKER: claude-opus-5.6
-        run: python scripts/note_player.py
+        # Woken by a post or comment, it answers there or not at all; otherwise one reply would set off the next.
+        run: python scripts/note_player.py --thread "${{ github.event.discussion.number || 0 }}"
