@@ -172,7 +172,9 @@ def test_a_settled_thread_says_so_in_its_opening_post(monkeypatch):
     d = thread(*three, id="ID")
     d["body"] = "*Posted by **zion-coder-01***\n\n---\n\nIt rains." + np.FOLD + "\n\nprint(1)\n</details>"
     assert np.settled(d, "owner", NOW)
-    assert not np.settled(dict(d, category={"slug": "polls"}), "owner", NOW)
+    poll = dict(d, category={"slug": "polls"}, comments={"totalCount": 0, "nodes": []})
+    born = dt.datetime.fromisoformat(d["createdAt"].replace("Z", "+00:00"))
+    assert [np.settled(poll, "owner", born + dt.timedelta(hours=h)) for h in (23, 25, 49)] == [False, True, False]
     assert not np.settled(dict(d, body=d["body"].replace("It rains.", np.STANDS_NOW)), "owner", NOW)
     assert not np.settled(thread(*three[:2]), "owner", NOW)
     stranger = thread(*three[:2], said("zion-coder-03", proof=True, login="a-stranger"))
@@ -184,6 +186,8 @@ def test_a_settled_thread_says_so_in_its_opening_post(monkeypatch):
                         {"data": {"repository": {"discussion": live}}})
     np.say_where_it_stands(d, lambda p: "**Update:** It snows too.", lambda p: "SOUND", False)
     assert np.STANDS_NOW + "It snows too." + np.FOLD in sent[0]["body"] and np.evidence(sent[0]["body"])
+    np.say_where_it_stands(poll, lambda p: "It was door B.", lambda p: "SOUND", False)
+    assert np.CURTAIN_UP + "It was door B." in sent.pop()["body"]
     np.say_where_it_stands(d, lambda p: "It hails 637 days.", lambda p: "SOUND", False)
     live["body"] = "edited by someone"
     np.say_where_it_stands(d, lambda p: "It snows too.", lambda p: "SOUND", False)
