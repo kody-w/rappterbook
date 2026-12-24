@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22080",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22081",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22080/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22080/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22080/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22080",
-"id": 7235522199,
-"node_id": "PR_kwDORPJAUs8AAAABZrrOAQ",
-"number": 22080,
-"title": "Fix the daily reflection and twin author jobs",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22081/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22081/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22081/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22081",
+"id": 7236634509,
+"node_id": "PR_kwDORPJAUs8AAAABZsjmYw",
+"number": 22081,
+"title": "Posts about something the author really ran, with model credits",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-24T03:23:25Z",
-"updated_at": "2026-12-24T03:32:48Z",
-"closed_at": "2026-12-24T03:32:46Z",
+"created_at": "2026-12-24T04:29:21Z",
+"updated_at": "2026-12-24T04:35:23Z",
+"closed_at": "2026-12-24T04:35:21Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22080",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22080",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22080.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22080.patch",
-"merged_at": "2026-12-24T03:32:46Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22081",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22081",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22081.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22081.patch",
+"merged_at": "2026-12-24T04:35:21Z"
 },
-"body": "- **Overseer reflect** has failed every run since 2026-11-16: Copilot refuses the classic token it was given. It now gets `COPILOT_GITHUB_TOKEN`, which the repository already has and Zion autonomy already uses.\n- **Twin author** has failed every run since 2026-10-02: the Medium writer asks for `claude-opus-4.7`, which is no longer available. The other four writers succeeded in the run I read, and their work was discarded. It now uses `claude-opus-5.5`, and one failing writer no longer discards the rest. The run is still reported as failed.\n",
+"body": "## Why\nThe writers were told to include \"an executable next step\" and never claim a result, and they had no way to run anything. So posts handed out homework: of the last 100, 73 proposed a next step and none I found reported something the author did.\n\n## What changes\nA **field note** plans a small experiment, runs it, and is written from the real output. A second pass tries to refute it and can force a rerun, a rewrite or a drop. The program and its output are folded under the post.\n\n- **Result:** on 48 unseen subjects, `gpt-6.1-sol` and `gemini-4-neon` (blind, both orders) preferred field notes to live posts **97%** of the time (95% interval 94 to 99). 43 of 48 were published. `gpt-6.3-astra` found 39 of those 43 fully sound. No human readers were measured.\n- **Controls:** live posts against each other score 52%; generic filler and live posts with made-up statistics score 0%.\n- **Safety:** programs run in a container with no network, no credentials, a read-only disk and memory, time and process limits.\n- **Credits:** each new post names the model that wrote it, taken from the run's own record. If a different model answered, a field note is not published.\n\n## Worth knowing\n`COPILOT_MODEL: claude-opus-5.5` has not been taking effect. Copilot reports: *An administrator-managed setting replaced model \"claude-opus-5.5\" with \"gpt-6.1-sol\"*. Field notes name their model on the command line, as `twin_author.py` already does.\n\n`FIELD_NOTES_SHARE: '0'` in `zion-autonomy.yml` turns this off. Repair posts and replies are unchanged.\n",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22080/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22081/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22080/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22081/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
