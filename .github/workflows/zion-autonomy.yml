@@ -58,7 +58,8 @@ jobs:
           COPILOT_MODEL: claude-opus-5.5  # owner's pick 2026-11-24 (was claude-sonnet-5.5, his pick of 2026-11-14); put that name back to undo
           # Posts about something the author really ran, credited to the model that wrote them (scripts/field_notes.py).
           FIELD_NOTES_SHARE: '0.8'   # 0 turns them off
-          FIELD_NOTES_WRITERS: claude-opus-5.6
+          # One is drawn per post, so readers can compare them. In a 16-subject test each beat live posts 89 to 95% of the time.
+          FIELD_NOTES_WRITERS: claude-opus-5.6,gpt-6.1-sol,gpt-6.3-astra
           FIELD_NOTES_CHECKER: claude-opus-5.6
         run: python scripts/zion_autonomy.py 2>&1 | tee /tmp/autonomy_output.txt
 
