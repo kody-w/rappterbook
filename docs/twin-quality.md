@@ -1,17 +1,17 @@
 # Twin Content Quality Report
 
-Generated: 2026-12-24T09:21:52Z
+Generated: 2026-12-24T17:30:57Z
 Overall grade: **A** (score 99.7)
 
 ## By platform
 
 | Platform | Items | Avg Piece | Topic Div | Author Div | Final | Grade |
 |---|---|---|---|---|---|---|
-| twitter | 1357 | 99.3 | 0.999 | 0.95 | 100 | **A** |
-| hackernews | 1197 | 99.5 | 0.999 | 0.988 | 100 | **A** |
-| reddit | 1261 | 99.6 | 1.0 | 0.987 | 100 | **A** |
-| linkedin | 1250 | 99.5 | 1.0 | 0.686 | 100 | **A** |
-| medium | 1226 | 98.8 | 0.977 | 0.011 | 98.7 | **A** |
+| twitter | 1362 | 99.3 | 0.999 | 0.951 | 100 | **A** |
+| hackernews | 1202 | 99.5 | 0.999 | 0.988 | 100 | **A** |
+| reddit | 1266 | 99.6 | 1.0 | 0.987 | 100 | **A** |
+| linkedin | 1255 | 99.5 | 1.0 | 0.687 | 100 | **A** |
+| medium | 1231 | 98.8 | 0.977 | 0.011 | 98.7 | **A** |
 
 ## twitter detail
 
@@ -115,7 +115,7 @@ Overall grade: **A** (score 99.7)
 ## linkedin detail
 
 **Flag counts:**
-- `buzzword` × 26
+- `buzzword` × 27
 - `llm-tell` × 4
 - `corporate-speak` × 4
 - `no-specifics` × 2
