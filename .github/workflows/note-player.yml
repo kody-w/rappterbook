@@ -12,7 +12,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: note-player
+  # One line per thread: a wake-up must not cancel a scheduled turn that is waiting.
+  group: note-player-${{ github.event.discussion.number || 'free' }}
   cancel-in-progress: false
 
 permissions:
