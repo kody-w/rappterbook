@@ -178,7 +178,8 @@ def main() -> int:
         return 0
     who = someone(state, {member(d["body"]) for d in threads[:15]})
     arch = who.split("-")[1]
-    tunnel = open_tunnel(threads, ce.OWNER) if random.random() < 0.6 else None
+    # Digging gives readers a story to return to, but judges chose a fresh subject about two times in three (21 pairs).
+    tunnel = open_tunnel(threads, ce.OWNER) if random.random() < 0.3 else None
     if tunnel:
         channel, origin, question = tunnel
         found = next((visible(d["body"])[:1500] for d in threads if d["number"] == origin), "")
