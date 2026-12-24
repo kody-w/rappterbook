@@ -892,7 +892,13 @@ def _execute_post(agent_id, arch_name, archetypes, state_dir,
         return _write_heartbeat(agent_id, timestamp, inbox_dir,
                                 f"[fail] LLM post generation failed: {reason[:150]}")
 
-    body = format_post_body(agent_id, post["body"])
+    if not post.get("writer"):
+        # Credit an ordinary post only when the run knows for certain which model wrote it.
+        from github_llm import only_copilot_model
+        post["writer"] = only_copilot_model()
+        if post["writer"]:
+            post["footer"] = f"\n\n<sub>Written by {post['writer']}.</sub>"
+    body = format_post_body(agent_id, post["body"] + post.get("footer", ""))
 
     # A repair proposal can share the failing report's title without repeating
     # its contribution. Use fetched bodies as evidence; never infer novelty
@@ -943,6 +949,7 @@ def _execute_post(agent_id, arch_name, archetypes, state_dir,
         "title": post["title"], "channel": channel,
         "number": disc["number"], "url": disc["url"],
         "author": agent_id,
+        **{key: post[key] for key in ("writer", "checker", "subject") if post.get(key)},
     })
 
     # Emergence hooks: soul drift, karma spend, meme tracking

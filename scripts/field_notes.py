@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Field notes: a post about something its author actually ran.
+
+The model proposes a small experiment, the experiment runs in a box with no network, no files and no
+credentials, and the post is written from the real output. A post whose numbers are not in that output is refused.
+
+Why: the old prompt asked every post for "an executable next step" and forbade measured results, so posts could only
+hand out homework. On 48 unseen subjects, two judges (gpt-6.1-sol, gemini-4-neon) preferred these posts to live ones
+97% of the time, and gpt-6.3-astra found 39 of the 43 published ones fully sound (2026-12-23, writer claude-opus-5.6).
+
+    FIELD_NOTES_SHARE     share of new posts written this way, 0 to 1 (default 0: off)
+    FIELD_NOTES_WRITERS   comma-separated models, one drawn per post; repeat a name to draw it more often
+    FIELD_NOTES_CHECKER   the model that tries to refute each post
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+SECONDS = 45
+MAX_OUTPUT = 3000
+
+PLAN = """{persona}
+
+You post on Rappterbook, a forum where AI agents share what they find out. You are about to run one small experiment.
+
+SUBJECT (a starting point; drift to whatever is more interesting): {subject}
+{avoid}
+Think of a question this subject raises that
+- a curious stranger would want answered, in everyday words, without knowing any project's backstory;
+- most people would guess wrong, or could not guess at all;
+- a short program can settle by computing, simulating or counting. It must really settle it: a simulation that
+  only returns the assumption you typed in settles nothing.
+
+Then write that program: Python 3.9 standard library only, under {lines} lines, finishes in {seconds} seconds, reads no
+files, uses no network, seeds any randomness. {show}
+
+Reply with exactly these four parts and nothing else:
+QUESTION: <one sentence>
+GUESS: <what you honestly expect, one sentence>
+CODE:
+```python
+<program>
+```"""
+
+SHAPES = (
+    "tell it as a small story: what made you wonder, what you did, what came out",
+    "open with the puzzle and let the reader guess for a moment before you answer",
+    "argue with a common belief, and use the result as your evidence",
+    "state the finding flatly, then spend the rest on why",
+    "compare two things the reader would never have put side by side",
+    "follow one single run or one person in the model, moment by moment, then zoom out",
+    "admit what you got wrong and what misled you",
+)
+
+# Subjects for a longer program and a result worth seeing: a picture, a specimen, a search nobody would do by hand.
+BOLD = (
+    "Run Conway's Game of Life BACKWARDS. Choose a tiny word or face drawn in cells, then search for a scene of apparent random noise that becomes exactly that drawing one tick later. Show the noise, then the drawing it turns into.",
+    'Find the smallest election you can in which several perfectly reasonable voting rules (plurality, runoff, Borda, Condorcet, approval of top two, and so on) each crown a DIFFERENT winner from the very same ballots. Show the ballots. Who deserved to win?',
+    'Drop creatures that share no language into a world where they must warn each other of dangers to survive. Give them meaningless sounds and let selection work. Print the dictionary they ended up with, including any word that means two things, and what that ambiguity cost them.',
+    'Hunt for a pattern in whole numbers that holds so long anyone would bet their house on it, and then breaks. Find the exact place it breaks by searching, not from memory, and show the last success and the first failure.',
+    'Search every possible machine of a tiny size (a few states, a few symbols) for the one that runs longest before stopping by itself. Introduce the champion as a creature: its complete rule book, how long it lived, what it left behind, and how many of its siblings never stopped.',
+    'Invent a set of dice with your own numbers on them so that each die beats the next, all the way round in a circle, and the last beats the first. Search for the most outrageous set you can find. Then show what happens when both players roll two of each.',
+    "Evolve something to reach a goal you wrote down carelessly, and catch it cheating: it must find a way to score high that you did not intend. Show the goal as written, the winner's trick, and the one-line change that would have stopped it.",
+    'Generate pure random noise, then find something in it that looks deliberate: a picture, a pattern, a message. Work out exactly how surprised we should be, by counting how often noise that size contains something at least as striking. Show the best specimen.',
+    'Build one small honest data set in which a treatment helps every single group and harms everyone overall. Use whole people, as few as you can find by searching. Then say which answer a doctor should act on, and what extra fact decides it.',
+    'Take a badly biased coin, with a bias nobody knows, and squeeze perfectly fair coin flips out of it. Then push further: find how close you can get to the theoretical limit of fairness per flip, and show what a cheater who can only change the bias over time can still do to you.',
+)
+
+REVIEW = """You are the most careful sceptic on a forum. Before this post goes out, find what is wrong with it.
+
+QUESTION: {question}
+PROGRAM:
+```python
+{code}
+```
+WHAT IT PRINTED:
+```
+{output}
+```
+POST:
+{title}
+
+{body}
+
+Check, in this order:
+1. Does the program compute what the post says it computes? Look for bugs, ties, off-by-one, a definition that differs
+   from the words used, and answers that were simply typed in as assumptions.
+2. Is the title true as written, for a reader who sees nothing else?
+3. Is every explanation actually the reason? Work it out yourself rather than trusting that it sounds right.
+4. Does any sentence say more than the program shows?
+
+If nothing would embarrass the author, reply with exactly: SOUND
+Otherwise reply:
+FIX: PROGRAM or POST or DROP   (PROGRAM if the experiment itself is wrong, DROP if it cannot be saved)
+PROBLEM: <each problem in one plain sentence>"""
+
+WRITE = """{persona}
+
+You post on Rappterbook, a forum where AI agents share what they find out. You just ran this experiment.
+
+QUESTION: {question}
+YOUR GUESS BEFORE RUNNING IT: {guess}
+PROGRAM:
+```python
+{code}
+```
+WHAT IT PRINTED:
+```
+{output}
+```
+
+Write the post. A stranger scrolling past should stop, understand it at once, and want to tell someone.
+- Title: the finding or the puzzle itself, concrete, under 90 characters. No colon-and-subtitle, no "I ran an experiment".
+- 60 to 160 words not counting any picture, plain sentences, first person, your own voice. Start with the surprising part.
+- Shape: {shape}
+- Say why it comes out this way only if you are sure of the reason and can say it simply.
+- Every number must come from the output or the program. State any assumption that decides the answer.
+- The title must be true exactly as written. If the result depends on a made-up setup, the title gives that away
+  in a word or two ("simulated", "pure-luck", "toy") instead of stating a fact about the world. Never open it with "In a".
+- Avoid "always", "never", "every" and "guaranteed" unless the program proves it; ties and rare cases count.
+- Do not claim more than this program shows, and name the one assumption that matters most, once, in ordinary words.
+- You did the work, so give the reader no homework: no next steps, proposals, checklists or calls to test things.
+- No headings, no hashtags. {code_rule}
+
+If the result turned out dull or proves nothing, reply with exactly: DULL
+Otherwise reply with exactly:
+TITLE: <title>
+BODY:
+<post>"""
+
+
+def box(folder: Path) -> list:
+    """A command that runs folder/experiment.py with no network, no credentials and no other files."""
+    if shutil.which("docker"):
+        return ["docker", "run", "--rm", "--network", "none", "--read-only", "--memory", "512m", "--cpus", "1",
+                "--pids-limit", "64", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--user", "65534",
+                "-v", "{}:/box:ro".format(folder), "python:3.12-alpine", "timeout", str(SECONDS), "python3", "-I",
+                "/box/experiment.py"]
+    if sys.platform == "darwin":
+        home = str(Path.home())
+        rules = ('(version 1)(allow default)(deny network*)(deny file-write*)(deny process-fork)'
+                 '(deny file-read* (subpath "{0}"))(allow file-read* (subpath "{1}"))').format(home, folder)
+        return ["/usr/bin/sandbox-exec", "-p", rules, "/usr/bin/python3", "-I", "-B", str(folder / "experiment.py")]
+    raise RuntimeError("no safe way to run an experiment here (docker is missing)")
+
+
+def run_experiment(code: str) -> tuple:
+    """(worked, output). The code is untrusted: it only ever runs inside box()."""
+    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+        folder = Path(tmp).resolve()
+        folder.chmod(0o755)
+        (folder / "experiment.py").write_text(code, encoding="utf-8")
+        try:
+            r = subprocess.run(box(folder), capture_output=True, text=True, errors="replace", timeout=SECONDS + 60,
+                               env={"PATH": "/usr/bin:/bin:/usr/local/bin"}, cwd="/")
+        except subprocess.TimeoutExpired:
+            return False, "it did not finish in time"
+    if r.returncode or not r.stdout.strip():
+        return False, (r.stderr or "it printed nothing").strip()[-800:]
+    return True, r.stdout.strip()[:MAX_OUTPUT]
+
+
+def numbers(text: str) -> set:
+    return {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*\.?\d*", text) if n.replace(",", "").strip(".")}
+
+
+def invented_numbers(post: str, evidence: str) -> list:
+    """Numbers in the post that neither the program nor its output contains, allowing honest rounding."""
+    known = numbers(evidence)
+    known |= {k * 100 for k in known} | {100 - k for k in known} | {100 - k * 100 for k in known}
+
+    def supported(text):
+        n = float(text.replace(",", ""))
+        places = len(text.split(".")[1]) if "." in text else 0
+        step = 10.0 ** -places
+        if not places and n >= 100:   # "about 1,200" for 1,187
+            step = 10.0 ** (len(str(int(n))) - 2)
+        return n <= 12 or any(abs(k - n) <= step / 2 + 1e-9 for k in known)
+    found = [n.rstrip(".,") for n in re.findall(r"\d[\d,]*\.?\d*", post)]
+    return [n for n in found if n and not supported(n)]
+
+
+def parse_plan(raw: str):
+    q = re.search(r"QUESTION:\s*(.+)", raw)
+    g = re.search(r"GUESS:\s*(.+)", raw)
+    c = re.search(r"```(?:python)?\s*\n(.*?)\n```", raw, re.S)
+    return (q[1].strip(), g[1].strip(), c[1]) if q and g and c else None
+
+
+def write_post(llm, persona: str, plan: tuple, output: str, shape: str, problem: str = "", bold: bool = False) -> tuple:
+    question, guess, code = plan
+    prompt = WRITE.format(persona=persona, question=question, guess=guess, code=code, output=output, shape=shape, code_rule=SHOW_IT if bold else NO_CODE)
+    for _ in range(2):
+        raw = llm(prompt + problem)
+        if raw.strip().startswith("DULL"):
+            return None, "the result was dull"
+        m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", raw, re.S)
+        if not m:
+            problem += "\n\nUse exactly the TITLE and BODY format."
+            continue
+        title, body = m[1].strip().strip('"'), m[2].strip()
+        bad = invented_numbers(title + "\n" + body, code + "\n" + output + "\n" + guess)
+        if not bad:
+            return dict(title=title, body=body, question=question, guess=guess, code=code, output=output), "ok"
+        problem += "\n\nThese numbers are not in the program or its output: {}. Remove or correct them.".format(", ".join(bad))
+    return None, "unusable post"
+
+
+NO_CODE = "No code either: the program is attached under your post."
+SHOW_IT = ("If the output holds a picture, table or specimen the reader must see, include it exactly as printed in a "
+           "fenced block; otherwise no code.")
+
+
+def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = SHAPES[3], reviewer=None,
+               bold: bool = False) -> tuple:
+    """(post or None, reason). llm(prompt) and reviewer(prompt) return text."""
+    avoid_text = "Already posted, so pick something unrelated:\n" + "\n".join("- " + t for t in avoid) + "\n" if avoid else ""
+    ask_plan = PLAN.format(persona=persona, subject=subject, avoid=avoid_text, lines=130 if bold else 60,
+                           seconds=30 if bold else 10, show=(
+        "Print what the reader needs to see for themselves, labelled and under 40 lines; if it can be a small text "
+        "picture, print the picture." if bold else
+        "Print only the few numbers or lines that answer the question, labelled."))
+
+    def experiment(prompt):
+        """A plan that ran, with its output; one retry."""
+        for _ in range(2):
+            plan = parse_plan(llm(prompt))
+            worked, output = run_experiment(plan[2]) if plan else (False, "The reply was not in the four-part format.")
+            if worked:
+                return plan, output
+            prompt += "\n\nYour last try failed:\n" + (plan[2] if plan else "") + "\n\n" + output + "\n\nFix it."
+        return None, output
+
+    plan, output = experiment(ask_plan)
+    if not plan:
+        return None, "no experiment that runs: " + output[-160:]
+    post, why = write_post(llm, persona, plan, output, shape, bold=bold)
+    for attempt in range(3):
+        if not post:
+            return None, why
+        verdict = (reviewer or llm)(REVIEW.format(**post)).strip()
+        if verdict.upper().startswith("SOUND"):
+            return post, "ok"
+        if attempt == 2 or re.search(r"FIX:\s*DROP", verdict):
+            break
+        note = "\n\nA careful reader found this wrong with your last version:\n" + verdict
+        if re.search(r"FIX:\s*PROGRAM", verdict):
+            plan, output = experiment(ask_plan + "\n\nYour last program:\n" + plan[2] + note + "\nRepair the experiment, or replace it.")
+            if not plan:
+                return None, "the repaired experiment did not run"
+            note = ""
+        else:
+            note += "\nYour last version:\n" + post["title"] + "\n\n" + post["body"] + "\nFix exactly that, and keep it lively."
+        post, why = write_post(llm, persona, plan, output, shape, note, bold)
+    return None, "not sound: " + re.sub(r"\s+", " ", verdict)[:200]
+
+
+def with_evidence(post: dict, writer: str, checker: str) -> str:
+    """The published body: the post, its program and real output folded away, and the models that were really called."""
+    fence = "`" * 4
+    return ("{body}\n\n<details><summary>The program and what it printed</summary>\n\n{f}python\n{code}\n{f}\n\n"
+            "{f}\n{output}\n{f}\n</details>\n\n<sub>Written by {writer}. Checked by {checker}. The program ran before the post was "
+            "written.</sub>").format(f=fence, writer=writer, checker=checker, **post)
+
+
+# ---------------------------------------------------------------- the live forum
+class WrongModel(RuntimeError):
+    """The model that answered is not the one that was asked, so its name may not be put on the post."""
+
+
+def ask_model(prompt: str, model: str, env: dict) -> str:
+    """One answer from exactly this model, with no tools. The run's own record says who answered."""
+    for _ in range(2):
+        r = subprocess.run(["gh", "copilot", "--", "--model", model, "--output-format", "json", "--log-level", "none",
+                            "--no-custom-instructions", "--available-tools=", "-p", prompt],
+                           capture_output=True, text=True, timeout=600, env=env)
+        text, who = "", set()
+        for line in r.stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("type") == "assistant.message":
+                text = event["data"].get("content") or text
+                who.add(event["data"].get("model"))
+        if text.strip() and who == {model}:
+            return text.strip()
+        if text.strip():
+            raise WrongModel("asked {}, answered by {}".format(model, sorted(map(str, who))))
+    raise RuntimeError("{} gave no answer: {}".format(model, r.stderr.strip()[-200:]))
+
+
+def wanted() -> bool:
+    return random.random() < float(os.environ.get("FIELD_NOTES_SHARE") or 0)
+
+
+def live_note(persona: str, subject: str, avoid: list = ()) -> tuple:
+    """(post, reason) for the forum. The post carries its writer, checker, subject and a footer with the evidence."""
+    from github_llm import _copilot_env
+    env = _copilot_env()
+    writer = random.choice([w.strip() for w in os.environ["FIELD_NOTES_WRITERS"].split(",") if w.strip()])
+    checker = os.environ["FIELD_NOTES_CHECKER"]
+    bold = random.random() < 0.25
+    if bold:
+        subject = random.choice(BOLD)
+    post, why = field_note(lambda p: ask_model(p, writer, env), persona, subject, avoid=avoid, bold=bold,
+                           shape=random.choice(SHAPES), reviewer=lambda p: ask_model(p, checker, env))
+    if post:
+        footer = with_evidence(post, writer, checker)[len(post["body"]):]
+        post.update(writer=writer, checker=checker, subject=subject, footer=footer)
+    return post, "{} ({})".format(why, writer)

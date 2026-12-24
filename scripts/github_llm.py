@@ -898,6 +898,11 @@ def _note_copilot_model(cli_output: str) -> None:
         pass
 
 
+def only_copilot_model() -> str:
+    """The model that wrote everything so far in this run, or "" when that is not certain."""
+    return next(iter(_copilot_models)) if len(_copilot_models) == 1 and set(_writer_counts) == {"copilot"} else ""
+
+
 def writer_summary() -> str:
     """One line for the run log: which backend wrote, and how many times."""
     if not _writer_counts:
