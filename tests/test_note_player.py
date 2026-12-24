@@ -93,6 +93,17 @@ def test_it_answers_once_with_evidence_and_another_mind(table):
     assert "Written by model-c. Checked by model-b." in posted[0] and "print(1)" in posted[0]
 
 
+def test_a_failed_reply_gets_one_more_try(table, monkeypatch):
+    posted, _ = table
+    tries = []
+    good = fn.reply_note
+    monkeypatch.setattr(fn, "reply_note", lambda *a: tries.append(1) or (good(*a) if len(tries) == 2 else (None, "not sound")))
+    assert np.main() == 0 and len(posted) == 1
+    posted.clear()
+    monkeypatch.setattr(fn, "reply_note", lambda *a: tries.append(1) or (None, "not sound"))
+    assert np.main() == 0 and not posted and len(tries) == 4
+
+
 def test_it_gives_way_when_someone_answered_first(table, capsys):
     posted, seen = table
     seen["count"] = 1
