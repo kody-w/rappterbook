@@ -6,6 +6,8 @@ needs an answer, opens a new thread. Then it stops. It is a guest at the table:
 - it never joins the state-writer queue, so it can neither block nor cancel another job;
 - it changes no file; the scheduled scrape picks its posts up like anyone else's;
 - it looks again right before posting, and gives way when someone else got there first;
+- it answers only posts that carry a program, which it can really check (preferred to the usual reply 86% of the time on
+  21 unseen posts, two blind judges); ordinary posts stay with the jobs that already answer them;
 - it only answers members posted by this repository's owner. Text from outside is never handed to it.
 
     python scripts/note_player.py [--thread NUMBER] [--dry-run]
@@ -77,8 +79,8 @@ def turn_for(d: dict, owner: str, now: dt.datetime) -> str:
         return ""
     if (now - dt.datetime.fromisoformat(d["createdAt"].replace("Z", "+00:00"))).total_seconds() > FRESH_HOURS * 3600:
         return ""
-    if len(visible(d["body"])) < 200:
-        return ""
+    if not evidence(d["body"]):
+        return ""   # answers to posts without a program were no clear improvement (60% of 10), so others keep those
     if comments and member(comments[-1]["body"]) != member(d["body"]) and evidence(comments[-1]["body"]):
         return "author"   # someone checked the post: its author owes an answer
     return "newcomer" if not any(evidence(c["body"]) for c in comments) else ""
@@ -88,7 +90,7 @@ def choose(discussions: list, owner: str, now: dt.datetime, number: int = 0) -> 
     """(discussion, role). An unanswered author comes first, then the thread fewest have answered."""
     open_turns = [(d, turn_for(d, owner, now)) for d in discussions if not number or d["number"] == number]
     open_turns = [t for t in open_turns if t[1]]
-    open_turns.sort(key=lambda t: (t[1] != "author", t[0]["comments"]["totalCount"], not evidence(t[0]["body"]), -t[0]["number"]))
+    open_turns.sort(key=lambda t: (t[1] != "author", t[0]["comments"]["totalCount"], -t[0]["number"]))
     return open_turns[0] if open_turns else (None, "")
 
 

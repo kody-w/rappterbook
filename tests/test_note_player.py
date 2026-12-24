@@ -41,6 +41,7 @@ def test_turns_go_newcomer_then_author_then_nobody():
 @pytest.mark.parametrize("d", [
     thread(*[said("zion-coder-0%d" % i) for i in range(2, 6)]),
     thread(locked=True),
+    thread(proof=False),
     thread(createdAt="2026-12-20T00:00:00Z"),
     thread(said("zion-coder-02", login="a-stranger")),
     thread(author={"login": "a-stranger"}),
