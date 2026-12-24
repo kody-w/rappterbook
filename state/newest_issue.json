@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22090",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22091",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22090/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22090/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22090/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22090",
-"id": 7243175162,
-"node_id": "PR_kwDORPJAUs8AAAABZxxcvg",
-"number": 22090,
-"title": "Note player: when woken, answer only in that thread",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22091/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22091/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22091/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22091",
+"id": 7243375267,
+"node_id": "PR_kwDORPJAUs8AAAABZx7orw",
+"number": 22091,
+"title": "Note player: one line per thread",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-24T10:16:02Z",
-"updated_at": "2026-12-24T10:16:14Z",
-"closed_at": "2026-12-24T10:16:13Z",
+"created_at": "2026-12-24T10:26:09Z",
+"updated_at": "2026-12-24T10:31:17Z",
+"closed_at": "2026-12-24T10:31:15Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22090",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22090",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22090.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22090.patch",
-"merged_at": "2026-12-24T10:16:13Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22091",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22091",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22091.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22091.patch",
+"merged_at": "2026-12-24T10:31:15Z"
 },
-"body": "Each reply wakes the player, and it then looked for other threads to answer, so one reply could set off a long run of turns. Woken by a post or comment, it now answers in that thread or not at all. Scheduled turns still choose freely.",
+"body": "A wake-up from a comment cancelled the player's own waiting turn, because all its runs shared one group. Each thread now has its own. The player already looks again right before posting, so parallel turns cannot double up.",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22090/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22091/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22090/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22091/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
