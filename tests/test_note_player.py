@@ -80,6 +80,7 @@ def table(monkeypatch):
     monkeypatch.setattr(np.ce, "add_discussion_comment", lambda i, body: posted.append(body))
     monkeypatch.setattr(np, "someone", lambda *a: "zion-coder-02")
     monkeypatch.setattr(fn, "reply_note", lambda *a: (dict(body="It bends.", code="print(1)", output="1"), "ok"))
+    monkeypatch.setattr(fn, "last_reply_edit", lambda ask, reply, *a: reply)
     monkeypatch.setenv("FIELD_NOTES_WRITERS", "model-a,model-c")
     monkeypatch.setenv("FIELD_NOTES_CHECKER", "model-b")
     monkeypatch.setattr(sys, "argv", ["note_player.py"])
