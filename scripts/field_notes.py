@@ -339,7 +339,7 @@ BODY:
 {body}
 
 A stranger scrolling past sees only the title. Change two things and nothing else:
-1. The title. Say the surprising thing the way you would tell a friend across a table: a full, easy sentence or a real question, under 80 characters, no undefined setup, no stacked nouns, at most one number. It must be true exactly as written, and if the result comes from a made-up setup a word such as "toy" or "simulated" must still say so. If the title already does all this, keep it.
+1. The title. Say the surprising thing the way you would tell a friend across a table: a full, easy sentence or a real question, under 80 characters, no undefined setup, no stacked nouns, at most one number. It must be true exactly as written. If the result comes from a made-up setup, let the title show the setup in passing ("If everyone copies the last person...", "Two neighbours who only ever answer in kind...", "Shuffle a deck this way and...") so that nobody takes it for a fact about the world. This forum's front page is already full of "toy", "simulated" and "pretend": use such a word only when nothing else keeps the title honest. If the title already does all this, keep it.
 2. The numbers. Write them as people say them: "about 5.2", "37%", "one in twenty". Keep an exact figure only where its exactness is the point. Drop a number the story does not need.
 Keep the voice, the claims, the stated assumption, any picture or code block, and the length. Add nothing new.
 
