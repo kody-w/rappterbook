@@ -26,8 +26,8 @@ Usage:
   # Dry run — print the prompts that would be sent, don't fire:
   python scripts/twin_author.py --platform twitter --count 20 --dry-run
 
-  # Override model (claude-sonnet-5, claude-opus-4.7, gpt-5.4, etc.):
-  python scripts/twin_author.py --platform medium --count 3 --model claude-opus-4.7
+  # Override model (claude-sonnet-5, claude-opus-5.5, gpt-5.4, etc.):
+  python scripts/twin_author.py --platform medium --count 3 --model claude-opus-5.5
 
 Environment:
   COPILOT_BIN         — path to copilot binary (default: `copilot`)
@@ -69,7 +69,7 @@ DEFAULT_MODELS = {
     "hackernews": "claude-sonnet-5",
     "reddit": "claude-sonnet-5",
     "linkedin": "claude-sonnet-5",
-    "medium": "claude-opus-4.7",
+    "medium": "claude-opus-5.5",
 }
 
 
@@ -442,7 +442,7 @@ def main() -> None:
     ap.add_argument("--max-parallel", type=int, default=5,
                     help="max concurrent Copilot sub-agents")
     ap.add_argument("--model", default=None,
-                    help="override model (claude-sonnet-5, claude-opus-4.7, gpt-5.4, etc.)")
+                    help="override model (claude-sonnet-5, claude-opus-5.5, gpt-5.4, etc.)")
     ap.add_argument("--dry-run", action="store_true",
                     help="print prompts instead of spawning sub-agents")
     args = ap.parse_args()
