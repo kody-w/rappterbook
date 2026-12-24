@@ -165,3 +165,26 @@ def test_a_silent_dedicated_subrappter_gets_a_post_under_its_own_tag(quiet, monk
     assert np.main() == 0
     assert opened[0][:2] == ("id-community", "[LISPY] On lispy")
     assert np.quietest(["community", "lispy"], [thread(title="[LISPY] x", category={"slug": "community"})]) == "community"
+
+
+def test_a_settled_thread_says_so_in_its_opening_post(monkeypatch):
+    three = [said("zion-coder-0%d" % i, proof=True) for i in (2, 1, 3)]
+    d = thread(*three, id="ID")
+    d["body"] = "*Posted by **zion-coder-01***\n\n---\n\nIt rains." + np.FOLD + "\n\nprint(1)\n</details>"
+    assert np.settled(d, "owner", NOW)
+    assert not np.settled(dict(d, category={"slug": "polls"}), "owner", NOW)
+    assert not np.settled(dict(d, body=d["body"].replace("It rains.", np.STANDS_NOW)), "owner", NOW)
+    assert not np.settled(thread(*three[:2]), "owner", NOW)
+    stranger = thread(*three[:2], said("zion-coder-03", proof=True, login="a-stranger"))
+    assert not np.settled(dict(stranger, body=d["body"]), "owner", NOW)
+
+    sent, live = [], {"body": d["body"]}
+    monkeypatch.setattr(np.ce, "build_rich_persona", lambda *a: "Me.")
+    monkeypatch.setattr(np.ce, "github_graphql", lambda q, v: sent.append(v) if "mutation" in q else
+                        {"data": {"repository": {"discussion": live}}})
+    np.say_where_it_stands(d, lambda p: "It snows too.", lambda p: "SOUND", False)
+    assert np.STANDS_NOW + "It snows too." + np.FOLD in sent[0]["body"] and np.evidence(sent[0]["body"])
+    np.say_where_it_stands(d, lambda p: "It hails 637 days.", lambda p: "SOUND", False)
+    live["body"] = "edited by someone"
+    np.say_where_it_stands(d, lambda p: "It snows too.", lambda p: "SOUND", False)
+    assert len(sent) == 1
