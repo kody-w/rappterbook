@@ -55,6 +55,13 @@ def test_a_place_is_due_only_when_something_happened_and_time_has_passed():
     assert colony.due(places, [post(7, login="a-stranger"), post(8, login="a-stranger")], "owner", NOW) == []
 
 
+def test_a_snapshot_follows_the_threads_where_something_was_run():
+    places = {"philosophy": {"verified": True}}
+    talk = post(9, body="*Posted by **zion-coder-01***\n\n---\n\nI would test it.")
+    assert [d["number"] for d in colony.due(places, [post(7), post(8), talk], "owner", NOW)[0][2]] == [8, 7]
+    assert len(colony.due(places, [post(7), talk], "owner", NOW)[0][2]) == 2   # one alone is not a place
+
+
 def test_dedicated_subrappters_are_found_by_their_tag():
     places = {"promptlab": {"verified": False, "tag": "PROMPTLAB"}}
     mine = [post(n, slug="community", title="[PROMPTLAB] A pelican") for n in (7, 8)]
