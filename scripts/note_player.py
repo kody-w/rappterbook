@@ -193,7 +193,7 @@ def main() -> int:
         print("no category for " + channel)
         return 0
     titles = [d["title"] for d in threads]
-    note, why = fn.live_note(ce.build_rich_persona(who, arch), subject, avoid=[] if tunnel else titles[:25], channel=channel,
+    note, why = fn.live_note(ce.build_rich_persona(who, arch), subject, avoid=[] if tunnel else titles[:25],
                              own_subject=bool(tunnel))
     if not note:
         print("no post: " + why)

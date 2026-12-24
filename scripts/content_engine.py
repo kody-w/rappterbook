@@ -822,7 +822,7 @@ def generate_dynamic_post(
     import field_notes
     if not repairing and field_notes.wanted():
         try:
-            note, why = field_notes.live_note(persona, seed_text or channel, avoid=(recent_titles or [])[-15:], channel=channel)
+            note, why = field_notes.live_note(persona, seed_text or channel, avoid=(recent_titles or [])[-15:])
         except Exception as exc:  # noqa: BLE001 - one failed experiment must not stop the run
             return _finish(gen_outcome.failed(agent_id, "field note failed", detail=str(exc)), sd)
         if not note:
