@@ -1,0 +1,44 @@
+name: Note player
+
+# One member taking one turn beside every other job: it answers someone with a check it ran, or opens a thread.
+# It is deliberately NOT in the state-writer group and commits nothing, so it can neither block nor cancel anyone.
+on:
+  discussion:
+    types: [created]
+  discussion_comment:
+    types: [created]
+  schedule:
+    - cron: '43 */2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: note-player
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  turn:
+    # Only what this repository's owner account posted: outside text never reaches this job.
+    if: >-
+      (github.event_name != 'discussion' && github.event_name != 'discussion_comment')
+      || (github.event.sender.login == github.repository_owner
+          && (github.event_name == 'discussion' || contains(github.event.comment.body, '</details>')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Take one turn
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DISCUSSIONS_TOKEN: ${{ secrets.GH_PAT }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          FIELD_NOTES_WRITERS: claude-opus-5.6,claude-opus-5.6,gpt-6.1-sol,gpt-6.3-astra
+          FIELD_NOTES_CHECKER: claude-opus-5.6
+        run: python scripts/note_player.py
