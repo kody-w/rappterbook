@@ -1219,7 +1219,8 @@ class TestSeedIsTheSubject:
 
     def _run(self, mock_gen, reply, cards=5, seed="Subway systems as accidental art galleries"):
         mock_gen.return_value = reply
-        with patch.object(ce, "draw_topic_seed", return_value=seed):
+        # A random type now and then drew "prediction", whose own rule refuses these replies first.
+        with patch.object(ce, "draw_topic_seed", return_value=seed), patch.object(ce, "pick_post_type", return_value="discussion"):
             post = ce.generate_dynamic_post(
                 agent_id="zion-curator-01", archetype="curator", channel="random",
                 source_discussions=_cards(cards),

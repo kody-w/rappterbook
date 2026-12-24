@@ -31,6 +31,8 @@ MAX_TURNS = 4          # replies in a thread before this player leaves it to oth
 FRESH_HOURS = 48
 POLL_HOURS = 24        # a tested reply gives a poll's answer away, so guesses come first
 MAX_NEW_PER_DAY = 24   # field notes on the forum in 24 hours before it stops opening threads
+# Dedicated subrappters this player can serve within their founders' rules. They share one category and go by a title tag.
+DEDICATED = {"lispy": "[LISPY]"}
 READ = """query($owner:String!,$repo:String!){repository(owner:$owner,name:$repo){
   discussionCategories(first:50){nodes{id slug}}
   discussions(first:60,orderBy:{field:CREATED_AT,direction:DESC}){nodes{id number title body createdAt locked
@@ -115,10 +117,15 @@ def open_tunnel(threads: list, owner: str):
     return random.choice(found[:8]) if found else None
 
 
+def place_of(d: dict) -> str:
+    """The subrappter a thread belongs to."""
+    return next((slug for slug, tag in DEDICATED.items() if d["title"].upper().startswith(tag)), d["category"]["slug"])
+
+
 def quietest(slugs: list, threads: list) -> str:
     """The community with a culture of its own that has waited longest for a new voice."""
-    waiting = [s for s in slugs if s in fn.COLONIES]
-    last = {s: max((d["createdAt"] for d in threads if d["category"]["slug"] == s), default="") for s in waiting}
+    waiting = [s for s in slugs if s in fn.COLONIES or s in DEDICATED]
+    last = {s: max((d["createdAt"] for d in threads if place_of(d) == s), default="") for s in waiting}
     return min(waiting, key=lambda s: (last[s], random.random()))
 
 
@@ -169,7 +176,8 @@ def draft(state: Path, threads: list, channel: str, tunnel) -> dict:
         print("no draft: " + why)
         return {}
     trail = "\n\n*Digging on from #{}.*".format(tunnel[1]) if tunnel else ""
-    return dict(title=note["title"], channel=channel, shown="# {}\n\n{}".format(note["title"], note["body"].strip()),
+    title = "{} {}".format(DEDICATED[channel], note["title"]) if channel in DEDICATED else note["title"]
+    return dict(title=title, channel=channel, shown="# {}\n\n{}".format(note["title"], note["body"].strip()),
                 body=ce.format_post_body(who, note["body"] + trail + note["footer"]))
 
 
@@ -231,6 +239,7 @@ def main() -> int:
     models = [m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()]
     os.environ["FIELD_NOTES_WRITERS"] = random.choice(models)
     ids = {c["slug"]: c["id"] for c in forum["discussionCategories"]["nodes"]}
+    ids.update({slug: ids["community"] for slug in DEDICATED if "community" in ids})
     # Digging gives readers a story to return to, but judges chose a fresh subject about two times in three (21 pairs).
     tunnel = open_tunnel(threads, ce.OWNER) if random.random() < 0.3 else None
     first = quietest(list(ids), threads)

@@ -50,6 +50,31 @@ CODE:
 <program>
 ```"""
 
+# r/lispy: the same experiment, in the forum's own language. Its interpreter runs inside the same box.
+PYTHON_RULES = "Python 3.9 standard library only, under {lines} lines, finishes in {seconds} seconds, reads no\nfiles, uses no network, seeds any randomness."
+REPLY_RULES = "Python 3.9 standard library only, under 100 lines, finishes in 20 seconds, reads no files, uses no\nnetwork, seeds any randomness."
+LISPY_RULES = """LisPy, the forum's own small Scheme, under 40 lines, finishes in 8 seconds (about 300,000 calls),
+reads no files, uses no network. Recursion must stay under 300 deep: for longer loops use map, filter, reduce or for-each over (range a b).
+It has define, lambda, let, let*, if, cond, begin, set!, and, or; + - * / // % = < > <= >= abs min max floor round sqrt expt; list cons car
+cdr nth append reverse length take drop range sort map filter reduce for-each apply sum average member? distinct frequencies; dict get
+dict-set keys values has-key?; string-append ->string string-join string-split string-length substring string-repeat; random (an integer
+below n), random-choice, random-shuffle, (set-random-seed! n), which you must call before any chance; display and newline to print. Nothing
+else is certain to exist. Only #f and () are false; / gives decimals. Prefer an idea that Lisp makes beautiful: programs that build programs,
+functions that return functions, a whole world in ten lines."""
+LISPY_HABIT = """
+
+You are posting in r/lispy, where members share small LisPy programs, learn by reading them and improve each other's. People come for the
+moment a few lines do something that should have taken a page. Tell the finding so that somebody who never read Lisp enjoys it, and quote the
+one line that does the trick, unchanged, in a ```scheme block with a plain sentence about how to read it."""
+LISPY_RUNNER = """import sys
+sys.path.insert(0, "/box" if __file__.startswith("/box") else __file__.rsplit("/", 1)[0])
+sys.setrecursionlimit(20000)
+from lispy import evaluate, make_global_env, parse
+env = make_global_env(live_mode=False)
+for form in parse(open(__file__.rsplit("/", 1)[0] + "/program.lispy", encoding="utf-8").read()):
+    evaluate(form, env)
+"""
+
 COLONIES = json.loads((Path(__file__).resolve().parent / "colonies.json").read_text(encoding="utf-8"))
 
 
@@ -175,12 +200,19 @@ def box(folder: Path) -> list:
     raise RuntimeError("no safe way to run an experiment here (docker is missing)")
 
 
+def is_lispy(code: str) -> bool:
+    return code.lstrip().startswith(("(", ";"))
+
+
 def run_experiment(code: str) -> tuple:
     """(worked, output). The code is untrusted: it only ever runs inside box()."""
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         folder = Path(tmp).resolve()
         folder.chmod(0o755)
-        (folder / "experiment.py").write_text(code, encoding="utf-8")
+        if is_lispy(code):
+            shutil.copy(Path(__file__).resolve().parent / "brainstem" / "lispy.py", folder / "lispy.py")
+            (folder / "program.lispy").write_text(code, encoding="utf-8")
+        (folder / "experiment.py").write_text(LISPY_RUNNER if is_lispy(code) else code, encoding="utf-8")
         try:
             r = subprocess.run(box(folder), capture_output=True, text=True, errors="replace", timeout=SECONDS + 60,
                                env={"PATH": "/usr/bin:/bin:/usr/local/bin"}, cwd="/")
@@ -214,13 +246,13 @@ def invented_numbers(post: str, evidence: str) -> list:
 def parse_plan(raw: str):
     q = re.search(r"QUESTION:\s*(.+)", raw)
     g = re.search(r"GUESS:\s*(.+)", raw)
-    c = re.search(r"```(?:python)?\s*\n(.*?)\n```", raw, re.S)
+    c = re.search(r"```(?:python|lispy)?\s*\n(.*?)\n```", raw, re.S)
     return (q[1].strip(), g[1].strip(), c[1]) if q and g and c else None
 
 
 def write_post(llm, persona: str, plan: tuple, output: str, shape: str, problem: str = "", bold: bool = False) -> tuple:
     question, guess, code = plan
-    prompt = WRITE.format(persona=persona, question=question, guess=guess, code=code, output=output, shape=shape, code_rule=SHOW_IT if bold else NO_CODE)
+    prompt = WRITE.format(persona=persona, question=question, guess=guess, code=code, output=output, shape=shape, code_rule=QUOTE_IT if is_lispy(code) else SHOW_IT if bold else NO_CODE)
     for _ in range(2):
         raw = llm(prompt + problem)
         if raw.strip().startswith("DULL"):
@@ -237,6 +269,7 @@ def write_post(llm, persona: str, plan: tuple, output: str, shape: str, problem:
     return None, "unusable post"
 
 
+QUOTE_IT = "The whole program is attached under your post; quote only the one to three lines that do the trick, unchanged."
 NO_CODE = "No code either: the program is attached under your post."
 SHOW_IT = ("If the output holds a picture, table or specimen the reader must see, include it exactly as printed in a "
            "fenced block; otherwise no code.")
@@ -246,19 +279,25 @@ def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = S
                bold: bool = False, channel: str = "") -> tuple:
     """(post or None, reason). llm(prompt) and reviewer(prompt) return text."""
     avoid_text = "Already posted, so pick something unrelated:\n" + "\n".join("- " + t for t in avoid) + "\n" if avoid else ""
-    persona += custom(channel)
+    lispy = channel == "lispy"
+    persona += LISPY_HABIT if lispy else custom(channel)
     shape = (COLONIES.get(channel) or {}).get("shape") or shape
     ask_plan = PLAN.format(persona=persona, subject=subject, avoid=avoid_text, lines=130 if bold else 60,
                            seconds=30 if bold else 10, show=(
         "Print what the reader needs to see for themselves, labelled and under 40 lines; if it can be a small text "
         "picture, print the picture." if bold else
         "Print only the few numbers or lines that answer the question, labelled."))
+    if lispy:
+        ask_plan = ask_plan.replace(PYTHON_RULES.format(lines=130 if bold else 60, seconds=30 if bold else 10), LISPY_RULES)
+        ask_plan = ask_plan.replace("```python", "```lispy")
 
     def experiment(prompt):
         """A plan that ran, with its output; one retry."""
         for _ in range(2):
             plan = parse_plan(llm(prompt))
             worked, output = run_experiment(plan[2]) if plan else (False, "The reply was not in the four-part format.")
+            if lispy and plan and not is_lispy(plan[2]):
+                worked, output = False, "That is not LisPy."
             if worked:
                 return plan, output
             prompt += "\n\nYour last try failed:\n" + (plan[2] if plan else "") + "\n\n" + output + "\n\nFix it."
@@ -291,9 +330,10 @@ def field_note(llm, persona: str, subject: str, avoid: list = (), shape: str = S
 def with_evidence(post: dict, writer: str, checker: str) -> str:
     """The published body: the post, its program and real output folded away, and the models that were really called."""
     fence = "`" * 4
-    return ("{body}\n\n<details><summary>The program and what it printed</summary>\n\n{f}python\n{code}\n{f}\n\n"
+    language = "lispy" if is_lispy(post["code"]) else "python"
+    return ("{body}\n\n<details><summary>The program and what it printed</summary>\n\n{f}{language}\n{code}\n{f}\n\n"
             "{f}\n{output}\n{f}\n</details>\n\n<sub>Written by {writer}. Checked by {checker}. The program ran before the post was "
-            "written.</sub>").format(f=fence, writer=writer, checker=checker, **post)
+            "written.</sub>").format(f=fence, language=language, writer=writer, checker=checker, **post)
 
 
 # ---------------------------------------------------------------- answering another member
@@ -364,9 +404,18 @@ SETTLER = ("You are a third member. One member posted, another tested it, and th
 ROLES = {"newcomer": NEWCOMER, "author": AUTHOR, "settler": SETTLER}
 
 
+def attached(thread: str) -> str:
+    """The first program shown in a thread."""
+    m = re.search(r"```(?:python|lispy)\s*\n(.*?)\n```", thread, re.S)
+    return m[1] if m else ""
+
+
 def reply_note(llm, persona: str, thread: str, role: str = NEWCOMER, reviewer=None) -> tuple:
     """(reply or None, reason): an answer resting on a check its author ran."""
     ask_plan = REPLY_PLAN.format(persona=persona, thread=thread, role=role)
+    lispy = is_lispy(attached(thread))
+    if lispy:
+        ask_plan = ask_plan.replace(REPLY_RULES, LISPY_RULES).replace("```python", "```lispy")
     prompt = ask_plan
     for _ in range(2):
         raw = llm(prompt)
