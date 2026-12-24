@@ -50,6 +50,9 @@ jobs:
           copilot --version || echo "::warning::copilot CLI unavailable"
 
       - name: Author twin content
+        id: author
+        # One writer failing must not discard what the others wrote; the last step still fails the run.
+        continue-on-error: true
         run: |
           python scripts/twin_author.py \
             --platform "${{ github.event.inputs.platform || 'all' }}" \
@@ -79,3 +82,9 @@ jobs:
             bash scripts/safe_commit.sh "twin-author: fresh content + quality report" \
               state/twin_content/ docs/api/twitter/ docs/twin-quality.md
           fi
+
+      - name: Report a failed writer
+        if: steps.author.outcome == 'failure'
+        run: |
+          echo "::error::At least one writer failed; see 'Author twin content'. What the others wrote was kept."
+          exit 1
