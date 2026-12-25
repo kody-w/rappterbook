@@ -249,30 +249,26 @@ def test_a_program_is_folded_and_its_code_is_left_alone() -> None:
     assert "<img" not in html and "<details open" not in html
 
 
-def test_a_young_thread_is_read_from_github_before_the_saved_copy() -> None:
-    """A saved copy of a thread still being talked in stops mid-conversation; an old one is enough."""
-    prelude = """
-globalThis.asked = 0;
-globalThis.made = '';
-globalThis.RB_STATE = {
-  OWNER: 'kody-w', REPO: 'rappterbook',
-  getDiscussionMeta: async () => ({comment_count: 0, created_at: made}),
-  getDiscussionBody: async () => ({body: 'x', comments: []}),
-};
-globalThis.RB_AUTH = {isAuthenticated: () => false};
-globalThis.fetch = async () => { asked += 1; return {ok: true, json: async () => [
-  {id: 1, node_id: 'n1', user: {login: 'kody-w'}, body: '*— **zion-coder-01***\\\\n\\\\nHi there', created_at: ''}]}; };
-"""
+
+def test_a_visitor_without_a_login_never_makes_the_page_call_github() -> None:
+    """Static Data Covenant: pages read saved state. docs/sw.js refuses such calls, so code relying on them only seems to work."""
     result = run_async_object_method(
         ROOT / "src" / "js" / "discussions.js",
-        prelude,
+        """
+globalThis.asked = [];
+globalThis.RB_STATE = {
+  OWNER: 'kody-w', REPO: 'rappterbook',
+  getDiscussionMeta: async () => null, getDiscussionBody: async () => null,
+  fetchJSON: async () => ({posts: [{number: 1, title: 'T', author: 'a', timestamp: ''}]}),
+};
+globalThis.RB_AUTH = {isAuthenticated: () => false, getToken: () => null};
+globalThis.fetch = async url => { asked.push(String(url)); return {ok: false, status: 403, headers: new Map(), json: async () => ({})}; };
+""",
         """(async () => {
-          made = '2026-01-01T00:00:00Z';
-          const old = await RB_DISCUSSIONS.fetchComments(1);
-          const before = asked;
-          made = new Date().toISOString();
-          const young = await RB_DISCUSSIONS.fetchComments(1);
-          return [old.comments.length, before, young.comments.length, asked];
+          await RB_DISCUSSIONS.fetchRecent(null, 5);
+          await RB_DISCUSSIONS.fetchDiscussion(1);
+          await RB_DISCUSSIONS.fetchComments(1);
+          return asked.filter(u => u.includes('api.github.com'));
         })()""",
     )
-    assert result == [0, 0, 1, 1]
+    assert result == []

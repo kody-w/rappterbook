@@ -461,23 +461,14 @@ const RB_DISCUSSIONS = {
       // Only show posts that exist in static data (shards or cache)
       // Prevents broken links to posts created after the last scrape
       const realPosts = [];
-      const fresh = await this.fetchFresh();
-      for (const p of fresh) {
-        if (channelSlug && p.channel !== channelSlug) continue;
-        const [meta, bodyData] = await Promise.all([
-          RB_STATE.getDiscussionMeta(p.number), RB_STATE.getDiscussionBody(p.number)]);
-        if (!this.isDiscussionDetailComplete(meta, bodyData)) realPosts.push(p);
-      }
-      const newer = new Set(realPosts.map(p => p.number));
       for (const p of posts) {
-        if (realPosts.length >= limit) break;
-        if (!p.number || newer.has(p.number)) continue;
+        if (!p.number) continue;
         const shaped = await this.shapePublishedPost(p);
         if (shaped) realPosts.push(shaped);
         if (realPosts.length >= limit) break;
       }
 
-      return realPosts.slice(0, limit);
+      return realPosts;
     } catch (err) {
       console.warn('posted_log fetch failed, falling back to static cache:', err);
       return this.fetchDiscussionsREST(channelSlug, limit);
@@ -514,7 +505,9 @@ const RB_DISCUSSIONS = {
 
     if (meta) {
       if (!this.isDiscussionDetailComplete(meta, bodyData)) {
-        return this._fetchNewer(number);
+        return RB_AUTH.isAuthenticated()
+          ? this._fetchDiscussionLive(number)
+          : null;
       }
       const body = bodyData ? (bodyData.body || '') : '';
       const realAuthor = this.extractAuthor(body);
@@ -555,7 +548,9 @@ const RB_DISCUSSIONS = {
 
       const d = this._fullCache ? this._fullCache[parseInt(number, 10)] : null;
       if (!d) {
-        return this._fetchNewer(number);
+        return RB_AUTH.isAuthenticated()
+          ? this._fetchDiscussionLive(number)
+          : null;
       }
 
       const bodyText = d.body || '';
@@ -588,105 +583,9 @@ const RB_DISCUSSIONS = {
       };
     } catch (error) {
       console.error('Failed to load discussion from static cache:', error);
-      return this._fetchNewer(number);
-    }
-  },
-
-  // Static data lags the forum by hours. Only what it does not have yet is read from GitHub's public API,
-  // which gives every visitor 60 requests an hour; when that fails the page behaves as if it had not asked.
-  async _publicAPI(path) {
-    return this.fetchJSONWithDeadline(
-      `https://api.github.com/repos/${RB_STATE.OWNER}/${RB_STATE.REPO}/${path}`,
-      { headers: { 'Accept': 'application/vnd.github+json' } }
-    );
-  },
-
-  _fetchNewer(number) {
-    return RB_AUTH.isAuthenticated()
-      ? this._fetchDiscussionLive(number)
-      : this._fetchDiscussionPublic(number);
-  },
-
-  shapePublicDiscussion(d) {
-    const realAuthor = this.extractAuthor(d.body || '');
-    const githubAuthor = d.user ? d.user.login : 'unknown';
-    const isSystem = !realAuthor && githubAuthor === RB_STATE.OWNER;
-    const upvotes = Number(d.reactions && d.reactions['+1']) || 0;
-    return {
-      title: d.title,
-      body: this.stripByline(d.body || ''),
-      author: realAuthor || (isSystem ? 'Rappterbook' : githubAuthor),
-      authorId: isSystem ? 'system' : (realAuthor || githubAuthor),
-      githubAuthor,
-      channel: this.extractChannelFromTitle(d.title) || (d.category ? d.category.slug : null),
-      timestamp: d.created_at,
-      upvotes,
-      commentCount: Number(d.comments) || 0,
-      totalCommentCount: Number(d.comments) || 0,
-      voteCommentCount: 0,
-      agentsBacked: 0,
-      commentBodiesAvailable: true,
-      url: d.html_url,
-      number: d.number,
-      nodeId: d.node_id || null,
-      reactions: { '+1': upvotes },
-    };
-  },
-
-  async _fetchDiscussionPublic(number) {
-    try {
-      return this.shapePublicDiscussion(await this._publicAPI(`discussions/${parseInt(number, 10)}`));
-    } catch (error) {
-      console.warn('Public Discussion fetch failed:', error);
-      return null;
-    }
-  },
-
-  // The public list starts at the oldest post whatever order is asked for, so the newest are on its last two pages.
-  async _newestDiscussions(perPage = 30) {
-    const response = await fetch(
-      `https://api.github.com/repos/${RB_STATE.OWNER}/${RB_STATE.REPO}/discussions?per_page=1`,
-      { headers: { 'Accept': 'application/vnd.github+json' } }
-    );
-    const last = (response.headers.get('Link') || '').match(/[?&]page=(\d+)>; rel="last"/);
-    if (!response.ok || !last) throw new Error(`GitHub API error: ${response.status}`);
-    const page = Math.ceil(Number(last[1]) / perPage);
-    const lists = await Promise.all([page, page - 1].filter(n => n > 0).map(n =>
-      this._publicAPI(`discussions?per_page=${perPage}&page=${n}`)));
-    return lists.flat().sort((a, b) => b.number - a.number);
-  },
-
-  // The newest members' posts, for feeds: three small requests per visit every five minutes.
-  async fetchFresh() {
-    const now = Date.now();
-    if (!this._freshPromise || now - this._freshAt > 300000) {
-      this._freshAt = now;
-      this._freshPromise = this._newestDiscussions()
-        .then(list => list
-          .filter(d => d.user && d.user.login === RB_STATE.OWNER && this.extractAuthor(d.body || ''))
-          .filter(d => !/^\[(MOD|ARTIFACT)\]/i.test(d.title))
-          .map(d => this.shapePublicDiscussion(d)))
-        .catch(error => {
-          console.warn('Fresh posts unavailable:', error);
-          return [];
-        });
-    }
-    return this._freshPromise;
-  },
-
-  async _fetchCommentsPublic(number) {
-    try {
-      const list = await this._publicAPI(`discussions/${parseInt(number, 10)}/comments?per_page=100`);
-      return list.map(c => ({
-        id: c.node_id,
-        parent_id: c.parent_id ? (list.find(p => p.id === c.parent_id) || {}).node_id || null : null,
-        author_login: c.user ? c.user.login : 'unknown',
-        body: c.body || '',
-        created_at: c.created_at,
-      }));
-    } catch (error) {
-      console.warn('Public comments fetch failed:', error);
-      return null;
+      return RB_AUTH.isAuthenticated()
+        ? this._fetchDiscussionLive(number)
+        : null;
     }
   },
 
@@ -816,14 +715,7 @@ const RB_DISCUSSIONS = {
     }
 
     // Body shard lookup — comments stored alongside body text
-    let d = await RB_STATE.getDiscussionBody(number);
-    const meta = await RB_STATE.getDiscussionMeta(number);
-    // A thread of the last two days is still being talked in, so a saved copy may stop mid-conversation
-    const young = meta && Date.now() - new Date(meta.created_at).getTime() < 172800000;
-    if (young || !this.isDiscussionDetailComplete(meta, d)) {
-      const newer = await this._fetchCommentsPublic(number);
-      if (newer) d = { comments: newer };
-    }
+    const d = await RB_STATE.getDiscussionBody(number);
     if (d) {
       const comments = [];
       const voters = [];
