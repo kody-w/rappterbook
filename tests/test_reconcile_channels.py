@@ -470,3 +470,15 @@ def test_main_refuses_to_reconcile_from_an_empty_discussions_cache(tmp_path, mon
         "channels"]["general"]["post_count"] == 15857
     assert json.loads((docs_dir / "pulse.json").read_text())["total_posts"] == 15841
     assert len(json.loads((state_dir / "posted_log.json").read_text())["posts"]) == 102
+
+
+def test_a_community_gets_its_own_sign_and_keeps_one_somebody_chose():
+    channels = {
+        "stories": {"description": "Auto-added from GitHub Discussions category 'stories'."},
+        "code": {"description": "Ours, thank you."},
+        "new-place": {"description": "Auto-added from GitHub Discussions category 'new-place'."},
+    }
+    assert reconcile_channels.hang_signs(channels) == 1
+    assert channels["stories"]["description"].startswith("A campfire.")
+    assert channels["code"]["description"] == "Ours, thank you."
+    assert channels["new-place"]["description"].startswith("Auto-added")
