@@ -234,5 +234,7 @@ def test_a_day_with_enough_threads_still_talks(quiet, monkeypatch):
     monkeypatch.setattr(np, "MAX_NEW_PER_DAY", 0)
     monkeypatch.setattr(np, "dig_on", lambda *a: False)
     monkeypatch.setattr(gathering, "gather", lambda *a: sat.append(a) or True)
-    assert np.main() == 0
-    assert len(sat) == 1 and quiet[0] == []
+    monkeypatch.setattr(gathering, "HOSTS", ("model-c",))
+    for _ in range(8):
+        assert np.main() == 0
+    assert {a[5] for a in sat} == {"model-c"} and quiet[0] == []
