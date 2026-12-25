@@ -313,6 +313,14 @@ def main() -> int:
             visitors.answer(ce.OWNER, ce.REPO, now, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run)
         except Exception as exc:  # noqa: BLE001 - a visitor who could not be answered now is still first in line next time
             print("visitor not answered: {}".format(str(exc)[:200]))
+        # Then the readers who were told to come back today for something: it has to have happened.
+        import gathering
+        try:
+            due = gathering.owed(ce.OWNER, ce.REPO, now)
+            if due and gathering.gather(state, ce.OWNER, ce.REPO, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run, due):
+                return 0
+        except Exception as exc:  # noqa: BLE001 - a promise that failed now is still owed next turn
+            print("promise not kept yet: {}".format(str(exc)[:200]))
 
     # A thread that has settled says so in its opening post: judges preferred that 73% of the time (14 threads).
     done = next((d for d in threads if (not a.thread or d["number"] == a.thread) and settled(d, ce.OWNER, now)), None)

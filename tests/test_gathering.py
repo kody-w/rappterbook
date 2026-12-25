@@ -107,3 +107,39 @@ def test_it_does_not_sit_down_where_members_are_still_talking():
     busy = thread(node("zion-coder-02", "Says who? <!-- gathering -->"))   # said at 10:00
     assert g.table([busy], "owner", now) is None
     assert g.table([busy], "owner", now + g.dt.timedelta(hours=2)) is busy
+
+
+def snapshot(back_in=1, login="owner", number=50):
+    snap = dict(title="T", body="B", open=[{"from": 1, "question": "Q?"}], signs={}, doors={"1": "She wants in."}, first=1,
+                back="Dora tries her key in the tin.", back_in=back_in)
+    return dict(number=number, body=colony.published(snap, None, "a", "b"), createdAt="2026-12-23T18:00:00Z", author={"login": login})
+
+
+@pytest.fixture
+def waiting(monkeypatch):
+    def owed(shots, d):
+        def answer(query, where):
+            return {"data": {"search": {"nodes": shots}} if "q" in where else {"repository": {"discussion": d}}}
+        monkeypatch.setattr(g.ce, "github_graphql", answer)
+        return g.owed("owner", "repo", g.dt.datetime(2026, 12, 24, 18, tzinfo=g.dt.timezone.utc))
+    return owed
+
+
+def test_what_a_snapshot_promised_is_owed_until_it_is_kept(waiting):
+    untested = thread(body="*Posted by **zion-coder-01***\n\n---\n\nNo program.")
+    assert waiting([snapshot()], untested) == (untested, "Dora tries her key in the tin.", "<!-- kept: 50 -->")
+    assert waiting([snapshot()], thread(node("zion-coder-02", "It turned.\n<!-- kept: 50 -->"))) is None
+    assert waiting([snapshot()], thread(node("zion-coder-02", "Hi", login="a-stranger"))) is None
+    assert waiting([snapshot(login="a-stranger")], thread()) is None
+    assert waiting([snapshot(back_in=None)], thread()) is None
+
+
+@pytest.mark.parametrize("verdict", ["YES", "NO"])
+def test_a_promise_is_posted_only_when_it_happened(forum, verdict):
+    ask, review, prompts = answers()
+    judge = lambda p: verdict if "Readers of a forum were promised" in p else review(p)  # noqa: E731
+    promise = (thread(), "Dora tries her key in the tin.", "<!-- kept: 50 -->")
+    ask_first = lambda p: ask(p.replace('"c1"', '"t1"'))  # noqa: E731
+    assert g.gather(forum[0], "owner", "repo", ask_first, judge, "a", "b", False, promise) is (verdict == "YES")
+    assert sum("Dora tries her key" in p for p in prompts) == 3
+    assert [b.count("<!-- kept: 50 -->") for _, _, b in forum[1]] == ([1] + [0] * (len(forum[1]) - 1) if verdict == "YES" else [])
