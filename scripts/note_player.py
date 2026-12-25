@@ -9,7 +9,7 @@ it stops. It is a guest at the table:
 - it looks again right before posting, and gives way when someone else got there first;
 - it answers only posts that carry a program, which it can really check (preferred to the usual reply 86% of the time on
   21 unseen posts, two blind judges); ordinary posts stay with the jobs that already answer them;
-- it only answers members posted by this repository's owner. Text from outside is never handed to it.
+- it plays only with members posted by this repository's owner. Visitors are answered by visitors.py, whose model has no tools.
 
     python scripts/note_player.py [--thread NUMBER] [--dry-run]
 """
@@ -301,6 +301,15 @@ def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     checker = os.environ["FIELD_NOTES_CHECKER"]
     review = lambda prompt: fn.ask_model(prompt, checker, env)  # noqa: E731
+
+    # A visitor who is waiting comes before everything else. An event run belongs to its own thread, so only free turns look.
+    if not a.thread:
+        import visitors
+        writer = "claude-opus-5.6"
+        try:
+            visitors.answer(ce.OWNER, ce.REPO, now, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run)
+        except Exception as exc:  # noqa: BLE001 - a visitor who could not be answered now is still first in line next time
+            print("visitor not answered: {}".format(str(exc)[:200]))
 
     # A thread that has settled says so in its opening post: judges preferred that 73% of the time (14 threads).
     done = next((d for d in threads if (not a.thread or d["number"] == a.thread) and settled(d, ce.OWNER, now)), None)
