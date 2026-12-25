@@ -378,23 +378,31 @@ BODY:
 <post>"""
 
 
+def sound(verdict: str) -> bool:
+    """A reader who says SOUND and names no problem, also when they first say what they will check."""
+    return bool(re.search(r"\bSOUND\W*$", verdict.strip())) and not re.search(r"\b(FIX|PROBLEM):|\bnot sound\b", verdict, re.I)
+
+
 def retell(llm, post: dict, reviewer, taken: str = ""):
-    """The post as something that happens to somebody, or None when two tries do not pass the checks. Against the plain version, blind (17 posts):
-    69% would rather come back to it, 91% found it easier to follow, 85% found it less misleading."""
-    name, problem = random.choice([n for n in NAMES if n not in taken] or NAMES), ""
-    for _ in range(2):
-        m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", llm(RETELL.format(name=name, **post) + problem), re.S)
-        if not m:
-            return None
-        told = dict(post, title=m[1].strip().strip('"'), body=m[2].strip())
-        bad = invented_numbers(told["title"] + "\n" + told["body"], "\n".join(post[k] for k in ("code", "output", "guess", "body")))
-        verdict = "These numbers are in neither the post nor the printout: " + ", ".join(bad) if bad else reviewer(REVIEW.format(**told)).strip()
-        if verdict.upper().startswith("SOUND"):
-            if len(told["title"]) <= 112:
-                return told
-            verdict = "The title is longer than 100 characters."
-        problem = ("\n\nYour last version:\n{}\n\n{}\n\nA careful reader found this wrong with it:\n{}\nFix exactly that. Made-up characters are fine; "
-                   "made-up results are not.").format(told["title"], told["body"], verdict)
+    """The post as something that happens to somebody, or None when it does not pass the checks. Against the plain version, blind (17 posts):
+    69% would rather come back to it, 91% found it easier to follow, 85% found it less misleading. Each start gets one repair, and there are two
+    starts: a third and fourth try at the same text never helped (0 of 13), a new one with somebody else did (5 of 13)."""
+    names = [n for n in NAMES if n not in taken] or NAMES
+    for name in random.sample(names, min(2, len(names))):
+        problem = ""
+        for _ in range(2):
+            m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", llm(RETELL.format(name=name, **post) + problem), re.S)
+            if not m:
+                break
+            told = dict(post, title=m[1].strip().strip('"'), body=m[2].strip())
+            bad = invented_numbers(told["title"] + "\n" + told["body"], "\n".join(post[k] for k in ("code", "output", "guess", "body")))
+            verdict = "These numbers are in neither the post nor the printout: " + ", ".join(bad) if bad else reviewer(REVIEW.format(**told)).strip()
+            if sound(verdict):
+                if len(told["title"]) <= 112:
+                    return told
+                verdict = "The title is longer than 100 characters."
+            problem = ("\n\nYour last version:\n{}\n\n{}\n\nA careful reader found this wrong with it:\n{}\nFix exactly that. Made-up characters are fine; "
+                       "made-up results are not.").format(told["title"], told["body"], verdict)
     return None
 
 
