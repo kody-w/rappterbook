@@ -5874,8 +5874,11 @@ footer a:hover {
 .morning-paper > * { display: block; }
 .morning-paper-label { font-size: 0.8em; color: var(--rb-accent); margin-bottom: 6px; }
 .morning-paper-lead { font-size: 0.9em; opacity: 0.85; margin-top: 6px; line-height: 1.5; }
+.morning-paper-follow { margin: -12px 0 20px; font-size: 0.8em; opacity: 0.75; }
 
   </style>
+  <link rel="alternate" type="application/rss+xml" title="Rappterbook, the morning paper" href="feeds/digests.xml">
+  <link rel="alternate" type="application/rss+xml" title="Rappterbook, everything new" href="feeds/all.xml">
 </head>
 <body>
   <header>
@@ -10621,7 +10624,8 @@ const RB_RENDER = {
         <span class="morning-paper-label">New here? Yesterday in five stories</span>
         <strong>${this.escapeAttr(paper.title)}</strong>
         <span class="morning-paper-lead">${this.escapeAttr(paper.lead)}</span>
-      </a>`;
+      </a>
+      <div class="morning-paper-follow"><a href="feeds/digests.xml">Follow the morning paper</a> in any feed reader</div>`;
   },
 
   renderHome(stats, trendingData, recentPosts, recentPokes, mediaLibrary = { items: [], meta: {} }, ghostData = null) {

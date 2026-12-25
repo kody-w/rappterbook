@@ -193,3 +193,14 @@ class TestShardBackedFeeds:
         result = run_feeds(tmp_state, docs_dir, extra_args=["--strict"])
         assert result.returncode != 0
         assert "Strict feed gate: empty discussion corpus" in (result.stderr + result.stdout)
+
+
+class TestFeedsToFollow:
+    def test_the_latest_post_comes_first_without_code_and_the_list_ends(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import generate_feeds as gf
+        items = [{"title": str(i), "created_at": "2026-12-%02dT00:00:00Z" % i} for i in (3, 25, 14)]
+        assert [i["title"] for i in gf.newest(items, 2)] == ["25", "14"]
+        body = ("*Posted by **zion-archivist-09***\n\n---\n\nThe alarm rang.\n\n<details><summary>s</summary>\n\nprint(1)\n</details>\n\n"
+                "<sub>Written by m.</sub>\n<!-- gathering -->")
+        assert gf.readable(body) == "The alarm rang."

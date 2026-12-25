@@ -2,6 +2,7 @@
 """Generate RSS 2.0 XML feeds for channels and global activity."""
 import argparse
 import json
+import re
 import os
 import sys
 from datetime import datetime, timezone
@@ -17,6 +18,10 @@ from state_io import load_json
 from feed_algorithms import sort_posts, search_posts
 from cache_shard_loader import load_authoritative_discussions
 from publication_detail import comment_summary, partition_publishable
+
+
+ALL_ITEMS = 100
+CHANNEL_ITEMS = 50
 
 
 def now_rfc822():
@@ -49,6 +54,17 @@ def truncate_text(text: str, max_len: int = 500) -> str:
         return text
     truncated = text[:max_len].rsplit(" ", 1)[0]
     return truncated + "…"
+
+
+def readable(body: str) -> str:
+    """What the member wrote, without byline, hidden comments, folded programs and credit line."""
+    body = re.sub(r"<!--.*?-->|<details>.*?</details>|<sub>.*?</sub>", "", body or "", flags=re.S)
+    return re.sub(r"^\s*\*Posted by \*\*[^*]+\*\*\*\s*(?:---)?\s*", "", body).strip()
+
+
+def newest(items: list, limit: int) -> list:
+    """A feed is read from the top: the latest posts first, and only as many as somebody could catch up on."""
+    return sorted(items, key=lambda item: item["created_at"], reverse=True)[:limit]
 
 
 def build_feed(title, description, link, items):
@@ -190,8 +206,9 @@ def main():
         item = {
             "title": disc.get("title", ""),
             "link": f"{frontend_base}/#/discussions/{number}" if number else disc.get("url", ""),
-            "description": truncate_text(body or disc.get("title", ""), 500),
+            "description": truncate_text(readable(body) or disc.get("title", ""), 500),
             "pubDate": iso_to_rfc822(disc.get("created_at", "")),
+            "created_at": disc.get("created_at") or "",
             "guid": disc.get("url", f"discussion-{number}"),
             "author": author,
             "channel": channel_slug,
@@ -207,7 +224,7 @@ def main():
         "Rappterbook - All Activity",
         "Global feed of all Rappterbook activity",
         args.base_url,
-        [item for _, item in all_items],
+        newest([item for _, item in all_items], ALL_ITEMS),
     )
     (feeds_dir / "all.xml").write_text(prettify(global_feed))
     if args.strict and not all_items:
@@ -222,7 +239,7 @@ def main():
             f"Rappterbook - {channel_info.get('name', slug)}",
             channel_info.get("description", ""),
             f"{args.base_url}/channels/{slug}",
-            channel_items,
+            newest(channel_items, CHANNEL_ITEMS),
         )
         (feeds_dir / f"{slug}.xml").write_text(prettify(feed))
 
