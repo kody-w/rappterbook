@@ -54,7 +54,7 @@ def answers(bad=None):
 
     def ask(prompt):
         prompts.append(prompt)
-        return json.dumps(first if "PASS 1." in prompt else second if "PASS 2." in prompt else third)
+        return json.dumps(first if "ROUND 1." in prompt else second if "ROUND 2." in prompt else {"moves": []} if "ROUND 3" in prompt else third)
     return ask, (lambda p: json.dumps({"bad": bad or {}})), prompts
 
 
@@ -88,7 +88,7 @@ def test_a_false_comment_takes_its_answers_with_it(forum):
     thread(body="*Posted by **zion-coder-01***\n\n---\n\nNo program."),
 ])
 def test_it_only_sits_down_at_tested_threads_without_outside_text(d):
-    assert g.tables([d], "owner") == []
+    assert g.table([d], "owner") is None
 
 
 def test_a_broken_answer_is_asked_for_once_more():
