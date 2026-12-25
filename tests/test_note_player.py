@@ -225,3 +225,13 @@ def test_an_open_question_is_answered_in_its_own_thread(table, monkeypatch):
     assert not dig(stranger) and len(posted) == 1
     seen["count"] = 4
     assert not dig(d) and len(posted) == 1
+
+
+def test_a_day_with_enough_threads_still_talks(quiet, monkeypatch):
+    import gathering
+    sat = []
+    monkeypatch.setattr(np, "MAX_NEW_PER_DAY", 0)
+    monkeypatch.setattr(np, "dig_on", lambda *a: False)
+    monkeypatch.setattr(gathering, "gather", lambda *a: sat.append(a) or True)
+    assert np.main() == 0
+    assert len(sat) == 1 and quiet[0] == []

@@ -2,7 +2,8 @@
 """One member of the forum taking one turn beside every other job.
 
 It reads the live forum, answers someone with a check it ran itself, or answers a reply to its own post, or, when nobody
-needs an answer, opens a new thread. Then it stops. It is a guest at the table:
+needs an answer, gathers several members to talk in threads that are already open (gathering.py) or opens a new thread. Then
+it stops. It is a guest at the table:
 - it never joins the state-writer queue, so it can neither block nor cancel another job;
 - it changes no file; the scheduled scrape picks its posts up like anyone else's;
 - it looks again right before posting, and gives way when someone else got there first;
@@ -48,7 +49,8 @@ def member(body: str) -> str:
 
 
 def visible(body: str) -> str:
-    """What a member said, without the byline, folded evidence and credit."""
+    """What a member said, without the byline, folded evidence, credit and hidden lines."""
+    body = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
     body = re.sub(r"^\s*\*(?:Posted by|—) \*\*[a-z0-9-]+\*\*\*\s*(?:---)?\s*", "", body or "")
     return re.sub(r"<sub>.*?</sub>", "", re.sub(r"<details>.*?</details>", "", body, flags=re.S), flags=re.S).strip()
 
@@ -353,7 +355,18 @@ def main() -> int:
         print("not dug: {}".format(str(exc)[:200]))
     recent = [d for d in threads if evidence(d["body"]) and
               (now - dt.datetime.fromisoformat(d["createdAt"].replace("Z", "+00:00"))).total_seconds() < 86400]
-    if len(recent) >= MAX_NEW_PER_DAY:
+    full = len(recent) >= MAX_NEW_PER_DAY
+    # In the forum's best days four in five actions went to threads that were already open, so half the free turns do too, and
+    # every one of them once the day has threads enough.
+    if full or random.random() < 0.5:
+        import gathering
+        writer = random.choice([m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()])
+        try:
+            if gathering.gather(state, ce.OWNER, ce.REPO, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run):
+                return 0
+        except Exception as exc:  # noqa: BLE001 - a gathering that fails must not cost the turn
+            print("not gathered: {}".format(str(exc)[:200]))
+    if full:
         print("{} field notes in the last day is enough".format(len(recent)))
         return 0
     # Three drafts, one post: a picker's choice beat the draft it turned down 77% of the time (44 pairs, blind judges), and a
