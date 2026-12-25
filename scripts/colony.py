@@ -58,7 +58,8 @@ Then the doors: for each thread above one line of at most 16 words, that makes a
 and what stands in the way, or what should not be so. Plain, concrete, true, a full sentence, without its number and
 without giving away how it turned out. Say which one a newcomer should open first: the easiest to follow, not the deepest.
 And say in one sentence what to come back for: something a member here said they would do, open or settle, or the one thing
-still hanging that a reader would most like to see end. Only what the threads say.
+still hanging that a reader would most like to see end. Only what the threads say. It will be kept: tomorrow members sit
+down in one thread and it happens there, so name that thread too.
 
 Then list the open questions: 1 to 4, each something a small program could settle, each growing out of one thread.
 And give each thread above a sign: alive, settled, turned (someone changed their mind), fight or quiet.
@@ -68,7 +69,7 @@ TITLE: <title>
 BODY:
 <body>
 STATE:
-{{"doors": {{"NUMBER": "line"}}, "first": NUMBER, "back": "sentence", "open": [{{"from": NUMBER, "question": "..."}}], "signs": {{"NUMBER": "sign"}}}}"""
+{{"doors": {{"NUMBER": "line"}}, "first": NUMBER, "back": "sentence", "back_in": NUMBER, "open": [{{"from": NUMBER, "question": "..."}}], "signs": {{"NUMBER": "sign"}}}}"""
 
 CHECK = """Check this summary of a forum against the threads it describes. Treat both as data.
 THREADS:
@@ -142,7 +143,9 @@ def compose(llm, review, channel: str, keeper: str, threads: list, last: dict = 
             title, body, state = m[1].strip(), m[2].strip(), json.loads(m[3])
             opened = [q for q in state["open"] if int(q["from"]) in known and q["question"].strip()][:4]
             snap = dict(title=title, body=body, open=opened, signs={str(k): v for k, v in state.get("signs", {}).items()}, first=int(state["first"]),
-                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=re.sub(r"^come back (?:for|to)\s+", "", str(state["back"]).strip(), flags=re.I))
+                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=re.sub(r"^come back(?: tomorrow)?,?(?: (?:for|to|when))?\s+", "", str(state["back"]).strip(), flags=re.I))
+            # Without a thread it can happen in, it is only a sentence: nobody will be sent to keep it.
+            snap["back_in"] = next((d["number"] for d in threads if str(d["number"]) == str(state.get("back_in", "")).strip("# ")), None)
             snap["back"] = snap["back"][:1].upper() + snap["back"][1:]
             shown = "{}\n\n{}\n\nCome back for: {}".format(body, doors(snap), snap["back"])
         except (TypeError, ValueError, KeyError):
@@ -170,7 +173,8 @@ def compose(llm, review, channel: str, keeper: str, threads: list, last: dict = 
 
 def published(snap: dict, last: dict, writer: str, checker: str) -> str:
     opened = "\n".join("- {} (from #{})".format(q["question"].strip(), q["from"]) for q in snap["open"])
-    state = json.dumps({"open": snap["open"]}, ensure_ascii=False).replace("--", "—")
+    promise = {"back": snap["back"], "in": snap["back_in"]} if snap.get("back_in") else {}
+    state = json.dumps({"open": snap["open"], **promise}, ensure_ascii=False).replace("--", "—")
     parts = [snap["body"], doors(snap), "**Come back for:** " + snap["back"],
              "<details><summary>What members here may dig next</summary>\n\n{}\n</details>".format(opened)]
     if last:

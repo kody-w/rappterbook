@@ -103,8 +103,16 @@ def test_unsupported_snapshots_are_sent_back_and_then_refused(wrong):
     assert colony.compose(lambda p: replies.pop(0), lambda p: "SOUND", "philosophy", "k", [post(7)])[0]["title"] == "A room gave way"
 
 
-def test_the_reader_is_asked_back_once():
-    state = {"open": SNAP["open"], "signs": {}, "doors": {"7": "Out."}, "first": 7, "back": "Come back for tomorrow's weather."}
+@pytest.mark.parametrize("named, kept", [(7, 7), ("#7", 7), (999, None), (None, None)])
+def test_a_promise_travels_only_with_a_real_thread(named, kept):
+    state = {"open": SNAP["open"], "signs": {}, "doors": {"7": "Out."}, "first": 7, "back": "He opens it.", "back_in": named}
+    snap = colony.compose(lambda p: reply(state=state), lambda p: "SOUND", "philosophy", "k", [post(7)])[0]
+    assert colony.state_of(colony.published(snap, None, "a", "b")).get("in") == kept
+
+
+@pytest.mark.parametrize("back", ["Come back for tomorrow's weather.", "Come back tomorrow, when tomorrow's weather."])
+def test_the_reader_is_asked_back_once(back):
+    state = {"open": SNAP["open"], "signs": {}, "doors": {"7": "Out."}, "first": 7, "back": back}
     snap = colony.compose(lambda p: reply(state=state), lambda p: "SOUND", "philosophy", "k", [post(7)])[0]
     assert "**Come back for:** Tomorrow's weather." in colony.published(snap, None, "a", "b")
 
