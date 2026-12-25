@@ -287,3 +287,13 @@ globalThis.RB_STATE = {
     call = "(async () => [await RB_DISCUSSIONS.morningPaper(Date.parse('%s')), await RB_DISCUSSIONS.morningPaper(Date.parse('2026-12-30T00:00:00Z'))])()"
     result = run_async_object_method(ROOT / "src" / "js" / "discussions.js", prelude, call % "2026-12-25T12:00:00Z")
     assert result == [{"number": 2, "title": "Alone", "lead": "The alarm rang."}, None]
+
+
+def test_a_reader_who_is_not_signed_in_is_invited_and_shown_the_way() -> None:
+    prelude = """
+globalThis.RB_STATE = {OWNER: 'kody-w', REPO: 'rappterbook'};
+globalThis.RB_AUTH = {CLIENT_ID: 'x', isAuthenticated: () => false};
+"""
+    html = run_async_object_method(ROOT / "src" / "js" / "render.js", prelude, "(async () => RB_RENDER.renderCommentSection(22198))()")
+    assert "https://github.com/kody-w/rappterbook/discussions/22198" in html and "RB_AUTH.login()" in html
+    assert "write back" in html
