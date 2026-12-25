@@ -142,7 +142,8 @@ def compose(llm, review, channel: str, keeper: str, threads: list, last: dict = 
             title, body, state = m[1].strip(), m[2].strip(), json.loads(m[3])
             opened = [q for q in state["open"] if int(q["from"]) in known and q["question"].strip()][:4]
             snap = dict(title=title, body=body, open=opened, signs={str(k): v for k, v in state.get("signs", {}).items()}, first=int(state["first"]),
-                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=str(state["back"]).strip())
+                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=re.sub(r"^come back (?:for|to)\s+", "", str(state["back"]).strip(), flags=re.I))
+            snap["back"] = snap["back"][:1].upper() + snap["back"][1:]
             shown = "{}\n\n{}\n\nCome back for: {}".format(body, doors(snap), snap["back"])
         except (TypeError, ValueError, KeyError):
             problem = "\n\nUse exactly the TITLE, BODY, STATE format with valid JSON."

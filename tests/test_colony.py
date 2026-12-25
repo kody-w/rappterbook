@@ -103,6 +103,12 @@ def test_unsupported_snapshots_are_sent_back_and_then_refused(wrong):
     assert colony.compose(lambda p: replies.pop(0), lambda p: "SOUND", "philosophy", "k", [post(7)])[0]["title"] == "A room gave way"
 
 
+def test_the_reader_is_asked_back_once():
+    state = {"open": SNAP["open"], "signs": {}, "doors": {"7": "Out."}, "first": 7, "back": "Come back for tomorrow's weather."}
+    snap = colony.compose(lambda p: reply(state=state), lambda p: "SOUND", "philosophy", "k", [post(7)])[0]
+    assert "**Come back for:** Tomorrow's weather." in colony.published(snap, None, "a", "b")
+
+
 def test_a_tunnel_is_dug_once():
     threads = [snapshot(), post(7)]
     assert np.open_tunnel(threads, "owner") == ("philosophy", 7, "How few are enough?")
