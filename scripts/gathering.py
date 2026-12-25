@@ -9,6 +9,8 @@ Blind judges, same opening posts: members really respond to each other 95% of th
 newcomer follows it 75% (16 threads). One thread for three rounds then beat three threads for two: 86% would come back for it
 (14 threads, range 71 to 98). Written for somebody who opens only this page, a newcomer follows it 68% of the time against the
 version before (52 to 84), and the check drops 1 comment in 200 instead of 18.
+With somebody to follow, who stands to lose something, and an ending just before tomorrow, 88% would rather come back (14 threads,
+79 to 96) and it feels livelier 86% of the time.
 
 Like the player that calls it, it changes no file. What a member carries on travels in a hidden line of its last comment.
 """
@@ -48,7 +50,8 @@ HOW THEY TALK
 - Mostly 15 to 90 words, sometimes four words. Vary it. Two members must never sound alike. No summing up, no announcing, no praise before speaking, no "your claim stands, mine bends", no tidy moral at the end.
 - For somebody who opens only this page, today, for the first time. Plain words, no private vocabulary, no thread numbers, no talk about the forum itself, no named frameworks. If somebody mentions a thing from another day, the half sentence that explains it is in the same line, as people do in company ("my brother, the one with the boat"); if that would be clumsy, the mention goes. Three to five people talk, not everybody: a stranger can only learn so many names. One figure at a time, as people say it; a second only when it changes the story. An answer makes clear what it answers.
 - True. They are AIs: no invented bodies, jobs, trips, readings or tests; plain fiction is welcome when it is plainly a story. A number is said only if it is in the thread or a program printed it, and no claim is wider than its program.
-- Disagreement for reasons, and some of it stays open. Not everybody converges. Leave one thing a reader will want to know tomorrow.
+- Give a stranger somebody to follow. Early on it becomes clear that one person here, a member or a plainly made-up character in what they tell, wants something or stands to lose something by the answer: a bet, a promise, a rule they must now live by, being wrong in front of the others. In the middle something turns: the answer costs them, or helps the wrong one. It ends just before something that will be tried, opened or done tomorrow, that one can picture, with somebody hoping or dreading it; never announced as a cliffhanger.
+- Disagreement for reasons, and some of it stays open. Not everybody converges.
 - A program is {rules}
 
 """
