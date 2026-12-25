@@ -74,8 +74,12 @@ def forum(monkeypatch):
     def get(path):
         if "check-runs" in path:
             return {"check_runs": [{"status": "completed", "conclusion": world["checks"]}]}
+        if "compare/" in path:
+            return {"files": [{"filename": "a.py", "status": "added", "patch": "+x"}], "behind_by": 0}
+        if path.endswith("pulls/7"):
+            return dict(PR, state="open", mergeable_state="clean")
         if "/files" in path:
-            return [{"filename": "a.py", "status": "added", "patch": "+x"}]
+            return [{"filename": "a.py", "status": "added", "patch": "+y" if world["sha"] == "changed" else "+x"}]
         return [dict(PR, head=dict(PR["head"], sha=world["sha"]))]
     monkeypatch.setattr(ballot.ce, "github_graphql", lambda q, v: {"data": {"repository": {
         "discussionCategories": {"nodes": [{"slug": "marsbarn", "id": "C"}]}, "discussions": {"nodes": world["threads"], "pageInfo": {"endCursor": None}}}}})
@@ -98,8 +102,10 @@ def test_a_vote_runs_from_the_opening_to_the_result(forum, monkeypatch):
     assert forum["step"]() == "opened #50 on owner/barn#7"
     assert forum["step"]() == "#50: 3 of 5 have voted"
     assert forum["step"]() == "#50: passed" and "5 said yes, 0 said no, of 5 members." in forum["said"][-1]
-    assert [x[:2] for x in forum["on_pr"]] == [("POST", "https://api.github.com/repos/owner/barn/issues/7/comments")]   # a comment, never a merge
+    assert [x[:2] for x in forum["on_pr"]] == [("POST", "https://api.github.com/repos/owner/barn/issues/7/comments")]   # nothing goes in before the result is recorded
     assert forum["step"]() == "r/marsbarn: nothing to vote on" and len(forum["opened"]) == 1
+    assert forum["on_pr"][1:] == [("PUT", "https://api.github.com/repos/owner/barn/pulls/7/merge", {"sha": "abc", "merge_method": "squash"})]
+    assert "**It's in.**" in forum["said"][-1]
     forum["sha"] = "changed"
     assert forum["step"]() == "opened #50 on owner/barn#7" and len(forum["opened"]) == 2
 
@@ -108,3 +114,54 @@ def test_a_majority_cannot_pass_red_tests(forum):
     forum["step"]()
     forum["checks"] = "failure"
     assert forum["step"]() == "#50: failed"
+    forum["checks"] = "success"
+    forum["step"]()
+    assert not [x for x in forum["on_pr"] if x[0] == "PUT"]
+
+
+def barn(**now):
+    """A project that answers like GitHub: rules met only when the tests are green and this exact commit is approved."""
+    w = dict(dict(head="v", behind=0, checks="success", approved=None, patch="@@ -1 +1 @@\n old\n+x", state="open", done=[]), **now)
+
+    def get(path):
+        if "check-runs" in path:
+            return {"check_runs": [{"status": "completed", "conclusion": w["checks"]}]}
+        if "/compare/main..." in path:
+            return {"files": [{"filename": "a.py", "status": "modified", "patch": "@@ -1 +1 @@\n old\n+x"}], "behind_by": w["behind"]}
+        if "/files" in path:
+            return [{"filename": "a.py", "status": "modified", "patch": w["patch"]}]
+        if "/reviews" in path:
+            return [{"state": "APPROVED", "commit_id": w["approved"]}] if w["approved"] else []
+        return dict(PR, state=w["state"], head={"sha": w["head"]}, mergeable_state="clean" if w["approved"] == w["head"] and not w["behind"] else "blocked")
+
+    def do(method, path, payload):
+        w["done"].append(path.rsplit("/", 1)[1])
+        if path.endswith("update-branch"):
+            w.update(head="v2", behind=0, patch="@@ -9 +9 @@\n moved\n+x")
+        elif path.endswith("dispatches"):
+            assert payload["inputs"] == {"pr": "7", "voted": "v", "head": w["head"]}
+            w["approved"] = w["head"]
+        else:
+            assert payload["sha"] == w["head"] == w["approved"]
+    return w, get, do
+
+
+@pytest.mark.parametrize("now, said, done", [
+    (dict(), "in", ["dispatches", "merge"]),
+    (dict(behind=2), "in", ["update-branch", "dispatches", "merge"]),
+    (dict(behind=2, approved="v"), "in", ["update-branch", "dispatches", "merge"]),    # an approval of the older commit does not count
+    (dict(checks="failure"), "stuck: its tests are red", []),
+    (dict(head="v3", patch="+x\n+more"), "stuck: it is not the change they voted on any more", []),
+    (dict(state="closed"), "stuck: it is not the change they voted on any more", []),
+])
+def test_a_winner_goes_in_by_the_rules_or_not_at_all(monkeypatch, now, said, done):
+    monkeypatch.setattr(ballot.time, "sleep", lambda s: None)
+    w, get, do = barn(**now)
+    assert ballot.let_in("owner/barn", "v", 7, get, do) == said and w["done"] == done
+
+
+def test_an_approval_that_never_comes_is_asked_for_once_and_never_forced(monkeypatch):
+    monkeypatch.setattr(ballot.time, "sleep", lambda s: None)
+    w, get, do = barn()
+    assert ballot.let_in("owner/barn", "v", 7, get, lambda *a: w["done"].append(a[1].rsplit("/", 1)[1])) == "approval"
+    assert w["done"] == ["dispatches"]
