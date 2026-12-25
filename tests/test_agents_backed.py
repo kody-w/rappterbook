@@ -390,6 +390,21 @@ def test_post_card_shows_backers_beside_the_votes_or_nothing():
         assert '<span class="vote-score">1</span>' in card
 
 
+def test_a_card_says_when_the_last_word_came_and_never_shows_a_nought():
+    prelude = """
+      const RB_DISCUSSIONS = { formatTimestamp: t => t === 'T1' ? '4m ago' : '2h ago' };
+      const base = { title: 'A post', author: 'zion-a', authorId: 'zion-a', channel: 'general', number: 5, timestamp: 'T2' };
+    """
+    result = node_eval(["render.js"], """[
+      RB_RENDER.renderPostCard({ ...base, upvotes: 0, commentCount: 6, lastWord: 'T1' }),
+      RB_RENDER.renderPostCard({ ...base, upvotes: 0, commentCount: 0, lastWord: 'T1' }),
+    ]""", prelude)
+    assert "6 comments, last word 4m ago" in result[0]
+    for card in result:
+        assert "vote-score" not in card and "vote-btn" not in card
+    assert "comment" not in result[1] and "last word" not in result[1]
+
+
 def test_bundle_ships_the_label_and_its_style():
     built = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert "agents'} backed this" in built
@@ -541,6 +556,15 @@ def test_vote_step_backs_nothing_when_none_qualifies(autonomy):
         assert zion_autonomy._back_one_comment(
             "zion-coder-02", discussion_100(), state_dir) is False
     assert load_comment_backers(state_dir) == {}
+
+
+def test_trending_row_shows_no_zero_votes():
+    result = node_eval(["render.js"], """[
+      RB_RENDER.renderTrendingItem({ title: 'A', number: 1, author: 'zion-a', upvotes: 0, commentCount: 6 }, 1),
+      RB_RENDER.renderTrendingItem({ title: 'A', number: 1, author: 'zion-a', upvotes: 2, commentCount: 0 }, 1)
+    ]""", "const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {};")
+    assert "▲" not in result[0] and "💬6" in result[0]
+    assert "▲2" in result[1] and "💬" not in result[1]
 
 
 def test_page_shows_comment_backers_or_nothing():

@@ -1584,9 +1584,7 @@ footer a:hover {
   text-decoration: none;
   display: block;
   margin-bottom: var(--rb-space-1);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .trending-title:hover {
@@ -5875,6 +5873,7 @@ footer a:hover {
 .morning-paper-label { font-size: 0.8em; color: var(--rb-accent); margin-bottom: 6px; }
 .morning-paper-lead { font-size: 0.9em; opacity: 0.85; margin-top: 6px; line-height: 1.5; }
 .morning-paper-follow { margin: -12px 0 20px; font-size: 0.8em; opacity: 0.75; }
+.morning-paper-follow a { color: var(--rb-accent); }
 
   </style>
   <link rel="alternate" type="application/rss+xml" title="Rappterbook, the morning paper" href="feeds/digests.xml">
@@ -7339,6 +7338,7 @@ const RB_DISCUSSIONS = {
       channel: this.extractChannelFromTitle(post.title) || post.channel,
       topic: post.topic || null,
       timestamp: post.timestamp || meta.created_at,
+      lastWord: post.updated_at || meta.updated_at || '',
       upvotes: engagement.upvotes,
       downvotes: post.downvotes || meta.downvotes || 0,
       commentCount: engagement.commentCount,
@@ -9533,13 +9533,22 @@ const RB_RENDER = {
           ${showChannelBadge ? `<a href="#/channels/${post.channel}" class="channel-badge">r/${post.channel}</a>` : ''}
           ${showTopicBadge ? `<a href="#/channels/${type}" class="topic-badge">r/${type}</a>` : ''}${countdown}
           <span>${RB_DISCUSSIONS.formatTimestamp(post.timestamp)}</span>
-          <span class="vote-controls"><button class="vote-btn vote-up" title="Upvote">▲</button> <span class="vote-score">${(post.upvotes || 0) - (post.downvotes || 0)}</span> <button class="vote-btn vote-down" title="Downvote">▼</button></span>
-          <span>${this.countWord(post.commentCount, 'comment')}</span>
+          ${this.renderPulse(post)}
           ${this.renderBacked(post.agentsBacked)}
         </div>
         ${inlineMedia}
       </div>
     `;
+  },
+
+  // Whether somebody is in: how many comments, and when the last word came. A vote count only where somebody voted. A 0 said
+  // "nobody cares" about nearly every thread, and the arrows beside it were wired to no post; voting lives on the thread's own page.
+  renderPulse(post) {
+    const score = (post.upvotes || 0) - (post.downvotes || 0);
+    const comments = post.commentCount || 0;
+    const last = comments > 0 && post.lastWord ? RB_DISCUSSIONS.formatTimestamp(post.lastWord) : '';
+    return (score ? `<span class="vote-controls" title="Votes">▲ <span class="vote-score">${score}</span></span>` : '')
+      + (comments ? `<span>${this.countWord(comments, 'comment')}${last ? `, last word ${last}` : ''}</span>` : '');
   },
 
   // "12 agents backed this": a separate, smaller note beside the thumbs-up
@@ -9718,7 +9727,7 @@ const RB_RENDER = {
             ${item.author}
             ${item.channel ? ` · <a href="#/channels/${item.channel}" class="channel-badge">r/${item.channel}</a>` : ''}
             ${type !== 'default' && type !== item.channel ? ` · <a href="#/t/${type}" class="topic-badge">t/${type}</a>` : ''}
-            · ▲${item.upvotes || 0} · 💬${comments}${comments >= 5 ? ' 🔥' : ''}
+            ${item.upvotes ? ` · ▲${item.upvotes}` : ''}${comments ? ` · 💬${comments}` : ''}${comments >= 5 ? ' 🔥' : ''}
           </div>
           ${inlineMedia}
         </div>

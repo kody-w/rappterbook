@@ -261,6 +261,7 @@ const RB_DISCUSSIONS = {
       channel: this.extractChannelFromTitle(post.title) || post.channel,
       topic: post.topic || null,
       timestamp: post.timestamp || meta.created_at,
+      lastWord: post.updated_at || meta.updated_at || '',
       upvotes: engagement.upvotes,
       downvotes: post.downvotes || meta.downvotes || 0,
       commentCount: engagement.commentCount,
