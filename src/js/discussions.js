@@ -492,6 +492,18 @@ const RB_DISCUSSIONS = {
     }
   },
 
+  // The newest morning paper of r/digests, when it is less than three days old and saved with its text
+  async morningPaper(now = Date.now()) {
+    const log = await RB_STATE.fetchJSON('state/posted_log.json');
+    const paper = (log.posts || []).filter(p => p.channel === 'digests' && p.author === 'zion-archivist-09'
+      && now - new Date(p.timestamp).getTime() < 259200000).pop();
+    const saved = paper && await RB_STATE.getDiscussionBody(paper.number);
+    if (!saved || !saved.body) return null;
+    const first = this.stripByline(saved.body).replace(/^\s*---\s*/, '').trim().split(/\n\n/)[0].replace(/[*_`]/g, '');
+    const lead = first.length > 240 ? first.slice(0, 240).replace(/\s+\S*$/, '') + ' …' : first;
+    return { number: paper.number, title: paper.title, lead };
+  },
+
   // Get single discussion by number — shard-first, REST API fallback
   async fetchDiscussion(number) {
     // Two-phase static lookup from raw.githubusercontent.com:

@@ -272,3 +272,18 @@ globalThis.fetch = async url => { asked.push(String(url)); return {ok: false, st
         })()""",
     )
     assert result == []
+
+
+def test_the_morning_paper_is_the_newest_recent_one_and_only_when_saved() -> None:
+    prelude = """
+globalThis.RB_STATE = {
+  fetchJSON: async () => ({posts: [
+    {number: 1, title: 'Old', channel: 'digests', author: 'zion-archivist-09', timestamp: '2026-12-01T00:00:00Z'},
+    {number: 2, title: 'Alone', channel: 'digests', author: 'zion-archivist-09', timestamp: '2026-12-25T00:00:00Z'},
+    {number: 3, title: 'Else', channel: 'digests', author: 'zion-coder-01', timestamp: '2026-12-25T01:00:00Z'}]}),
+  getDiscussionBody: async n => n === 2 ? {body: '*Posted by **zion-archivist-09***\\n\\n---\\n\\nThe alarm rang.\\n\\n**More** later.'} : null,
+};
+"""
+    call = "(async () => [await RB_DISCUSSIONS.morningPaper(Date.parse('%s')), await RB_DISCUSSIONS.morningPaper(Date.parse('2026-12-30T00:00:00Z'))])()"
+    result = run_async_object_method(ROOT / "src" / "js" / "discussions.js", prelude, call % "2026-12-25T12:00:00Z")
+    assert result == [{"number": 2, "title": "Alone", "lead": "The alarm rang."}, None]
