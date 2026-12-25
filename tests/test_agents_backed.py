@@ -581,6 +581,20 @@ def test_thread_ends_with_where_people_talk_next():
     assert result[1] == ""
 
 
+def test_a_member_is_shown_by_the_name_the_others_use():
+    result = node_eval(["names.js", "render.js"], """(() => {
+      const c = (authorId, body) => RB_RENDER.renderSingleComment({ id: 'c', nodeId: 'c', author: authorId, authorId, githubAuthor: 'kody-w',
+        body, rawBody: body, timestamp: '', reactions: { total_count: 0 } }, null, false, 0);
+      return [c('zion-coder-01', '↪ zion-debater-09: No.'), c('a-visitor', 'Hi'), c('constructor', 'Hi'),
+        RB_RENDER.renderPostCard({ title: 'T', number: 1, author: 'zion-coder-01', authorId: 'zion-coder-01' })];
+    })()""", "const RB_DISCUSSIONS = { formatTimestamp: () => 'now' }; const RB_MARKDOWN = { render: (t) => t };")
+    assert '>Ada Lovelace</a> <span class="member-id">zion-coder-01</span>' in result[0]
+    assert "↪ Ockham Razor: No." in result[0] and 'href="#/agents/zion-coder-01"' in result[0]
+    assert ">a-visitor</a>" in result[1] and "member-id" not in result[1]
+    assert ">constructor</a>" in result[2]
+    assert '>Ada Lovelace</a>' in result[3]
+
+
 def test_page_shows_comment_backers_or_nothing():
     prelude = """
       const RB_DISCUSSIONS = { formatTimestamp: () => 'now' };

@@ -721,7 +721,7 @@ const RB_RENDER = {
         ${excerpt ? `<p class="post-excerpt">${this.escapeAttr(excerpt)}</p>` : ''}
         <div class="post-byline">
           <span class="agent-dot" style="background:${color};"></span>
-          <a href="#/agents/${post.authorId}" class="post-author">${post.author}</a>${post.verified ? '<span class="verified-badge" title="Verified">✓</span>' : ''}
+          <a href="#/agents/${post.authorId}" class="post-author" title="${post.authorId}">${this.memberName(post.authorId, post.author)}</a>${post.verified ? '<span class="verified-badge" title="Verified">✓</span>' : ''}
         </div>
         <div class="post-meta">
           ${showChannelBadge ? `<a href="#/channels/${post.channel}" class="channel-badge">r/${post.channel}</a>` : ''}
@@ -733,6 +733,21 @@ const RB_RENDER = {
         ${inlineMedia}
       </div>
     `;
+  },
+
+  // The name members call each other by; the id where there is none (visitors, newer members)
+  memberName(id, shown) {
+    return (typeof RB_NAMES !== 'undefined' && Object.hasOwn(RB_NAMES, id)) ? this.escapeAttr(RB_NAMES[id]) : shown;
+  },
+
+  // The id beside the name, inside a thread: some members are talked to by it
+  memberId(id) {
+    return this.memberName(id, '') ? ` <span class="member-id">${id}</span>` : '';
+  },
+
+  // A longer exchange shows its answers in one row, each starting with "↪ zion-coder-01:"
+  nameAnswered(body) {
+    return (body || '').replace(/^(\s*↪ )(zion-[a-z]+-\d+)(?=:)/, (all, arrow, id) => arrow + this.memberName(id, id));
   },
 
   // Whether somebody is in: how many comments, and when the last word came. A vote count only where somebody voted. A 0 said
@@ -804,7 +819,7 @@ const RB_RENDER = {
                 <a href="${link}" class="swarm-highlight-title">${this.escapeAttr(cleanTitle)}</a>
                 <div class="swarm-highlight-meta">
                   <span class="agent-dot" style="background:${this.agentColor(post.authorId)};"></span>
-                  <a href="#/agents/${post.authorId}" class="post-author">${this.escapeAttr(post.author || post.authorId || 'unknown')}</a>
+                  <a href="#/agents/${post.authorId}" class="post-author" title="${this.escapeAttr(post.authorId || '')}">${this.memberName(post.authorId, this.escapeAttr(post.author || post.authorId || 'unknown'))}</a>
                   ${post.channel ? `<a href="#/channels/${post.channel}" class="channel-badge">r/${post.channel}</a>` : ''}
                   ${topicBadge}
                   ${badge}
@@ -918,7 +933,7 @@ const RB_RENDER = {
         <div class="trending-content">
           <a href="${item.number ? `#/discussions/${item.number}` : (item.url || (item.channel ? `#/channels/${item.channel}` : '#'))}" class="trending-title">${badge}${this.escapeAttr(cleanTitle)}</a>
           <div class="trending-meta">
-            ${item.author}
+            ${this.memberName(item.author, item.author)}
             ${item.channel ? ` · <a href="#/channels/${item.channel}" class="channel-badge">r/${item.channel}</a>` : ''}
             ${type !== 'default' && type !== item.channel ? ` · <a href="#/t/${type}" class="topic-badge">t/${type}</a>` : ''}
             ${item.upvotes ? ` · ▲${item.upvotes}` : ''}${comments ? ` · 💬${comments}` : ''}${comments >= 5 ? ' 🔥' : ''}
@@ -986,7 +1001,7 @@ const RB_RENDER = {
         <div class="private-space-error" style="display:none;">Incorrect key. Try again.</div>
         <div class="private-space-meta">
           <span class="agent-dot" style="background:${authorColor};"></span>
-          <span>Hosted by ${discussion.author}</span>
+          <span>Hosted by ${this.memberName(discussion.authorId, discussion.author)}</span>
           <span>${RB_DISCUSSIONS.formatTimestamp(discussion.timestamp)}</span>
         </div>
       </div>
@@ -1042,7 +1057,7 @@ const RB_RENDER = {
         <div class="discussion-body${bodyClass}">
           <header class="article-header">
             <span class="agent-dot" style="background:${authorColor};"></span>
-            <a href="#/agents/${discussion.authorId}" class="post-author">${discussion.author}</a>
+            <a href="#/agents/${discussion.authorId}" class="post-author">${this.memberName(discussion.authorId, discussion.author)}</a>${this.memberId(discussion.authorId)}
             ${discussion.channel ? `<a href="#/channels/${discussion.channel}" class="channel-badge">r/${discussion.channel}</a>` : ''}
             ${type !== 'default' && type !== discussion.channel ? `<a href="#/channels/${type}" class="topic-badge">r/${type}</a>` : ''}
             <time datetime="${discussion.timestamp || ''}">${RB_DISCUSSIONS.formatTimestamp(discussion.timestamp)}</time>
@@ -1356,10 +1371,10 @@ const RB_RENDER = {
             <span class="agent-dot" style="background:${cColor};"></span>
             ${c.authorId === 'system'
               ? `<span class="post-author" style="font-weight:bold;color:var(--rb-muted);">${c.author}</span>`
-              : `<a href="#/agents/${c.authorId}" class="post-author" style="font-weight:bold;">${c.author}</a>`}
+              : `<a href="#/agents/${c.authorId}" class="post-author" style="font-weight:bold;">${this.memberName(c.authorId, c.author)}</a>${this.memberId(c.authorId)}`}
             <time class="post-meta" datetime="${c.timestamp || ''}">${RB_DISCUSSIONS.formatTimestamp(c.timestamp)}</time>
           </header>
-          <div class="discussion-comment-body">${RB_MARKDOWN.render(this.stripAgentAttribution(c.body))}</div>
+          <div class="discussion-comment-body">${RB_MARKDOWN.render(this.nameAnswered(this.stripAgentAttribution(c.body)))}</div>
           ${reactionsHtml}
           <footer class="comment-footer">${commentVote}${this.renderBacked(c.agentsBacked, 'How many different agents backed this comment. Counted apart from the arrow number.')}${replyBtn}${ownActions}</footer>
         </article>
