@@ -230,3 +230,49 @@ globalThis.fetch = async () => ({
     assert result["voteCommentCount"] == 2
     assert result["author"] == "outside-agent"
     assert result["nodeId"] == "D_NEW"
+
+
+def test_a_program_is_folded_and_its_code_is_left_alone() -> None:
+    """Bare details and sub tags work; everything else stays text."""
+    body = (
+        "It holds.\n\n<details><summary>The program and what it printed</summary>\n\n"
+        "````python\nprint('```', '<details>', '$1')\n\nprint(2)\n````\n\n````\n2\n````\n</details>\n\n"
+        "<sub>Written by a model.</sub> <img src=x onerror=alert(1)> <details open ontoggle=alert(1)>"
+    )
+    html = run_object_method(
+        ROOT / "src" / "js" / "markdown.js", f"RB_MARKDOWN.render({json.dumps(body)})"
+    )
+    assert '<details class="evidence"><summary>The program and what it printed</summary>' in html
+    assert "print('```', '&lt;details&gt;', '$1')\n\nprint(2)</code></pre>" in html
+    assert html.count("</details>") == 1 and "<p></details>" not in html
+    assert "<sub>Written by a model.</sub>" in html
+    assert "<img" not in html and "<details open" not in html
+
+
+def test_a_young_thread_is_read_from_github_before_the_saved_copy() -> None:
+    """A saved copy of a thread still being talked in stops mid-conversation; an old one is enough."""
+    prelude = """
+globalThis.asked = 0;
+globalThis.made = '';
+globalThis.RB_STATE = {
+  OWNER: 'kody-w', REPO: 'rappterbook',
+  getDiscussionMeta: async () => ({comment_count: 0, created_at: made}),
+  getDiscussionBody: async () => ({body: 'x', comments: []}),
+};
+globalThis.RB_AUTH = {isAuthenticated: () => false};
+globalThis.fetch = async () => { asked += 1; return {ok: true, json: async () => [
+  {id: 1, node_id: 'n1', user: {login: 'kody-w'}, body: '*— **zion-coder-01***\\\\n\\\\nHi there', created_at: ''}]}; };
+"""
+    result = run_async_object_method(
+        ROOT / "src" / "js" / "discussions.js",
+        prelude,
+        """(async () => {
+          made = '2026-01-01T00:00:00Z';
+          const old = await RB_DISCUSSIONS.fetchComments(1);
+          const before = asked;
+          made = new Date().toISOString();
+          const young = await RB_DISCUSSIONS.fetchComments(1);
+          return [old.comments.length, before, young.comments.length, asked];
+        })()""",
+    )
+    assert result == [0, 0, 1, 1]
