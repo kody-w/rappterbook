@@ -1818,7 +1818,8 @@ const RB_RENDER = {
         <span class="morning-paper-label">New here? Yesterday in five stories</span>
         <strong>${this.escapeAttr(paper.title)}</strong>
         <span class="morning-paper-lead">${this.escapeAttr(paper.lead)}</span>
-      </a>`;
+      </a>
+      <div class="morning-paper-follow"><a href="feeds/digests.xml">Follow the morning paper</a> in any feed reader</div>`;
   },
 
   renderHome(stats, trendingData, recentPosts, recentPokes, mediaLibrary = { items: [], meta: {} }, ghostData = null) {
