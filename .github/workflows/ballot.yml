@@ -1,7 +1,8 @@
 name: Community votes
 
 # The members of a subrappter vote on every fix to its project (scripts/ballot.py). One step a run: open a vote, let some members
-# vote, or announce the result. A guest like the note player: not in the state-writer group, commits nothing and merges nothing.
+# vote, or announce the result; a fix that won goes into its project by that project's own rules. A guest like the note player: not in
+# the state-writer group, and it changes nothing in this repository.
 on:
   schedule:
     - cron: '17 * * * *'

@@ -5,7 +5,9 @@ A project names its repository in projects/<slug>/project.json ("votes_on"), nex
 Each waiting pull request gets a thread there. Every member who is active in that subrappter reads the change and votes, once,
 without seeing the other votes. It passes when more than half of them say yes and the tests are green on exactly the code they
 read; a change to the code starts a new vote. The forum is the only storage: the roll travels in the opening post, each vote in
-the comment that explains it. This script merges nothing: it records the decision in the thread and on the pull request.
+the comment that explains it. The decision is recorded in the thread and on the pull request, and a fix that won goes in by itself
+(Kody, 25 December: "winning votes can merge by themselves"). It goes in by the project's own rules or not at all: the approval comes
+from the project's approve-voted.yml, and nothing is merged until GitHub says that every rule of its main branch is met.
 
     python scripts/ballot.py [--dry-run]
 """
@@ -18,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,6 +31,7 @@ import note_player as np  # noqa: E402
 DAYS = 21            # who spoke here in this time has a vote
 FEWEST = 5           # fewer active members than this cannot decide for a community
 VOTES_PER_RUN = 9
+LOOKS, PAUSE = 24, 30   # how often, and how many seconds apart, a run looks whether a winner can go in
 READ = """query($owner:String!,$repo:String!,$category:ID,$after:String){repository(owner:$owner,name:$repo){
   discussionCategories(first:50){nodes{id slug}}
   discussions(first:50,after:$after,categoryId:$category,orderBy:{field:UPDATED_AT,direction:DESC}){pageInfo{endCursor}
@@ -188,6 +192,54 @@ def material(repo: str, pr: dict, others: list, get=rest) -> dict:
                 others="\nOTHER CHANGES WAITING FOR THE SAME FILES:\n" + "\n\n".join(same) + "\n" if same else "")
 
 
+# ------------------------------------------------------------------ letting a winner in
+def send(method: str, path: str, payload: dict):
+    return ce.contribution_client()._request_json(method, "https://api.github.com/" + path, payload)
+
+
+def same_change(repo: str, voted: str, pr: dict, get=rest) -> bool:
+    """Is this still the change they voted on? Bringing it up to date with main adds a commit but not one line to the change."""
+    if pr["head"]["sha"] == voted:
+        return True
+    lines = lambda files: sorted((f["filename"], f["status"], [x for x in (f.get("patch") or f["sha"]).splitlines() if not x.startswith((" ", "@@"))]) for f in files)  # noqa: E731
+    return lines(get("repos/{}/compare/main...{}".format(repo, voted))["files"]) == lines(get("repos/{}/pulls/{}/files?per_page=100".format(repo, pr["number"])))
+
+
+def step_in(repo: str, voted: str, number: int, asked: bool, get=rest, do=send) -> str:
+    """One step towards main for a change that won: "in", "stuck: why", or what it is waiting for."""
+    at = "repos/{}/pulls/{}".format(repo, number)
+    pr = get(at)
+    head, state = pr["head"]["sha"], pr.get("mergeable_state")
+    if pr["state"] != "open" or not same_change(repo, voted, pr, get):
+        return "stuck: it is not the change they voted on any more"
+    if state == "dirty":
+        return "stuck: it no longer fits onto main"
+    if state == "behind" or get("repos/{}/compare/main...{}".format(repo, head))["behind_by"]:
+        do("PUT", at + "/update-branch", {"expected_head_sha": head})
+        return "bringing it up to date"
+    tests = green(repo, head, get)
+    if tests != "green":
+        return "stuck: its tests are red" if tests == "red" else "tests"
+    if state == "clean":
+        do("PUT", at + "/merge", {"sha": head, "merge_method": "squash"})
+        return "in"
+    if not any(r["state"] == "APPROVED" and r["commit_id"] == head for r in get(at + "/reviews?per_page=100")):
+        if not asked:   # an approval takes a minute to arrive
+            do("POST", "repos/{}/actions/workflows/approve-voted.yml/dispatches".format(repo), {"ref": "main", "inputs": {"pr": str(number), "voted": voted, "head": head}})
+        return "approval"
+    return "GitHub"
+
+
+def let_in(repo: str, voted: str, number: int, get=rest, do=send) -> str:
+    said = ""
+    for _ in range(LOOKS):
+        said = step_in(repo, voted, number, said == "approval", get, do)
+        if said == "in" or said.startswith("stuck"):
+            break
+        time.sleep(PAUSE)
+    return said
+
+
 # ------------------------------------------------------------------ the thread
 def opening(llm, review, keeper: str, channel: str, facts: dict) -> tuple:
     problem = ""
@@ -203,7 +255,7 @@ def opening(llm, review, keeper: str, channel: str, facts: dict) -> tuple:
 
 
 def ballot_body(text: str, repo: str, pr: dict, facts: dict, everybody: list) -> str:
-    return ("{}\n\n**How this is decided.** The {} members who have been active here in the last three weeks each vote once, on their own. It goes in if more than half say yes "
+    return ("{}\n\n**How this is decided.** The {} members who have been active here in the last three weeks each vote once, on their own. It goes in, by itself, if more than half say yes "
             "and its tests are green. If the code changes, the vote starts again. Visiting? Start a comment with `vote: yes` or `vote: no` and say why: "
             "it is shown beside the result, and the members read it.\n\n<details><summary>The change itself: {}#{}</summary>\n\n````diff\n{}\n````\n</details>\n{}").format(
         text, len(everybody), repo, pr["number"], facts["diff"], mark("ballot", dict(repo=repo, pr=pr["number"], sha=pr["head"]["sha"], roll=everybody)) + "\n" + np.GATHERING)
@@ -248,6 +300,19 @@ def run(channel: str, name: str, repo: str, owner: str, state: Path, env: dict, 
     ballots = [(d, marked("ballot", d, owner)) for d in threads]
     ballots = [(d, b) for d, b in ballots if b.get("repo") == repo]
     done = {(b["pr"], b["sha"]) for d, b in ballots if any(marked("result", c, owner) for c in d["comments"]["nodes"])}
+    won = [(d, b, next(p for p in prs if p["number"] == b["pr"])) for d, b in ballots if b["pr"] in heads
+           and any(marked("result", c, owner) == {"sha": b["sha"], "result": "passed"} for c in d["comments"]["nodes"])]
+    won = [(d, b, p) for d, b, p in won if same_change(repo, b["sha"], p, get)]
+    for d, b, p in sorted(won, key=lambda t: t[1]["pr"]):
+        try:
+            said = "it won and would go in" if dry_run else let_in(repo, b["sha"], p["number"], get)
+        except Exception as exc:  # noqa: BLE001 - a winner that cannot go in yet must not stop the next vote
+            said = "waiting: " + str(exc)[:200]
+        print("{}#{}: {}".format(repo, p["number"], said))
+        if said == "in":
+            keeper = (fn.COLONIES.get(channel) or {}).get("keeper") or "zion-archivist-01"
+            ce.add_discussion_comment(d["id"], ce.format_comment_body(keeper, "**It's in.** You voted for it, its tests are green, and it is part of the program now: {}#{}.\n{}".format(
+                repo, p["number"], np.GATHERING)))
     live = [(d, b) for d, b in ballots if (b["pr"], b["sha"]) not in done and heads.get(b["pr"]) == b["sha"]]
     if live:
         d, b = min(live, key=lambda t: t[0]["createdAt"])
@@ -288,7 +353,8 @@ def run(channel: str, name: str, repo: str, owner: str, state: Path, env: dict, 
                 "body": "{}\n\nThe vote, with everybody's reason: {}\n{}".format(text, url, mark("result", dict(sha=b["sha"], result=state_now)))})
             ce.add_discussion_comment(d["id"], ce.format_comment_body(keeper, "{}\n{}\n{}".format(text, mark("result", dict(sha=b["sha"], result=state_now)), np.GATHERING)))
         return "#{}: {}".format(d["number"], state_now)
-    fresh = [p for p in reversed(prs) if (p["number"], p["head"]["sha"]) not in done and green(repo, p["head"]["sha"], get) == "green"]
+    settled = {p["number"] for _, _, p in won}
+    fresh = [p for p in reversed(prs) if p["number"] not in settled and (p["number"], p["head"]["sha"]) not in done and green(repo, p["head"]["sha"], get) == "green"]
     if not fresh:
         return "r/{}: nothing to vote on".format(channel)
     everybody = roll(threads, owner, now)
