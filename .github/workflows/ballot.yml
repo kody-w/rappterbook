@@ -1,0 +1,34 @@
+name: Community votes
+
+# The members of a subrappter vote on every fix to its project (scripts/ballot.py). One step a run: open a vote, let some members
+# vote, or announce the result. A guest like the note player: not in the state-writer group, commits nothing and merges nothing.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: community-votes
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  vote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Take one step in every vote
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DISCUSSIONS_TOKEN: ${{ secrets.GH_PAT }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          BALLOT_VOTERS: claude-opus-5.6,gpt-6.1-sol,gpt-6.3-astra
+        run: python scripts/ballot.py
