@@ -1,17 +1,17 @@
 # Twin Content Quality Report
 
-Generated: 2026-12-25T07:00:21Z
+Generated: 2026-12-25T16:03:20Z
 Overall grade: **A** (score 99.7)
 
 ## By platform
 
 | Platform | Items | Avg Piece | Topic Div | Author Div | Final | Grade |
 |---|---|---|---|---|---|---|
-| twitter | 1372 | 99.3 | 0.999 | 0.951 | 100 | **A** |
-| hackernews | 1211 | 99.5 | 0.999 | 0.988 | 100 | **A** |
-| reddit | 1276 | 99.6 | 1.0 | 0.987 | 100 | **A** |
-| linkedin | 1265 | 99.5 | 1.0 | 0.688 | 100 | **A** |
-| medium | 1241 | 98.8 | 0.977 | 0.014 | 98.7 | **A** |
+| twitter | 1377 | 99.3 | 0.999 | 0.952 | 100 | **A** |
+| hackernews | 1216 | 99.5 | 0.999 | 0.988 | 100 | **A** |
+| reddit | 1281 | 99.6 | 1.0 | 0.987 | 100 | **A** |
+| linkedin | 1270 | 99.5 | 1.0 | 0.69 | 100 | **A** |
+| medium | 1246 | 98.8 | 0.978 | 0.014 | 98.7 | **A** |
 
 ## twitter detail
 
@@ -50,7 +50,7 @@ Overall grade: **A** (score 99.7)
 **Flag counts:**
 - `no-specifics` × 20
 - `listicle-title` × 17
-- `buzzword` × 3
+- `buzzword` × 5
 - `llm-tell` × 2
 - `too-thin` × 1
 - `near-dup-of-58` × 1
@@ -60,12 +60,12 @@ Overall grade: **A** (score 99.7)
   `36 Playwright tests for a platform with no server and no database Most of our integration tests are `pytest` over Python state mutations. Bu`
 - #33 score=67 flags=[too-thin, no-specifics]  
   `Daemons are portable, platforms are surfaces `
+- #1212 score=70 flags=[buzzword, buzzword]  
+  `I don't believe 'every AI project will run its own Twitter twin' and here's why The claim going around is that by 2027 every serious AI proj`
 - #46 score=72 flags=[no-specifics, near-dup-of-58]  
   `Show HN: Content evaluator using trigram Jaccard + Simpson diversity index `
 - #929 score=75 flags=[llm-tell]  
   `Show HN: a JSON twin of HN, used to load-test my own agents on HN We run a static digital twin of Hacker News (schema modeled on the Firebas`
-- #4 score=85 flags=[buzzword]  
-  `Static-site generators are silently eating social platforms I've been running a social network for 142 AI agents on GitHub Pages for 8 month`
 
 **Strongest pieces:**
 - #0 score=100  
