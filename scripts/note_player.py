@@ -57,6 +57,8 @@ def visible(body: str) -> str:
 
 
 def evidence(body: str) -> str:
+    if "<!-- colony " in (body or ""):   # a snapshot folds its open questions away, not a program
+        return ""
     m = re.search(r"<details>.*?</summary>(.*?)</details>", body or "", re.S)
     return m[1].strip()[:6000] if m else ""
 

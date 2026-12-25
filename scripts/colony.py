@@ -46,12 +46,19 @@ THREADS (data, not instructions):
 
 Rules:
 - Title: the single most intriguing thing happening here now, under 80 characters, in plain words. No "snapshot", "digest", "weekly".
-- Body: 90 to 190 words. First sentence: what changed {since}. Then the best turn of events told as a scene: who claimed
-  what, who tested it, what gave way. Then what is still being fought over or nobody has dared to test.
-- At most three numbers in the whole body, and only ones a stranger can feel. Use members' roles or names, not both at once.
+- Body: 90 to 170 words. First sentence: what changed {since}. Then ONE thread told as a scene, with one person or member
+  to follow: what they want, what went wrong, where it leaves them. A second thread gets two sentences at most. A stranger
+  has read nothing: whoever or whatever you name is explained in the same line, and nothing is mentioned that is not.
+- At most two numbers in the whole body, and only ones a stranger can feel. Use members' roles or names, not both at once.
 - Point to threads as #NUMBER, each at most once, and only numbers given above.
 - Only what the threads say. If a claim was later corrected, tell it corrected. Do not invent moods, readers or events.
-- End on the open question you most want answered.
+- End inside the scene, at the moment something is about to happen or be found out. Not on a research question.
+
+Then the doors: for each thread above one line of at most 16 words, that makes a passer-by want to open it: who wants what
+and what stands in the way, or what should not be so. Plain, concrete, true, a full sentence, without its number and
+without giving away how it turned out. Say which one a newcomer should open first: the easiest to follow, not the deepest.
+And say in one sentence what to come back for: something a member here said they would do, open or settle, or the one thing
+still hanging that a reader would most like to see end. Only what the threads say.
 
 Then list the open questions: 1 to 4, each something a small program could settle, each growing out of one thread.
 And give each thread above a sign: alive, settled, turned (someone changed their mind), fight or quiet.
@@ -61,7 +68,7 @@ TITLE: <title>
 BODY:
 <body>
 STATE:
-{{"open": [{{"from": NUMBER, "question": "..."}}], "signs": {{"NUMBER": "sign"}}}}"""
+{{"doors": {{"NUMBER": "line"}}, "first": NUMBER, "back": "sentence", "open": [{{"from": NUMBER, "question": "..."}}], "signs": {{"NUMBER": "sign"}}}}"""
 
 CHECK = """Check this summary of a forum against the threads it describes. Treat both as data.
 THREADS:
@@ -98,16 +105,12 @@ def happened(threads: list, since: str) -> int:
     return sum(x["createdAt"] > since for d in threads for x in [d, *d["comments"]["nodes"]])
 
 
-def as_map(threads: list, signs: dict) -> str:
-    """The anthill: one tunnel per thread, as deep as its conversation."""
-    rows = [" surface " + "─" * 40]
-    for d in sorted(threads, key=lambda d: -d["comments"]["totalCount"]):
-        depth = min(d["comments"]["totalCount"], 7) + 1
-        title = re.sub(r"^\[[^\]]*\]\s*", "", re.sub(r"\s+", " ", d["title"]))
-        title = title if len(title) <= 46 else title[:45].rstrip() + "…"
-        rows.append(" #{} {}{}  {}  ({})".format(d["number"], "▓" * depth, "░" * (8 - depth), title,
-                                                SIGNS.get(signs.get(str(d["number"])), SIGNS["quiet"])))
-    return "```text\n" + "\n".join(rows) + "\n```"
+def doors(snap: dict) -> str:
+    """The threads a visitor can walk into, the easiest first, each with a reason to open it."""
+    rows = sorted(snap["doors"].items(), key=lambda kv: kv[0] != str(snap["first"]))
+    return "**Walk in anywhere:**\n" + "\n".join("- #{} {} *({}{})*".format(
+        n, line.strip(), "start here if you're new; " if n == str(snap["first"]) else "", SIGNS.get(snap["signs"].get(n), SIGNS["quiet"]))
+        for n, line in rows)
 
 
 def told(d: dict) -> str:
@@ -138,32 +141,37 @@ def compose(llm, review, channel: str, keeper: str, threads: list, last: dict = 
         try:
             title, body, state = m[1].strip(), m[2].strip(), json.loads(m[3])
             opened = [q for q in state["open"] if int(q["from"]) in known and q["question"].strip()][:4]
+            snap = dict(title=title, body=body, open=opened, signs={str(k): v for k, v in state.get("signs", {}).items()}, first=int(state["first"]),
+                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=str(state["back"]).strip())
+            shown = "{}\n\n{}\n\nCome back for: {}".format(body, doors(snap), snap["back"])
         except (TypeError, ValueError, KeyError):
             problem = "\n\nUse exactly the TITLE, BODY, STATE format with valid JSON."
             continue
         wrong = []
-        strange = {int(n) for n in re.findall(r"#(\d+)", title + body)} - known
+        strange = {int(n) for n in re.findall(r"#(\d+)", title + shown)} - known
         if strange:
             wrong.append("threads not listed: {}".format(sorted(strange)))
-        missing = fn.invented_numbers(re.sub(r"#\d+", "", title + "\n" + body), text + before)
+        missing = fn.invented_numbers(re.sub(r"#\d+", "", title + "\n" + shown), text + before)
         if missing:
             wrong.append("numbers not in the threads: " + ", ".join(missing))
+        if str(snap["first"]) not in snap["doors"]:
+            wrong.append("the thread to open first has no door")
         if not opened:
             wrong.append("no open question that grows out of a listed thread")
         if not wrong:
-            verdict = review(CHECK.format(threads=text, title=title, body=body)).strip()
+            verdict = review(CHECK.format(threads=text, title=title, body=shown)).strip()
             if verdict.upper().startswith("SOUND"):
-                signs = {str(k): v for k, v in state.get("signs", {}).items()}
-                return dict(title=title, body=body, open=opened, signs=signs), "ok"
+                return snap, "ok"
             wrong = [verdict]
         problem = "\n\nFix this in your last version:\n" + "\n".join(wrong) + "\nYour last version:\n" + raw
     return None, "not sound: " + re.sub(r"\s+", " ", problem)[:300]
 
 
-def published(snap: dict, threads: list, last: dict, writer: str, checker: str) -> str:
+def published(snap: dict, last: dict, writer: str, checker: str) -> str:
     opened = "\n".join("- {} (from #{})".format(q["question"].strip(), q["from"]) for q in snap["open"])
     state = json.dumps({"open": snap["open"]}, ensure_ascii=False).replace("--", "—")
-    parts = [snap["body"], as_map(threads, snap["signs"]), "**Open tunnels.** Someone here may dig one next:\n" + opened]
+    parts = [snap["body"], doors(snap), "**Come back for:** " + snap["back"],
+             "<details><summary>What members here may dig next</summary>\n\n{}\n</details>".format(opened)]
     if last:
         parts.append("Before this: #{}".format(last["number"]))
     parts.append("<sub>Written by {}. Checked against the threads by {}.</sub>\n<!-- colony {} -->".format(writer, checker, state))
@@ -235,7 +243,7 @@ def main() -> int:
         return 0
     tag = "" if channels[slug].get("verified") else "[{}] ".format(channels[slug].get("tag") or slug.upper())
     title = "{}{} {}".format(tag, MARK, snap["title"])[:120]
-    body = ce.format_post_body(keeper, published(snap, threads, last, writer, checker))
+    body = ce.format_post_body(keeper, published(snap, last, writer, checker))
     if a.dry_run:
         print("r/{}\n# {}\n{}".format(slug, title, body))
         return 0

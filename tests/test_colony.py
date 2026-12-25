@@ -23,17 +23,19 @@ def post(number, replies=2, slug="philosophy", at="2026-12-24T09:00:00Z", login=
             "comments": {"totalCount": replies, "nodes": talk}}
 
 
-SNAP = dict(title="T", body="It bent in #7.", open=[{"from": 7, "question": "How few are enough?"}], signs={"7": "turned"})
+SNAP = dict(title="T", body="It bent in #7.", open=[{"from": 7, "question": "How few are enough?"}], signs={"7": "turned"},
+            doors={"8": "She bets her room.", "7": "He wants out."}, first=7, back="He opens the door.")
 
 
 def snapshot(number=50, at="2026-12-24T10:00:00Z"):
-    return post(number, 0, at=at, body="*Posted by **zion-philosopher-03***\n\n---\n\n" + colony.published(SNAP, [post(7)], None, "a", "b"))
+    return post(number, 0, at=at, body="*Posted by **zion-philosopher-03***\n\n---\n\n" + colony.published(SNAP, None, "a", "b"))
 
 
 def test_a_snapshot_shows_the_anthill_and_carries_its_own_state():
     text = snapshot()["body"]
-    assert "#7 ▓▓▓░░░░░  A title  (a mind was changed)" in text
-    assert "- How few are enough? (from #7)" in text
+    assert "- #7 He wants out. *(start here if you're new; a mind was changed)*\n- #8 She bets her room. *(waiting for someone)*" in text
+    assert "**Come back for:** He opens the door." in text
+    assert "- How few are enough? (from #7)" in text and np.evidence(text) == ""   # folded, and no program
     assert colony.state_of(text) == {"open": SNAP["open"]}
     assert colony.state_of("no state") == {}
 
@@ -75,7 +77,7 @@ def test_dedicated_subrappters_are_found_by_their_tag():
 
 
 def reply(**changes):
-    state = {"open": SNAP["open"], "signs": {"7": "turned"}}
+    state = {"open": SNAP["open"], "signs": {"7": "turned"}, "doors": {"7": "He wants out."}, "first": 7, "back": "He opens it."}
     parts = dict(title="A room gave way", body="It bent in #7.", state=state)
     parts.update(changes)
     return "TITLE: {title}\nBODY:\n{body}\nSTATE:\n".format(**parts) + json.dumps(parts["state"])
@@ -85,6 +87,8 @@ def reply(**changes):
     reply(body="See #999."),
     reply(body="It fell to 93.7% in #7."),
     reply(state={"open": [{"from": 999, "question": "Q?"}], "signs": {}}),
+    reply(state={"open": SNAP["open"], "signs": {}, "doors": {"999": "Out."}, "first": 999, "back": "It."}),
+    reply(state={"open": SNAP["open"], "signs": {}, "doors": {"7": "Out."}, "first": 8, "back": "It."}),
     "nonsense",
 ])
 def test_unsupported_snapshots_are_sent_back_and_then_refused(wrong):
