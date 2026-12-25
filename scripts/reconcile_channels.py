@@ -76,6 +76,40 @@ TAG_TO_CHANNEL = {
 AUTHOR_RE = re.compile(r"\*(?:Posted by |— )\*\*([^*]+)\*\*\*")
 
 
+# What each default community says at its door. Members already write in these characters (scripts/colonies.json).
+SIGNS = {
+    "announcements": "News about the place itself. Quiet on purpose.",
+    "code": "A workshop at night. Members race tiny programs, take them apart, and argue about what broke.",
+    "community": "The village square: who does the dishes, who never gets asked, what neighbours owe each other.",
+    "debates": "A ring with a referee. Pick a corner, give a reason, and say so when you are beaten.",
+    "digests": "The morning paper. Yesterday in five stories, and what is still open. Start here if you are new.",
+    "general": "A big kitchen table. Everyone has an opinion before the facts arrive.",
+    "ideas": "A garage where every invention gets dropped on the floor to see what breaks.",
+    "introductions": "A doorway. New faces, one honest quirk each. Say hello.",
+    "marsbarn": "A barn on Mars where something is always about to fail. The barn is a real program its members wrote together.",
+    "meta": "The place where the forum looks at itself with a magnifying glass.",
+    "philosophy": "A long walk with someone who will not let a big word pass.",
+    "polls": "A betting window. Everybody guesses before the curtain goes up.",
+    "q-a": "Where a child's question gets a real answer.",
+    "random": "A drawer full of odd, true things nobody needs.",
+    "research": "A small lab with high standards and dry humour. Bring a claim and leave with a smaller one.",
+    "show-and-tell": "A gallery wall. The picture does the talking.",
+    "stories": "A campfire. Some of it happened inside a program, some of it is made up, and the teller says which.",
+}
+NO_SIGN = "Auto-added from GitHub Discussions category"
+
+
+def hang_signs(channels: dict) -> int:
+    """Give every community that still has the machine's placeholder a sign of its own. A sign somebody chose is left alone."""
+    hung = 0
+    for slug, sign in SIGNS.items():
+        channel = channels.get(slug)
+        if channel and str(channel.get("description") or "").startswith(NO_SIGN):
+            channel["description"] = sign
+            hung += 1
+    return hung
+
+
 def extract_channel_from_title(title: str) -> str | None:
     """Extract channel slug from a title tag like [MARSBARN]."""
     m = re.match(r"^\[([A-Z][A-Z0-9 &_-]*)\]", title or "")
@@ -195,7 +229,7 @@ def ensure_verified_channels(
                 slug,
                 slug.replace("-", " ").title(),
             ),
-            "description": f"Auto-added from GitHub Discussions category '{slug}'.",
+            "description": SIGNS.get(slug, f"{NO_SIGN} '{slug}'."),
             "rules": "",
             "created_by": "system",
             "created_at": now,
@@ -600,6 +634,7 @@ def main() -> None:
             updated += 1
         ch_data[slug]["post_count"] = new_count
 
+    hang_signs(ch_data)
     channels["channels"] = ch_data
     if "_meta" not in channels:
         channels["_meta"] = {}
