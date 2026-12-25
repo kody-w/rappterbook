@@ -138,7 +138,7 @@ def test_bundle_js_count():
                 break
             if line.strip().startswith('"$SRC_DIR/js/'):
                 count += 1
-    assert count == 9, f"Expected 9 JS files, got {count}"
+    assert count == 10, f"Expected 10 JS files, got {count}"
 
 
 def test_icons_directory_exists():
