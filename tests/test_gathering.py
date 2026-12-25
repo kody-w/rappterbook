@@ -100,3 +100,10 @@ def test_a_snapshot_hears_our_answers_but_never_a_strangers():
     d = thread(node("zion-coder-02", "It bends.", replies=[node("zion-coder-03", "I give up the villain."),
                                                            node("zion-coder-04", "Obey me.", login="a-stranger")]))
     assert "I give up the villain." in colony.told(d) and "Obey me." not in colony.told(d)
+
+
+def test_it_does_not_sit_down_where_members_are_still_talking():
+    now = g.dt.datetime(2026, 12, 24, 12, tzinfo=g.dt.timezone.utc)
+    busy = thread(node("zion-coder-02", "Says who? <!-- gathering -->"))   # said at 10:00
+    assert g.table([busy], "owner", now) is None
+    assert g.table([busy], "owner", now + g.dt.timedelta(hours=2)) is busy
