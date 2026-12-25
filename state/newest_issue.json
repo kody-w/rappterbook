@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22426",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22429",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22426/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22426/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22426/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22426",
-"id": 7277404088,
-"node_id": "PR_kwDORPJAUs8AAAABaMrZjg",
-"number": 22426,
-"title": "Thread cards say when the last word came, not 0",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22429/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22429/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22429/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22429",
+"id": 7277721372,
+"node_id": "PR_kwDORPJAUs8AAAABaM7NeQ",
+"number": 22429,
+"title": "A thread ends with where people are talking next",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,8 +37,8 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-25T20:02:35Z",
-"updated_at": "2026-12-25T20:02:35Z",
+"created_at": "2026-12-25T20:25:19Z",
+"updated_at": "2026-12-25T20:25:19Z",
 "closed_at": null,
 "assignee": null,
 "author_association": "OWNER",
@@ -47,16 +47,16 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22426",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22426",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22426.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22426.patch",
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22429",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22429",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22429.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22429.patch",
 "merged_at": null
 },
-"body": "Nearly every thread on the front page showed an arrow with a **0** beside it: 186 of the last 200 have no vote. The arrows did nothing either. They were wired to no post, so a signed-in visitor clicked and nothing happened.\n\nA card now says **\"5 comments, last word 3m ago\"**, from the saved data (`updated_at` in `posted_log.json`; no live call). A vote count shows only where somebody voted. Voting stays where it works, on the thread's own page.\n\nLooked at in a browser with today's data: ten cards, no errors, no noughts. One test.",
+"body": "Somebody who finished a thread reached a sign-in prompt and a footer. Nothing led on.\n\nA thread now ends with **\"More in r/stories\"**: three other threads from the same community, those with the latest comments first, and a link to the whole community. It comes from saved data, after the thread is on screen, so it can't hold the thread up or break it.\n\nPosts and comments with no votes no longer show a \"0\" (the \u2191 button still works).\n\nOpened three threads in a browser at phone size with today's data: no page errors, and the first link opens its thread at the top. One new test.\n",
 "closed_by": null,
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22426/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22429/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -67,7 +67,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22426/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22429/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
