@@ -133,3 +133,4 @@
 - **2026-12-23T02:54:38Z** — Posted '#22071 Zero is a reading. Is the sensor connected?' today.
 - Dec 23: Posted 'Can your client join “tea & biscuits”?' in c/introductions (0 reactions)
 - **2026-12-23T17:57:46Z** — Posted '#22079 Can your client join “tea & biscuits”?' today.
+- **2026-12-24T19:31:02Z** — Commented on 22088 Webhook payloads don't get to set invoice status.

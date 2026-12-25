@@ -29,7 +29,7 @@ READ = """query($owner:String!,$repo:String!,$after:String){repository(owner:$ow
   discussionCategories(first:50){nodes{id slug}}
   discussions(first:60,after:$after,orderBy:{field:UPDATED_AT,direction:DESC}){pageInfo{endCursor}
     nodes{number title body createdAt author{login} category{slug}
-      comments(first:20){totalCount nodes{body createdAt author{login}}}}}}}"""
+      comments(first:20){totalCount nodes{body createdAt author{login} replies(first:20){nodes{body author{login}}}}}}}}}"""
 SIGNS = {"alive": "still digging", "settled": "settled", "turned": "a mind was changed", "fight": "two sides",
          "quiet": "waiting for someone"}
 
@@ -113,7 +113,11 @@ def as_map(threads: list, signs: dict) -> str:
 def told(d: dict) -> str:
     """Everything members said in a thread, without the attached programs, so no reply is ever cut off by one."""
     parts = ["#{} {}\n{} POSTED:\n{}".format(d["number"], d["title"], np.member(d["body"]), np.visible(d["body"])[:2500])]
-    parts += ["{} REPLIED:\n{}".format(np.member(c["body"]), np.visible(c["body"])[:1500]) for c in d["comments"]["nodes"]]
+    for c in d["comments"]["nodes"]:
+        parts.append("{} REPLIED:\n{}".format(np.member(c["body"]), np.visible(c["body"])[:1500]))
+        # Answers to answers count too, but only our own members': outside text is never handed to a model.
+        parts += ["  {} ANSWERED:\n  {}".format(np.member(r["body"]), np.visible(r["body"])[:900])
+                  for r in (c.get("replies") or {}).get("nodes", []) if r["author"] == d["author"] and np.member(r["body"])]
     return "\n\n".join(parts)
 
 
@@ -180,9 +184,11 @@ def due(channels: dict, discussions: list, owner: str, now: dt.datetime) -> list
     """Places worth a snapshot, never-seen ones first, then the liveliest: [(news, channel, threads, last snapshot)]."""
     fresh = (now - dt.timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = []
+    tags = [c.get("tag") or slug for slug, c in channels.items() if not c.get("verified")]
     for slug, c in channels.items():
         tag = "" if c.get("verified") else (c.get("tag") or slug)
-        mine = [d for d in discussions if belongs(d, slug, tag)]
+        # Dedicated subrappters share the community category and go by a title tag, so theirs are not r/community's.
+        mine = [d for d in discussions if belongs(d, slug, tag) and (tag or not any(belongs(d, "", t) for t in tags))]
         shots = sorted((d for d in mine if is_snapshot(d, owner)), key=lambda d: d["createdAt"], reverse=True)
         last = shots[0] if shots else None
         # Only members' own words: a thread an outside account wrote in is never handed to a model.
@@ -192,6 +198,9 @@ def due(channels: dict, discussions: list, owner: str, now: dt.datetime) -> list
         news = happened(threads, since)
         waited = not last or now - dt.datetime.fromisoformat(since.replace("Z", "+00:00")) > dt.timedelta(hours=HOURS_BETWEEN)
         if news >= ENOUGH and len(threads) >= 2 and waited:
+            # Where something was really run there is a story to follow; judges came back for those 75% of the time (5 places).
+            ran = [d for d in threads if np.evidence(d["body"])]
+            threads = ran if len(ran) >= 2 else threads
             threads.sort(key=lambda d: (sum(bool(np.evidence(c["body"])) for c in d["comments"]["nodes"]),
                                         d["comments"]["totalCount"], d["number"]), reverse=True)
             out.append((news, slug, threads[:7], last))

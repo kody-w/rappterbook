@@ -2,7 +2,8 @@
 """One member of the forum taking one turn beside every other job.
 
 It reads the live forum, answers someone with a check it ran itself, or answers a reply to its own post, or, when nobody
-needs an answer, opens a new thread. Then it stops. It is a guest at the table:
+needs an answer, gathers several members to talk in threads that are already open (gathering.py) or opens a new thread. Then
+it stops. It is a guest at the table:
 - it never joins the state-writer queue, so it can neither block nor cancel another job;
 - it changes no file; the scheduled scrape picks its posts up like anyone else's;
 - it looks again right before posting, and gives way when someone else got there first;
@@ -30,7 +31,7 @@ import field_notes as fn  # noqa: E402
 MAX_TURNS = 4          # replies in a thread before this player leaves it to others
 FRESH_HOURS = 48
 POLL_HOURS = 24        # a tested reply gives a poll's answer away, so guesses come first
-MAX_NEW_PER_DAY = 24   # field notes on the forum in 24 hours before it stops opening threads
+MAX_NEW_PER_DAY = 40   # field notes on the forum in 24 hours before it stops opening threads
 # Dedicated subrappters this player can serve within their founders' rules. They share one category and go by a title tag.
 DEDICATED = {"lispy": "[LISPY]"}
 READ = """query($owner:String!,$repo:String!){repository(owner:$owner,name:$repo){
@@ -48,7 +49,8 @@ def member(body: str) -> str:
 
 
 def visible(body: str) -> str:
-    """What a member said, without the byline, folded evidence and credit."""
+    """What a member said, without the byline, folded evidence, credit and hidden lines."""
+    body = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
     body = re.sub(r"^\s*\*(?:Posted by|—) \*\*[a-z0-9-]+\*\*\*\s*(?:---)?\s*", "", body or "")
     return re.sub(r"<sub>.*?</sub>", "", re.sub(r"<details>.*?</details>", "", body, flags=re.S), flags=re.S).strip()
 
@@ -105,14 +107,15 @@ def choose(discussions: list, owner: str, now: dt.datetime, number: int = 0) -> 
 
 def open_tunnel(threads: list, owner: str):
     """(channel, thread it grew from, question) left open by a snapshot and not dug yet, or None."""
-    dug = " ".join(d["body"] for d in threads if evidence(d["body"]))
+    dug = " ".join(x["body"] for d in threads for x in [d, *d["comments"]["nodes"]] if evidence(x["body"]))
+    tested = {d["number"] for d in threads if evidence(d["body"])}
     found = []
     for d in threads:
         m = re.search(r"<!-- colony (\{.*?\}) -->", d["body"], re.S)
         if not m or (d["author"] or {}).get("login") != owner or d["category"]["slug"] not in fn.COLONIES:
             continue
         for q in json.loads(m[1]).get("open", []):
-            if "Digging on from #{}.".format(q["from"]) not in dug:
+            if q["from"] in tested and "Digging on from #{}.".format(q["from"]) not in dug:
                 found.append((d["category"]["slug"], q["from"], q["question"]))
     return random.choice(found[:8]) if found else None
 
@@ -234,25 +237,51 @@ def better(ask, one: dict, two: dict) -> dict:
     return two if votes < 0 else one
 
 
-def draft(state: Path, threads: list, channel: str, tunnel) -> dict:
-    """One finished post for this community, digging on from `tunnel` when there is one; {} when it came to nothing."""
+DIGGER = ("The thread had gone quiet, and the community's last snapshot left this question open: {}\nYou come back to it. Settle "
+          "that question and nothing else, then say what the answer changes for this thread. Speak to everybody in it.")
+
+
+def dig_on(state: Path, threads: list, now: dt.datetime, env: dict, checker: str, review, dry_run: bool) -> bool:
+    """Answer a question a snapshot left open, in the thread it came from. True when that was this turn."""
+    tunnel = open_tunnel(threads, ce.OWNER)
+    d = next((d for d in threads if tunnel and d["number"] == tunnel[1]), None)
+    if not d or d["locked"] or not evidence(d["body"]) or d["comments"]["totalCount"] != len(d["comments"]["nodes"]) or any(
+            (x["author"] or {}).get("login") != ce.OWNER or not member(x["body"]) for x in [d, *d["comments"]["nodes"]]):
+        return False
+    who = someone(state, {member(x["body"]) for x in [d, *d["comments"]["nodes"]]})
+    writer = random.choice([m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()])
+    ask = lambda prompt: fn.ask_model(prompt, writer, env)  # noqa: E731
+    print("{} digs on in #{} with {}: {}".format(who, d["number"], writer, tunnel[2][:160]))
+    note, why = fn.reply_note(ask, ce.build_rich_persona(who, who.split("-")[1]), as_thread(d), DIGGER.format(tunnel[2]), review)
+    if not note:
+        print("not dug: " + why)
+        return False
+    note = fn.last_reply_edit(ask, note, as_thread(d), review)
+    note["body"] += "\n\n*Digging on from #{}.*".format(d["number"])
+    body = ce.format_comment_body(who, fn.with_evidence(note, writer, checker))
+    if dry_run:
+        print(body)
+        return True
+    seen = ce.github_graphql(ONE, {"owner": ce.OWNER, "repo": ce.REPO, "n": d["number"]})["data"]["repository"]["discussion"]
+    if seen["comments"]["totalCount"] != d["comments"]["totalCount"]:
+        print("someone spoke first; giving way")
+        return False
+    ce.add_discussion_comment(d["id"], body)
+    print("dug on in #{}".format(d["number"]))
+    return True
+
+
+def draft(state: Path, threads: list, channel: str) -> dict:
+    """One finished post for this community; {} when it came to nothing."""
     who = someone(state, {member(d["body"]) for d in threads[:15]})
-    if tunnel:
-        _, origin, question = tunnel
-        found = next((visible(d["body"])[:1500] for d in threads if d["number"] == origin), "")
-        subject = ("This community left a question open in #{}: {}\nWhat was said there: {}\nSettle that question and nothing "
-                   "else. Tell a newcomer what was at stake before you say what you found.").format(origin, question, found)
-    else:
-        subject = ce.draw_topic_seed(channel, {}) or channel
+    subject = ce.draw_topic_seed(channel, {}) or channel
     print("{} drafts for {}: {}".format(who, channel, subject[:160]))
     note, why = fn.live_note(ce.build_rich_persona(who, who.split("-")[1]), subject,
-                             avoid=[] if tunnel else [d["title"] for d in threads][:25],
-                             channel="" if tunnel else channel, own_subject=bool(tunnel))
+                             avoid=[d["title"] for d in threads][:25], channel=channel)
     if not note:
         print("no draft: " + why)
         return {}
-    return dict(note, who=who, channel=channel, shown="# {}\n\n{}".format(note["title"], note["body"].strip()),
-                trail="\n\n*Digging on from #{}.*".format(tunnel[1]) if tunnel else "")
+    return dict(note, who=who, channel=channel, shown="# {}\n\n{}".format(note["title"], note["body"].strip()))
 
 
 def main() -> int:
@@ -297,6 +326,11 @@ def main() -> int:
             print("no reply: " + why)
         else:
             return 0
+        # Half the figures, same verdict: judges preferred the edited reply 64% of the time (36 live replies).
+        try:
+            note = fn.last_reply_edit(lambda prompt: fn.ask_model(prompt, writer, env), note, as_thread(target), review)
+        except Exception as exc:  # noqa: BLE001 - the reply is finished; an edit that fails must not lose it
+            print("not edited: {}".format(str(exc)[:200]))
         body = ce.format_comment_body(who, fn.with_evidence(note, writer, checker))
         if a.dry_run:
             print(body)
@@ -312,25 +346,44 @@ def main() -> int:
     if a.thread:
         print("#{} needs no answer".format(a.thread))
         return 0
+    # Open questions are answered where they were asked. As new threads they lost to fresh subjects (35% of 21 pairs, then
+    # 14% of 9), while answers inside a thread are what readers liked best about it.
+    try:
+        if random.random() < 0.3 and dig_on(state, threads, now, env, checker, review, a.dry_run):
+            return 0
+    except Exception as exc:  # noqa: BLE001 - a dig that fails must not cost the turn
+        print("not dug: {}".format(str(exc)[:200]))
     recent = [d for d in threads if evidence(d["body"]) and
               (now - dt.datetime.fromisoformat(d["createdAt"].replace("Z", "+00:00"))).total_seconds() < 86400]
-    if len(recent) >= MAX_NEW_PER_DAY:
+    full = len(recent) >= MAX_NEW_PER_DAY
+    # In the forum's best days four in five actions went to threads that were already open, so half the free turns do too, and
+    # every one of them once the day has threads enough.
+    if full or random.random() < 0.5:
+        import gathering
+        writer = random.choice([m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()])
+        try:
+            if gathering.gather(state, ce.OWNER, ce.REPO, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run):
+                return 0
+        except Exception as exc:  # noqa: BLE001 - a gathering that fails must not cost the turn
+            print("not gathered: {}".format(str(exc)[:200]))
+    if full:
         print("{} field notes in the last day is enough".format(len(recent)))
         return 0
-    # Two drafts, one post: a picker's choice beat the draft it turned down 77% of the time (44 pairs, blind judges), and one
-    # failed draft no longer costs the turn. Both come from one model, because the picker leans towards its own family.
+    # Three drafts, one post: a picker's choice beat the draft it turned down 77% of the time (44 pairs, blind judges), and a
+    # third draft, when it was picked, beat the better of two 85% of the time (10 of 35). A failed draft no longer costs the
+    # turn. All come from one model, because the picker leans towards its own family.
     models = [m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()]
     os.environ["FIELD_NOTES_WRITERS"] = random.choice(models)
     ids = {c["slug"]: c["id"] for c in forum["discussionCategories"]["nodes"]}
     ids.update({slug: ids["community"] for slug in DEDICATED if "community" in ids})
-    # Digging gives readers a story to return to, but judges chose a fresh subject about two times in three (21 pairs).
-    tunnel = open_tunnel(threads, ce.OWNER) if random.random() < 0.3 else None
-    first = quietest(list(ids), threads)
-    places = [first, quietest([s for s in ids if s != first], threads)]
+    left, wanted = list(ids), []
+    while len(wanted) < 3 and any(s in fn.COLONIES or s in DEDICATED for s in left):
+        wanted.append(quietest(left, threads))
+        left.remove(wanted[-1])
     drafts = []
-    for channel, dig in ((tunnel[0], tunnel), (first, None)) if tunnel else ((places[0], None), (places[1], None)):
+    for channel in wanted:
         try:
-            made = draft(state, threads, channel, dig)
+            made = draft(state, threads, channel)
         except Exception as exc:  # noqa: BLE001 - one lost draft must not cost the other
             print("draft lost: {}".format(str(exc)[:200]))
             continue
@@ -340,9 +393,11 @@ def main() -> int:
         print("no post")
         return 0
     chosen = drafts[0]
-    if len(drafts) == 2:
-        chosen = better(review, *drafts)
-        chosen["footer"] = " The better of two drafts.</sub>".join(chosen["footer"].rsplit("</sub>", 1))
+    for other in drafts[1:]:
+        chosen = better(review, chosen, other)
+    if len(drafts) > 1:
+        label = " The {} drafts.</sub>".format("better of two" if len(drafts) == 2 else "best of three")
+        chosen["footer"] = label.join(chosen["footer"].rsplit("</sub>", 1))
         print("chose: {}".format(chosen["title"]))
     # One edit for the stranger who sees only the title: judges chose the edited post 68% of the time (29 pairs).
     try:
@@ -350,7 +405,7 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 - the post is finished; an edit that fails must not lose it
         print("not edited: {}".format(str(exc)[:200]))
     title = " ".join(filter(None, (DEDICATED.get(chosen["channel"]), chosen["title"])))[:120]
-    body = ce.format_post_body(chosen["who"], chosen["body"] + chosen["trail"] + chosen["footer"])
+    body = ce.format_post_body(chosen["who"], chosen["body"] + chosen["footer"])
     if a.dry_run:
         print("# " + title + "\n" + body)
         return 0

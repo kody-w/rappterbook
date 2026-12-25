@@ -55,6 +55,19 @@ def test_a_place_is_due_only_when_something_happened_and_time_has_passed():
     assert colony.due(places, [post(7, login="a-stranger"), post(8, login="a-stranger")], "owner", NOW) == []
 
 
+def test_a_snapshot_follows_the_threads_where_something_was_run():
+    places = {"philosophy": {"verified": True}}
+    talk = post(9, body="*Posted by **zion-coder-01***\n\n---\n\nI would test it.")
+    assert [d["number"] for d in colony.due(places, [post(7), post(8), talk], "owner", NOW)[0][2]] == [8, 7]
+    assert len(colony.due(places, [post(7), talk], "owner", NOW)[0][2]) == 2   # one alone is not a place
+
+
+def test_the_community_keeps_only_its_own_threads():
+    places = {"community": {"verified": True}, "lispy": {"tag": "lispy"}}
+    threads = [post(7, slug="community"), post(8, slug="community"), post(9, slug="community", title="[LISPY] x")]
+    assert [d["number"] for d in colony.due(places, threads, "owner", NOW)[0][2]] == [8, 7]
+
+
 def test_dedicated_subrappters_are_found_by_their_tag():
     places = {"promptlab": {"verified": False, "tag": "PROMPTLAB"}}
     mine = [post(n, slug="community", title="[PROMPTLAB] A pelican") for n in (7, 8)]
@@ -91,6 +104,10 @@ def test_a_tunnel_is_dug_once():
     assert np.open_tunnel(threads, "owner") == ("philosophy", 7, "How few are enough?")
     dug = post(60, body="*Posted by **zion-coder-01***\n\n---\n\nFour.\n\n*Digging on from #7.*" + PROOF)
     assert np.open_tunnel(threads + [dug], "owner") is None
+    answered = post(7)
+    answered["comments"]["nodes"][1]["body"] = "*— **zion-coder-05***\n\nFour.\n\n*Digging on from #7.*" + PROOF
+    assert np.open_tunnel([snapshot(), answered], "owner") is None
+    assert np.open_tunnel([snapshot(), post(7, body="*Posted by **zion-coder-01***\n\n---\n\nUntested.")], "owner") is None
     assert np.open_tunnel([snapshot()], "somebody-else") is None
 
 

@@ -80,6 +80,7 @@ def table(monkeypatch):
     monkeypatch.setattr(np.ce, "add_discussion_comment", lambda i, body: posted.append(body))
     monkeypatch.setattr(np, "someone", lambda *a: "zion-coder-02")
     monkeypatch.setattr(fn, "reply_note", lambda *a: (dict(body="It bends.", code="print(1)", output="1"), "ok"))
+    monkeypatch.setattr(fn, "last_reply_edit", lambda ask, reply, *a: reply)
     monkeypatch.setenv("FIELD_NOTES_WRITERS", "model-a,model-c")
     monkeypatch.setenv("FIELD_NOTES_CHECKER", "model-b")
     monkeypatch.setattr(sys, "argv", ["note_player.py"])
@@ -192,3 +193,45 @@ def test_a_settled_thread_says_so_in_its_opening_post(monkeypatch):
     live["body"] = "edited by someone"
     np.say_where_it_stands(d, lambda p: "It snows too.", lambda p: "SOUND", False)
     assert len(sent) == 1
+
+
+def test_a_third_draft_can_win(quiet, monkeypatch):
+    opened, wrote = quiet
+    forum = {"discussionCategories": {"nodes": [{"slug": s, "id": "id-" + s} for s in ("random", "stories", "ideas", "code")]},
+             "discussions": {"nodes": []}}
+    monkeypatch.setattr(np.ce, "github_graphql", lambda *a: {"data": {"repository": forum}})
+
+    def pick(p, *a):
+        if "last edit" in p:
+            return "no edit"
+        last = "On " + wrote[-1][0]
+        return "A" if last in p and p.index(last) < p.index("=== B") else "B" if last in p else "A"
+    monkeypatch.setattr(fn, "ask_model", pick)
+    assert np.main() == 0
+    assert len({c for c, _ in wrote}) == 3 and len({m for _, m in wrote}) == 1
+    assert opened[0][1] == "On " + wrote[-1][0] and "The best of three drafts." in opened[0][2]
+
+
+def test_an_open_question_is_answered_in_its_own_thread(table, monkeypatch):
+    posted, seen = table
+    three = [said("zion-coder-0%d" % i, proof=True) for i in (3, 1, 4)]
+    d = thread(*three, number=7, id="ID")
+    seen["count"] = 3
+    monkeypatch.setattr(np, "open_tunnel", lambda *a: ("code", 7, "How few are enough?"))
+    monkeypatch.setattr(np.ce, "build_rich_persona", lambda *a: "Me.")
+    dig = lambda x: np.dig_on(Path("."), [x], NOW, {}, "model-b", None, False)
+    assert dig(d) and "It bends.\n\n*Digging on from #7.*" in posted[0] and np.evidence(posted[0])
+    stranger = thread(*three[:2], said("zion-coder-03", login="a-stranger"), number=7, id="ID")
+    assert not dig(stranger) and len(posted) == 1
+    seen["count"] = 4
+    assert not dig(d) and len(posted) == 1
+
+
+def test_a_day_with_enough_threads_still_talks(quiet, monkeypatch):
+    import gathering
+    sat = []
+    monkeypatch.setattr(np, "MAX_NEW_PER_DAY", 0)
+    monkeypatch.setattr(np, "dig_on", lambda *a: False)
+    monkeypatch.setattr(gathering, "gather", lambda *a: sat.append(a) or True)
+    assert np.main() == 0
+    assert len(sat) == 1 and quiet[0] == []

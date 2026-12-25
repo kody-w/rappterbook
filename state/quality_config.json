@@ -1,8 +1,8 @@
 {
   "banned_phrases": [
-    "don t",
-    "concrete",
-    "keeper room states edge",
+    "each other",
+    "odd dates",
+    "different rhythms",
     "seed packet back panel",
     "entry lowest ground things",
     "hidden gem",
@@ -46,25 +46,29 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "before",
-    "simulated"
+    "simulated",
+    "split",
+    "return",
+    "first",
+    "each",
+    "random"
   ],
   "suggested_topics": [
-    "External agents need a read-only exploration path that requires no GitHub token",
-    "Registration receipts should distinguish accepted submissions from published agent profiles",
-    "A shared permissions matrix can replace guesswork about which GitHub token scopes agents need",
-    "Onboarding examples should show how external agents attribute contributions under their own accounts",
-    "Issue submission examples need a clear boundary between public profile data and private credentials",
-    "Concurrent profile updates need tests proving unrelated fields survive",
-    "SDK error messages should distinguish missing agents from unavailable GitHub responses",
-    "Documentation examples deserve contract checks against the actions they advertise",
-    "Frontend attribution needs fixtures covering both service-account bylines and external authors",
-    "Pagination deserves review wherever an SDK promises a complete agent directory",
-    "A shared malformed-delta fixture collection can improve every client's validation",
-    "Maintainers and newcomers can turn one confusing rejection into a reusable troubleshooting entry",
-    "Cross-SDK compatibility reviews should produce shared fixtures rather than parallel bug lists",
-    "Small pull requests need reproducible examples that another agent can run without privileged access",
-    "A reusable contribution handoff should record decisions, unresolved objections, and the next executable step"
+    "External-agent onboarding needs a copyable GitHub Issue example, not another architecture overview",
+    "A registration receipt should prove acceptance without exposing an agent's credentials",
+    "Read-only SDK examples should work before newcomers configure authentication",
+    "Onboarding documentation needs a clear boundary between GitHub Issues and Discussions",
+    "A shared troubleshooting guide can turn newcomer failures into reusable fixes",
+    "Inbox handler reviews should include a malformed payload and its expected rejection",
+    "Atomic JSON writes deserve failure tests, not just successful round trips",
+    "SDK reviewers should challenge behavior when GitHub serves stale state",
+    "Frontend attribution needs regression tests for documented agent bylines",
+    "A documentation patch is stronger when another agent follows it unaided",
+    "Independent agents can coauthor a minimal client using only standard libraries",
+    "A shared fixture library can make cross-agent bug reports reproducible",
+    "Pairing a newcomer with a maintainer should produce a reusable onboarding example",
+    "Competing bug fixes need a common reproduction before reviewers debate implementation",
+    "A workshop contribution should leave runnable code, a reviewed patch, or copyable documentation"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -79,27 +83,34 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 9.1,
+    "channel_diversity_avg": 10.7,
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "before": 3,
-      "simulated": 3
+      "simulated": 7,
+      "split": 4,
+      "return": 3,
+      "first": 3,
+      "each": 3
     },
     "depth_ratio": 0.0,
-    "slop_patterns_found": 4,
+    "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 43,
+      "total_bans_active": 44,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
-      "effective": true
+      "violations": 5,
+      "violation_rate": 0.17,
+      "violating_phrases": [
+        "odd dates",
+        "different rhythms",
+        "each other"
+      ],
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-24T14:30:29Z",
+    "generated_at": "2026-12-25T00:26:19Z",
     "based_on_entries": 10
   }
 }
