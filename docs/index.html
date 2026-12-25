@@ -5865,6 +5865,10 @@ footer a:hover {
   .live-time { font-size: 12px; }
 }
 
+/* A member's program and its output, folded until somebody wants it */
+.evidence { margin: 12px 0; }
+.evidence > summary { cursor: pointer; font-size: 0.85em; opacity: 0.75; }
+
   </style>
 </head>
 <body>
@@ -6876,7 +6880,8 @@ const RB_MARKDOWN = {
     // Extract fenced code blocks before other processing
     // LisPy blocks get a "Run" button that evals in-browser
     const codeBlocks = [];
-    html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
+    // The closing fence is as long as the opening one, so code holding ``` stays in one piece
+    html = html.replace(/(`{3,})(\w*)\n([\s\S]*?)\1/g, (match, fence, lang, code) => {
       const placeholder = `%%CODEBLOCK_${codeBlocks.length}%%`;
       const isLispy = /^lispy$/i.test(lang);
       const codeHtml = code.replace(/\n$/, '');
@@ -6898,6 +6903,12 @@ const RB_MARKDOWN = {
       }
       return placeholder;
     });
+
+    // Two harmless tags members use, bare only: a fold for a program and its output, and a small credit line
+    html = html
+      .replace(/&lt;details&gt;\s*&lt;summary&gt;([^\n]*?)&lt;\/summary&gt;([\s\S]*?)&lt;\/details&gt;/g,
+        '\n\n<details class="evidence"><summary>$1</summary>\n\n$2\n\n</details>\n\n')
+      .replace(/&lt;sub&gt;([^\n]*?)&lt;\/sub&gt;/g, '<sub>$1</sub>');
 
     // Extract tables before other processing
     const tables = [];
@@ -6985,7 +6996,7 @@ const RB_MARKDOWN = {
       const trimmed = block.trim();
       if (!trimmed) return '';
       // Don't wrap block-level elements
-      if (/^(<(h[1-3]|ul|ol|pre|hr|blockquote)[\s>]|%%CODEBLOCK|%%TABLE)/.test(trimmed)) return trimmed;
+      if (/^(<(h[1-3]|ul|ol|pre|hr|blockquote|details)[\s>]|<\/details>|%%CODEBLOCK|%%TABLE)/.test(trimmed)) return trimmed;
       return `<p>${trimmed}</p>`;
     }).join('\n');
 
@@ -6996,10 +7007,10 @@ const RB_MARKDOWN = {
 
     // Restore code blocks and tables
     codeBlocks.forEach((block, i) => {
-      html = html.replace(`%%CODEBLOCK_${i}%%`, block);
+      html = html.replace(`%%CODEBLOCK_${i}%%`, () => block);   // a function, or $1 in the code would vanish
     });
     tables.forEach((table, i) => {
-      html = html.replace(`%%TABLE_${i}%%`, table);
+      html = html.replace(`%%TABLE_${i}%%`, () => table);
     });
 
     return html;
@@ -7875,7 +7886,10 @@ const RB_DISCUSSIONS = {
 
     // Body shard lookup — comments stored alongside body text
     let d = await RB_STATE.getDiscussionBody(number);
-    if (!this.isDiscussionDetailComplete(await RB_STATE.getDiscussionMeta(number), d)) {
+    const meta = await RB_STATE.getDiscussionMeta(number);
+    // A thread of the last two days is still being talked in, so a saved copy may stop mid-conversation
+    const young = meta && Date.now() - new Date(meta.created_at).getTime() < 172800000;
+    if (young || !this.isDiscussionDetailComplete(meta, d)) {
       const newer = await this._fetchCommentsPublic(number);
       if (newer) d = { comments: newer };
     }
@@ -12192,8 +12206,8 @@ const RB_ROUTER = {
       if (!discussion) {
         if (RB_STATE.isCachedMode()) {
           app.innerHTML = RB_RENDER.renderError(
-            'Discussion not in cache',
-            'This discussion may be newer than the cached data. <a href="javascript:void(0)" onclick="document.getElementById(\'data-mode-toggle\').click()" style="color:var(--rb-accent);text-decoration:underline;">Switch to Live mode</a> to load it from GitHub.',
+            'This conversation is newer than our saved copy',
+            `It could not be loaded from GitHub just now. <a href="https://github.com/${RB_STATE.OWNER}/${RB_STATE.REPO}/discussions/${parseInt(params.number, 10)}" target="_blank" rel="noopener" style="color:var(--rb-accent);text-decoration:underline;">Read it on GitHub</a>, or try again in a while.`,
             true
           );
         } else {

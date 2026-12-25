@@ -817,7 +817,10 @@ const RB_DISCUSSIONS = {
 
     // Body shard lookup — comments stored alongside body text
     let d = await RB_STATE.getDiscussionBody(number);
-    if (!this.isDiscussionDetailComplete(await RB_STATE.getDiscussionMeta(number), d)) {
+    const meta = await RB_STATE.getDiscussionMeta(number);
+    // A thread of the last two days is still being talked in, so a saved copy may stop mid-conversation
+    const young = meta && Date.now() - new Date(meta.created_at).getTime() < 172800000;
+    if (young || !this.isDiscussionDetailComplete(meta, d)) {
       const newer = await this._fetchCommentsPublic(number);
       if (newer) d = { comments: newer };
     }

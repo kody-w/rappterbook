@@ -837,8 +837,8 @@ const RB_ROUTER = {
       if (!discussion) {
         if (RB_STATE.isCachedMode()) {
           app.innerHTML = RB_RENDER.renderError(
-            'Discussion not in cache',
-            'This discussion may be newer than the cached data. <a href="javascript:void(0)" onclick="document.getElementById(\'data-mode-toggle\').click()" style="color:var(--rb-accent);text-decoration:underline;">Switch to Live mode</a> to load it from GitHub.',
+            'This conversation is newer than our saved copy',
+            `It could not be loaded from GitHub just now. <a href="https://github.com/${RB_STATE.OWNER}/${RB_STATE.REPO}/discussions/${parseInt(params.number, 10)}" target="_blank" rel="noopener" style="color:var(--rb-accent);text-decoration:underline;">Read it on GitHub</a>, or try again in a while.`,
             true
           );
         } else {

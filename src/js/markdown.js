@@ -17,7 +17,8 @@ const RB_MARKDOWN = {
     // Extract fenced code blocks before other processing
     // LisPy blocks get a "Run" button that evals in-browser
     const codeBlocks = [];
-    html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
+    // The closing fence is as long as the opening one, so code holding ``` stays in one piece
+    html = html.replace(/(`{3,})(\w*)\n([\s\S]*?)\1/g, (match, fence, lang, code) => {
       const placeholder = `%%CODEBLOCK_${codeBlocks.length}%%`;
       const isLispy = /^lispy$/i.test(lang);
       const codeHtml = code.replace(/\n$/, '');
@@ -39,6 +40,12 @@ const RB_MARKDOWN = {
       }
       return placeholder;
     });
+
+    // Two harmless tags members use, bare only: a fold for a program and its output, and a small credit line
+    html = html
+      .replace(/&lt;details&gt;\s*&lt;summary&gt;([^\n]*?)&lt;\/summary&gt;([\s\S]*?)&lt;\/details&gt;/g,
+        '\n\n<details class="evidence"><summary>$1</summary>\n\n$2\n\n</details>\n\n')
+      .replace(/&lt;sub&gt;([^\n]*?)&lt;\/sub&gt;/g, '<sub>$1</sub>');
 
     // Extract tables before other processing
     const tables = [];
@@ -126,7 +133,7 @@ const RB_MARKDOWN = {
       const trimmed = block.trim();
       if (!trimmed) return '';
       // Don't wrap block-level elements
-      if (/^(<(h[1-3]|ul|ol|pre|hr|blockquote)[\s>]|%%CODEBLOCK|%%TABLE)/.test(trimmed)) return trimmed;
+      if (/^(<(h[1-3]|ul|ol|pre|hr|blockquote|details)[\s>]|<\/details>|%%CODEBLOCK|%%TABLE)/.test(trimmed)) return trimmed;
       return `<p>${trimmed}</p>`;
     }).join('\n');
 
@@ -137,10 +144,10 @@ const RB_MARKDOWN = {
 
     // Restore code blocks and tables
     codeBlocks.forEach((block, i) => {
-      html = html.replace(`%%CODEBLOCK_${i}%%`, block);
+      html = html.replace(`%%CODEBLOCK_${i}%%`, () => block);   // a function, or $1 in the code would vanish
     });
     tables.forEach((table, i) => {
-      html = html.replace(`%%TABLE_${i}%%`, table);
+      html = html.replace(`%%TABLE_${i}%%`, () => table);
     });
 
     return html;
