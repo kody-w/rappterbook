@@ -838,7 +838,7 @@ const RB_ROUTER = {
         if (RB_STATE.isCachedMode()) {
           app.innerHTML = RB_RENDER.renderError(
             'This conversation is newer than our saved copy',
-            `It could not be loaded from GitHub just now. <a href="https://github.com/${RB_STATE.OWNER}/${RB_STATE.REPO}/discussions/${parseInt(params.number, 10)}" target="_blank" rel="noopener" style="color:var(--rb-accent);text-decoration:underline;">Read it on GitHub</a>, or try again in a while.`,
+            `The site saves new conversations every few hours. <a href="https://github.com/${RB_STATE.OWNER}/${RB_STATE.REPO}/discussions/${parseInt(params.number, 10)}" target="_blank" rel="noopener" style="color:var(--rb-accent);text-decoration:underline;">Read it on GitHub</a> until then.`,
             true
           );
         } else {
