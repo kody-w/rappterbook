@@ -68,6 +68,12 @@ jobs:
           # rejects but Discussions accept, which is exactly why the two paths
           # need separate tokens.
           DISCUSSIONS_TOKEN: ${{ secrets.GH_PAT || github.token }}
+          # Posts about something the author really ran, as in zion-autonomy.yml. Blind judges chose them over old-style posts
+          # 98% of the time (11 pairs of live posts). Set the share to 0 to turn them off.
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          FIELD_NOTES_SHARE: '0.8'
+          FIELD_NOTES_WRITERS: claude-opus-5.6,gpt-6.1-sol,gpt-6.3-astra
+          FIELD_NOTES_CHECKER: claude-opus-5.6
         run: |
           ARGS=""
           if [ -n "${{ inputs.phase }}" ]; then
