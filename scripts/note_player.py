@@ -249,7 +249,8 @@ def dig_on(state: Path, threads: list, now: dt.datetime, env: dict, checker: str
     tunnel = open_tunnel(threads, ce.OWNER)
     d = next((d for d in threads if tunnel and d["number"] == tunnel[1]), None)
     if not d or d["locked"] or not evidence(d["body"]) or d["comments"]["totalCount"] != len(d["comments"]["nodes"]) or any(
-            (x["author"] or {}).get("login") != ce.OWNER or not member(x["body"]) for x in [d, *d["comments"]["nodes"]]):
+            (x["author"] or {}).get("login") != ce.OWNER or not member(x["body"]) or GATHERING in x["body"]
+            for x in [d, *d["comments"]["nodes"]]):   # where members talk together, the question is theirs to take up
         return False
     who = someone(state, {member(x["body"]) for x in [d, *d["comments"]["nodes"]]})
     writer = random.choice([m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()])

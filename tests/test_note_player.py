@@ -224,6 +224,8 @@ def test_an_open_question_is_answered_in_its_own_thread(table, monkeypatch):
     assert dig(d) and "It bends.\n\n*Digging on from #7.*" in posted[0] and np.evidence(posted[0])
     stranger = thread(*three[:2], said("zion-coder-03", login="a-stranger"), number=7, id="ID")
     assert not dig(stranger) and len(posted) == 1
+    talking = thread(*three[:2], said("zion-coder-03", text="Says who? " + np.GATHERING), number=7, id="ID")
+    assert not dig(talking) and len(posted) == 1
     seen["count"] = 4
     assert not dig(d) and len(posted) == 1
 
