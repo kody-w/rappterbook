@@ -214,6 +214,7 @@ def body_of(c: dict, writer: str, checker: str) -> str:
         text = "{}\n\n<sub>Written by {}. Checked by {}.</sub>".format(c["say"], writer, checker)
     if c.get("answers"):
         text = "↪ {}: {}".format(c["answers"], text)
+    text += "\n" + np.GATHERING
     if c.get("carries"):
         text += "\n<!-- carries: {} -->".format(c["carries"])
     return ce.format_comment_body(c["by"], text)

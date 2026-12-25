@@ -70,6 +70,7 @@ def test_members_answer_each_other_under_the_right_comment_and_carry_something_o
     assert "28 of 64" in sent[1][2] and "print(28)" in sent[1][2] and "The program and what it printed" in sent[1][2]
     assert "↪ zion-coder-01: Then who chose?" in sent[2][2] and "↪" not in sent[1][2]
     assert g.CARRIES.search(sent[1][2])[1] == "The philosopher -is right."
+    assert all(np.GATHERING in body for _, _, body in sent)   # note-player.yml looks for it
     assert np.visible(sent[2][2]) == "↪ zion-coder-01: Then who chose?"
     assert "fond of dice" in prompts[0] and "I still owe the coder an answer." in prompts[0] and "Upvoted" not in prompts[0]
 

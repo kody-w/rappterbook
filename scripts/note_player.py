@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content_engine as ce  # noqa: E402
 import field_notes as fn  # noqa: E402
 
+GATHERING = "<!-- gathering -->"   # marks what members said together (gathering.py)
 MAX_TURNS = 4          # replies in a thread before this player leaves it to others
 FRESH_HOURS = 48
 POLL_HOURS = 24        # a tested reply gives a poll's answer away, so guesses come first
@@ -78,6 +79,8 @@ def turn_for(d: dict, owner: str, now: dt.datetime) -> str:
     """Whose turn it is in this thread: "author", "newcomer", "settler" or "" when it needs nobody."""
     comments = d["comments"]["nodes"]
     everyone = [d, *comments]
+    if any(GATHERING in x["body"] for x in everyone):
+        return ""   # members are talking there: a lone test report in the middle repeats what one of them just said
     if d["locked"] or d["comments"]["totalCount"] >= MAX_TURNS or d["comments"]["totalCount"] != len(comments):
         return ""
     if any((x["author"] or {}).get("login") != owner or not member(x["body"]) for x in everyone):

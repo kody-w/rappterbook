@@ -48,6 +48,7 @@ def test_turns_go_newcomer_author_settler_then_nobody():
     thread(said("zion-coder-02", login="a-stranger")),
     thread(author={"login": "a-stranger"}),
     thread(comments={"totalCount": 3, "nodes": []}),
+    thread(said("zion-coder-02", text="Says who? <!-- gathering -->")),
 ])
 def test_it_stays_out_of(d):
     assert role(d) == ""
