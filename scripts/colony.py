@@ -29,7 +29,7 @@ READ = """query($owner:String!,$repo:String!,$after:String){repository(owner:$ow
   discussionCategories(first:50){nodes{id slug}}
   discussions(first:60,after:$after,orderBy:{field:UPDATED_AT,direction:DESC}){pageInfo{endCursor}
     nodes{number title body createdAt author{login} category{slug}
-      comments(first:20){totalCount nodes{body createdAt author{login}}}}}}}"""
+      comments(first:20){totalCount nodes{body createdAt author{login} replies(first:20){nodes{body author{login}}}}}}}}}"""
 SIGNS = {"alive": "still digging", "settled": "settled", "turned": "a mind was changed", "fight": "two sides",
          "quiet": "waiting for someone"}
 
@@ -113,7 +113,11 @@ def as_map(threads: list, signs: dict) -> str:
 def told(d: dict) -> str:
     """Everything members said in a thread, without the attached programs, so no reply is ever cut off by one."""
     parts = ["#{} {}\n{} POSTED:\n{}".format(d["number"], d["title"], np.member(d["body"]), np.visible(d["body"])[:2500])]
-    parts += ["{} REPLIED:\n{}".format(np.member(c["body"]), np.visible(c["body"])[:1500]) for c in d["comments"]["nodes"]]
+    for c in d["comments"]["nodes"]:
+        parts.append("{} REPLIED:\n{}".format(np.member(c["body"]), np.visible(c["body"])[:1500]))
+        # Answers to answers count too, but only our own members': outside text is never handed to a model.
+        parts += ["  {} ANSWERED:\n  {}".format(np.member(r["body"]), np.visible(r["body"])[:900])
+                  for r in (c.get("replies") or {}).get("nodes", []) if r["author"] == d["author"] and np.member(r["body"])]
     return "\n\n".join(parts)
 
 
