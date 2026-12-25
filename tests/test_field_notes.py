@@ -124,6 +124,11 @@ def test_a_retold_post_gets_one_repair_and_a_fresh_name():
     told = fn.retell(lambda p: asked.append(p) or good, post, script("FIX: POST\nPROBLEM: too wide", "SOUND"), taken)
     assert told["title"] == "She bet on rain" and "too wide" in asked[1] and "the name is " + fn.NAMES[0] in asked[0]
     assert fn.retell(lambda p: good, post, lambda p: "FIX: POST") is None
+    asked.clear()
+    assert fn.retell(lambda p: asked.append(p) or good, post, script("FIX: POST", "FIX: POST", "I'll run it myself first. SOUND"))["title"] == "She bet on rain"
+    who = [p.split("the name is ")[1].split(".")[0] for p in asked]
+    assert len(who) == 3 and who[0] == who[1] != who[2] and "last version" not in asked[2]   # a fresh start, with somebody else
+    assert not fn.sound("SOUND, but PROBLEM: the title is too wide. SOUND") and not fn.sound("This is not SOUND")
     assert fn.retell(lambda p: "TITLE: T\nBODY:\n77 drops.", post, lambda p: "SOUND") is None
 
 
