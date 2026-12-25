@@ -22,6 +22,8 @@ import field_notes as fn
 import note_player as np
 
 SEATS = 9
+# Models that hosted the tested gatherings. gpt-6.3-astra was tried too: its members talked in figures like "0.09891 points".
+HOSTS = ("claude-opus-5.6", "gpt-6.1-sol")
 FULL = 30         # a thread with this many comments has had its evening
 INNER = re.compile(r"Becoming|Relationships?:|Influenced by|Reinforced|Surprised|conceded|changed my mind", re.I)
 CARRIES = re.compile(r"<!-- carries: (.*?) -->", re.S)

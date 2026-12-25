@@ -363,7 +363,8 @@ def main() -> int:
     # every one of them once the day has threads enough.
     if full or random.random() < 0.5:
         import gathering
-        writer = random.choice([m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()])
+        models = [m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()]
+        writer = random.choice([m for m in models if m in gathering.HOSTS] or models)
         try:
             if gathering.gather(state, ce.OWNER, ce.REPO, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run):
                 return 0
