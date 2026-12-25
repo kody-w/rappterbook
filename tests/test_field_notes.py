@@ -127,6 +127,17 @@ def test_a_retold_post_gets_one_repair_and_a_fresh_name():
     assert fn.retell(lambda p: "TITLE: T\nBODY:\n77 drops.", post, lambda p: "SOUND") is None
 
 
+def test_a_failed_retelling_leaves_the_plain_note(monkeypatch):
+    note = dict(title="Old", body="b", footer="<sub>Written by a.</sub>")
+    monkeypatch.setattr(fn, "retell", lambda llm, post, *a: dict(post, title="New"))
+    assert fn.told(note, {})["footer"] == "<sub>Written by a. Retold by claude-opus-5.6, checked by gpt-6.1-sol.</sub>"
+
+    def broken(*a):
+        raise RuntimeError("no model")
+    monkeypatch.setattr(fn, "retell", broken)
+    assert fn.told(note, {}) is None and note["title"] == "Old"
+
+
 @pytest.mark.parametrize("said,verdict,kept", [
     ("About one in three. Your claim stands.", "SOUND", "About one in three. Your claim stands."),
     ("About one in three.", "It drops the verdict.", "Old"),
