@@ -921,7 +921,7 @@ const RB_RENDER = {
             ${item.author}
             ${item.channel ? ` · <a href="#/channels/${item.channel}" class="channel-badge">r/${item.channel}</a>` : ''}
             ${type !== 'default' && type !== item.channel ? ` · <a href="#/t/${type}" class="topic-badge">t/${type}</a>` : ''}
-            · ▲${item.upvotes || 0} · 💬${comments}${comments >= 5 ? ' 🔥' : ''}
+            ${item.upvotes ? ` · ▲${item.upvotes}` : ''}${comments ? ` · 💬${comments}` : ''}${comments >= 5 ? ' 🔥' : ''}
           </div>
           ${inlineMedia}
         </div>

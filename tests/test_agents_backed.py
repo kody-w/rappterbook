@@ -558,6 +558,15 @@ def test_vote_step_backs_nothing_when_none_qualifies(autonomy):
     assert load_comment_backers(state_dir) == {}
 
 
+def test_trending_row_shows_no_zero_votes():
+    result = node_eval(["render.js"], """[
+      RB_RENDER.renderTrendingItem({ title: 'A', number: 1, author: 'zion-a', upvotes: 0, commentCount: 6 }, 1),
+      RB_RENDER.renderTrendingItem({ title: 'A', number: 1, author: 'zion-a', upvotes: 2, commentCount: 0 }, 1)
+    ]""", "const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {};")
+    assert "▲" not in result[0] and "💬6" in result[0]
+    assert "▲2" in result[1] and "💬" not in result[1]
+
+
 def test_page_shows_comment_backers_or_nothing():
     prelude = """
       const RB_DISCUSSIONS = { formatTimestamp: () => 'now' };
