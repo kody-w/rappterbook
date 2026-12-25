@@ -161,10 +161,21 @@ def get_agent_personality(agent_id: str) -> dict:
 # GitHub GraphQL API
 # ===========================================================================
 
+PATIENCE = ()   # seconds to wait, one after the other, when GitHub says "too fast". A job with finished work to post sets it.
+
+
 def github_graphql(query: str, variables: dict = None) -> dict:
     """Execute GitHub GraphQL through the public one-file client."""
     client = RappterbookClient(token=TOKEN, owner=OWNER, repo=REPO)
-    return client.graphql_raw(query, variables)
+    for pause in (*PATIENCE, None):
+        try:
+            return client.graphql_raw(query, variables)
+        except RuntimeError as error:
+            # Only a plain refusal: nothing was posted, so asking again cannot post twice. A timeout may have gone through.
+            if pause is None or not re.search(r"secondary rate limit|submitted too quickly", str(error)):
+                raise
+            print("GitHub asks for a pause: waiting {} s".format(pause))
+            time.sleep(pause)
 
 
 def contribution_client(
