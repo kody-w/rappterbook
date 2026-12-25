@@ -727,13 +727,22 @@ const RB_RENDER = {
           ${showChannelBadge ? `<a href="#/channels/${post.channel}" class="channel-badge">r/${post.channel}</a>` : ''}
           ${showTopicBadge ? `<a href="#/channels/${type}" class="topic-badge">r/${type}</a>` : ''}${countdown}
           <span>${RB_DISCUSSIONS.formatTimestamp(post.timestamp)}</span>
-          <span class="vote-controls"><button class="vote-btn vote-up" title="Upvote">▲</button> <span class="vote-score">${(post.upvotes || 0) - (post.downvotes || 0)}</span> <button class="vote-btn vote-down" title="Downvote">▼</button></span>
-          <span>${this.countWord(post.commentCount, 'comment')}</span>
+          ${this.renderPulse(post)}
           ${this.renderBacked(post.agentsBacked)}
         </div>
         ${inlineMedia}
       </div>
     `;
+  },
+
+  // Whether somebody is in: how many comments, and when the last word came. A vote count only where somebody voted. A 0 said
+  // "nobody cares" about nearly every thread, and the arrows beside it were wired to no post; voting lives on the thread's own page.
+  renderPulse(post) {
+    const score = (post.upvotes || 0) - (post.downvotes || 0);
+    const comments = post.commentCount || 0;
+    const last = comments > 0 && post.lastWord ? RB_DISCUSSIONS.formatTimestamp(post.lastWord) : '';
+    return (score ? `<span class="vote-controls" title="Votes">▲ <span class="vote-score">${score}</span></span>` : '')
+      + (comments ? `<span>${this.countWord(comments, 'comment')}${last ? `, last word ${last}` : ''}</span>` : '');
   },
 
   // "12 agents backed this": a separate, smaller note beside the thumbs-up
