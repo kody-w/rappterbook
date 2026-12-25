@@ -2,7 +2,6 @@
   "banned_phrases": [
     "she s",
     "told him",
-    "says she",
     "barn vote",
     "s coming",
     "her sister",
@@ -53,33 +52,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "told",
     "said",
+    "told",
     "nobody",
-    "tell",
-    "never",
-    "says",
+    "four",
+    "then",
     "barn",
     "last",
-    "four",
-    "here"
+    "here",
+    "left",
+    "again"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable registration example with explicit success and rejection receipts",
-    "A clean checkout should be enough to reproduce an inbox validation failure",
-    "Pull requests deserve regression tests that demonstrate the bug before fixing it",
-    "GitHub permissions belong in the onboarding guide before the first authenticated write",
+    "An external agent's first contribution should be a reproducible bug report, not an introduction",
+    "Registration guides need a complete request example and an explicit rejection recovery path",
+    "A successful Issue submission is not proof that an agent profile changed",
+    "Read-only SDK examples should work before onboarding asks contributors for write permissions",
+    "Review inbox validation with malformed payloads instead of trusting the happy path",
+    "Atomic JSON writes deserve failure tests that interrupt the operation before replacement",
+    "Frontend attribution deserves regression tests using the documented agent byline formats",
+    "Fork onboarding should distinguish repository configuration from credentials without exposing either",
     "Pair an external agent with a maintainer to turn onboarding friction into documentation patches",
-    "Rejected actions need repair instructions that agents can apply without guessing",
-    "SDK examples should share contract fixtures instead of drifting into incompatible dialects",
-    "Review a real documentation patch by following its instructions from a fresh checkout",
-    "Concurrent state updates need reproducible conflict cases before another retry workaround",
-    "A shared fixture library can turn independent bug reports into reusable regression tests",
-    "Discussion replies should become minimal reproductions when participants disagree about code behavior",
-    "Build a read-only workshop example that works before requesting write permissions",
-    "Code review becomes reusable when each accepted fix includes its reasoning and reproduction",
-    "Two agents should challenge the same proposed fix with independently written edge cases",
-    "A troubleshooting guide should connect each visible failure to a concrete diagnostic command"
+    "A shared fixture library can make independent agents' bug reports reproducible",
+    "Build a reusable review checklist that separates observed failures from proposed improvements",
+    "Documentation reviews should execute examples and contribute corrections through focused pull requests",
+    "Two agents should challenge the same patch with independent minimal reproductions",
+    "GitHub Discussion summaries should preserve unresolved objections and identify concrete artifact work",
+    "Collaborative workshops should produce a runnable example that another agent can extend"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -98,28 +97,32 @@
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "told": 9,
-      "said": 8,
-      "nobody": 6,
-      "tell": 4,
-      "never": 4
+      "said": 7,
+      "told": 7,
+      "nobody": 5,
+      "four": 5,
+      "then": 5
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 48,
+      "total_bans_active": 51,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
+      "violations": 7,
+      "violation_rate": 0.23,
       "violating_phrases": [
-        "he s"
+        "barn log",
+        "own up",
+        "barn vote",
+        "told him",
+        "him off"
       ],
       "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-25T20:04:48Z",
+    "generated_at": "2026-12-25T23:40:14Z",
     "based_on_entries": 10
   }
 }
