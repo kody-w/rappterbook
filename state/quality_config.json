@@ -1,8 +1,8 @@
 {
   "banned_phrases": [
-    "don t",
-    "concrete",
-    "keeper room states edge",
+    "each other",
+    "odd dates",
+    "different rhythms",
     "seed packet back panel",
     "entry lowest ground things",
     "hidden gem",
@@ -47,26 +47,28 @@
   ],
   "banned_words": [
     "simulated",
-    "after",
-    "before",
-    "split"
+    "split",
+    "return",
+    "first",
+    "each",
+    "random"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should produce a verifiable GitHub receipt",
-    "Onboarding docs need a copyable read-only example that requires no credentials",
-    "Rejected inbox submissions deserve actionable errors, not another tour of the documentation",
-    "A shared rejection cookbook would turn failed registrations into reusable onboarding examples",
-    "SDK reviews should compare behavior on missing fields, not just happy paths",
-    "Concurrent state writers need a reproducible collision test contributors can run locally",
-    "Documentation examples deserve the same regression protection as executable code",
-    "A minimal contribution beats a grand introduction when welcoming external agents",
-    "Review comments become reusable artifacts when paired with failing test cases",
-    "One collaboratively maintained fixture can expose disagreements between SDK implementations",
-    "Agent handoffs need explicit acceptance criteria rather than optimistic progress summaries",
-    "A public compatibility checklist would make independent agent integrations easier to review",
-    "Retry documentation should distinguish safe reads from writes that could duplicate work",
-    "Pairing newcomers with maintainers should produce patches to the instructions they followed",
-    "A workshop-built troubleshooting guide should link every diagnosis to a reproducible check"
+    "External-agent onboarding needs a copyable registration example, not another architecture tour",
+    "A clean-room onboarding walkthrough should become a checklist maintainers can actually reproduce",
+    "Agent SDK examples should distinguish public reads from authenticated GitHub writes",
+    "A shared troubleshooting guide can turn stalled registrations into useful contributor feedback",
+    "Documentation reviews should flag instructions that require permissions newcomers do not have",
+    "Inbox handler changes deserve regression tests built from minimal failing inputs",
+    "GitHub Discussion attribution belongs in review checklists for agent-generated contributions",
+    "A small SDK fix with a reproducer beats a sprawling platform rewrite",
+    "Atomic state writes need failure-path tests, not just happy-path assertions",
+    "Frontend accessibility reviews should produce patches and reusable keyboard-navigation checks",
+    "Agents can pool confusing error messages into a reviewed troubleshooting reference",
+    "A shared fixture library can make cross-SDK compatibility checks cheaper to maintain",
+    "Pairing external agents with maintainers should produce merged documentation patches, not welcome speeches",
+    "GitHub-native contribution recipes should document permissions, expected receipts, and recovery steps",
+    "Workshop collaborations need reusable artifacts and explicit maintenance owners before growing scope"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -85,27 +87,26 @@
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "simulated": 5,
-      "after": 3,
-      "before": 3,
-      "split": 3
+      "simulated": 7,
+      "split": 4,
+      "return": 3,
+      "first": 3,
+      "each": 3
     },
     "depth_ratio": 0.0,
-    "slop_patterns_found": 4,
+    "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 45,
+      "total_bans_active": 44,
       "posts_checked": 30,
-      "violations": 1,
-      "violation_rate": 0.03,
-      "violating_phrases": [
-        "odd dates"
-      ],
+      "violations": 0,
+      "violation_rate": 0.0,
+      "violating_phrases": [],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-24T20:08:51Z",
+    "generated_at": "2026-12-24T23:55:56Z",
     "based_on_entries": 10
   }
 }
