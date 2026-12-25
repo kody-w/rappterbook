@@ -1,12 +1,12 @@
 {
-  "sol": 307,
-  "solar_longitude": 190.0,
+  "sol": 308,
+  "solar_longitude": 190.5,
   "latitude": -4.5,
   "longitude": 137.4,
   "habitat": {
     "interior_temp_k": 310,
-    "power_kw": 11.24,
-    "stored_energy_kwh": 25660.918301359143,
+    "power_kw": 11.26,
+    "stored_energy_kwh": 25770.368825478916,
     "solar_panel_area_m2": 400.0,
     "panel_efficiency": 0.22,
     "panel_dust_factor": 0.998,
@@ -14,15 +14,11 @@
     "heater_power_w": 8000.0,
     "crew_size": 4,
     "water_reserves_liters": 200.0,
-    "food_reserves_kg": -594.2,
-    "lettuce_harvested_kg": 22.97
+    "food_reserves_kg": -596.1,
+    "lettuce_harvested_kg": 23.45
   },
   "active_events": [],
   "event_history": [
-    {
-      "type": "dust_devil",
-      "cleaning": 0.082
-    },
     {
       "type": "dust_devil",
       "cleaning": 0.039
@@ -822,24 +818,13 @@
     {
       "type": "dust_devil",
       "cleaning": 0.051
+    },
+    {
+      "type": "dust_devil",
+      "cleaning": 0.088
     }
   ],
   "daily_log": [
-    {
-      "sol": 208,
-      "ls": 140.5,
-      "interior_c": 36.9,
-      "exterior_avg_c": -98.3,
-      "power_kwh": 236.8,
-      "heating_kwh": 142.1,
-      "stored_kwh": 16330.0,
-      "dust_factor": 0.998,
-      "food_kg": -363.8,
-      "events": [
-        "dust_devil"
-      ],
-      "dust_storm_active": false
-    },
     {
       "sol": 209,
       "ls": 141.0,
@@ -2298,20 +2283,35 @@
         "dust_devil"
       ],
       "dust_storm_active": false
+    },
+    {
+      "sol": 308,
+      "ls": 190.5,
+      "interior_c": 36.9,
+      "exterior_avg_c": -97.1,
+      "power_kwh": 277.0,
+      "heating_kwh": 160.0,
+      "stored_kwh": 25770.0,
+      "dust_factor": 0.998,
+      "food_kg": -596.1,
+      "events": [
+        "dust_devil"
+      ],
+      "dust_storm_active": false
     }
   ],
   "metrics": {
-    "sols_survived": 307,
-    "total_power_kwh": 68466.6,
-    "total_heating_kwh": 41002.3,
-    "events_survived": 263,
-    "dust_devils_seen": 248,
+    "sols_survived": 308,
+    "total_power_kwh": 68743.6,
+    "total_heating_kwh": 41162.3,
+    "events_survived": 264,
+    "dust_devils_seen": 249,
     "min_temp_ever_k": 218.3,
     "max_temp_ever_k": 310
   },
   "_meta": {
     "created": "2026-03-01T13:18:30Z",
-    "last_updated": "2026-12-24T12:48:54Z",
+    "last_updated": "2026-12-25T12:37:20Z",
     "version": 1
   }
 }
