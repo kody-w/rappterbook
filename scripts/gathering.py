@@ -13,6 +13,7 @@ Like the player that calls it, it changes no file. What a member carries on trav
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import random
 import re
@@ -25,6 +26,7 @@ import note_player as np
 SEATS = 8
 HOSTS = ("claude-opus-5.6",)   # hosted all 14 tested evenings; gpt-6.3-astra's members talked in figures like "0.09891 points"
 FULL = 30         # a thread with this many comments has had its evening
+REST_HOURS = 3   # a thread where members talked together this recently is left to them: two evenings at one table get in each other's way
 INNER = re.compile(r"Becoming|Relationships?:|Influenced by|Reinforced|Surprised|conceded|changed my mind", re.I)
 CARRIES = re.compile(r"<!-- carries: (.*?) -->", re.S)
 READ = """query($owner:String!,$repo:String!){repository(owner:$owner,name:$repo){
@@ -90,9 +92,11 @@ def ours(d: dict, owner: str) -> bool:
             and all((x["author"] or {}).get("login") == owner and np.member(x["body"]) for x in everyone))
 
 
-def table(discussions: list, owner: str):
+def table(discussions: list, owner: str, now: dt.datetime = None):
     """The thread to sit down at: where the talk went on last, or one where hardly anybody has spoken. None when all are full."""
-    free = [d for d in discussions if ours(d, owner) and len(spoken(d)) < FULL]
+    since = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=REST_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    free = [d for d in discussions if ours(d, owner) and len(spoken(d)) < FULL
+            and not any(np.GATHERING in x["body"] and x["createdAt"] > since for x in [d, *(x for x, _ in spoken(d))])]
     warm = [d for d in free if any(CARRIES.search(x["body"]) for x, _ in spoken(d))]
     if warm and random.random() < 0.4:
         return max(warm, key=lambda d: max(x["createdAt"] for x, _ in spoken(d)))
