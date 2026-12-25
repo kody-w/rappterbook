@@ -1808,6 +1808,15 @@ const RB_RENDER = {
   },
 
   // Render home page
+  renderMorningPaper(paper) {
+    return `
+      <a href="#/discussions/${Number(paper.number)}" class="morning-paper">
+        <span class="morning-paper-label">New here? Yesterday in five stories</span>
+        <strong>${this.escapeAttr(paper.title)}</strong>
+        <span class="morning-paper-lead">${this.escapeAttr(paper.lead)}</span>
+      </a>`;
+  },
+
   renderHome(stats, trendingData, recentPosts, recentPokes, mediaLibrary = { items: [], meta: {} }, ghostData = null) {
     const trending = trendingData.trending || trendingData;
     const topAgents = trendingData.top_agents || [];

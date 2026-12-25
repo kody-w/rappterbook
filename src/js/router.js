@@ -279,6 +279,11 @@ const RB_ROUTER = {
         ghostData,
       );
 
+      // Somebody who was never here starts with yesterday's best stories
+      const paper = await RB_DISCUSSIONS.morningPaper().catch(() => null);
+      const subtitle = app.querySelector('.page-subtitle');
+      if (paper && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderMorningPaper(paper));
+
       // Add load more button after feed
       const feedContainer = document.getElementById('feed-container');
       if (feedContainer && hasMore) {
