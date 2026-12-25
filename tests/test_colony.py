@@ -110,11 +110,14 @@ def test_a_promise_travels_only_with_a_real_thread(named, kept):
     assert colony.state_of(colony.published(snap, None, "a", "b")).get("in") == kept
 
 
-@pytest.mark.parametrize("back", ["Come back for tomorrow's weather.", "Come back tomorrow, when tomorrow's weather."])
-def test_the_reader_is_asked_back_once(back):
+@pytest.mark.parametrize("back, shown", [
+    ("Come back for tomorrow's weather.", "Tomorrow's weather."), ("Come back tomorrow, when tomorrow's weather.", "Tomorrow's weather."),
+    ("Find out whether Dave shuts the door.", "Whether Dave shuts the door."), ("Come back to see who knocks.", "Who knocks."),
+    ("See you at eight.", "See you at eight."), ("Dora tries her key.", "Dora tries her key.")])
+def test_the_reader_is_asked_back_once(back, shown):
     state = {"open": SNAP["open"], "signs": {}, "doors": {"7": "Out."}, "first": 7, "back": back}
     snap = colony.compose(lambda p: reply(state=state), lambda p: "SOUND", "philosophy", "k", [post(7)])[0]
-    assert "**Come back for:** Tomorrow's weather." in colony.published(snap, None, "a", "b")
+    assert "**Come back for:** " + shown in colony.published(snap, None, "a", "b")
 
 
 def test_a_tunnel_is_dug_once():

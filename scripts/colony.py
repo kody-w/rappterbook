@@ -143,7 +143,7 @@ def compose(llm, review, channel: str, keeper: str, threads: list, last: dict = 
             title, body, state = m[1].strip(), m[2].strip(), json.loads(m[3])
             opened = [q for q in state["open"] if int(q["from"]) in known and q["question"].strip()][:4]
             snap = dict(title=title, body=body, open=opened, signs={str(k): v for k, v in state.get("signs", {}).items()}, first=int(state["first"]),
-                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=re.sub(r"^come back(?: tomorrow)?,?(?: (?:for|to|when))?\s+", "", str(state["back"]).strip(), flags=re.I))
+                        doors={str(int(k)): str(v) for k, v in state["doors"].items()}, back=re.sub(r"^(?:come back(?: tomorrow)?,?(?: (?:for|to|when))?\s+)?(?:(?:find out|see)\s+(?=(?:whether|if|what|who|how|why|where)\b))?", "", str(state["back"]).strip(), flags=re.I))
             # Without a thread it can happen in, it is only a sentence: nobody will be sent to keep it.
             snap["back_in"] = next((d["number"] for d in threads if str(d["number"]) == str(state.get("back_in", "")).strip("# ")), None)
             snap["back"] = snap["back"][:1].upper() + snap["back"][1:]
