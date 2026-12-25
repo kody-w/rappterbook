@@ -21,10 +21,12 @@ permissions:
 
 jobs:
   turn:
-    # Only what this repository's owner account posted: outside text never reaches this job.
+    # Only what this repository's owner account posted: outside text never reaches this job. Members talking in a gathering
+    # (scripts/gathering.py) answer each other, so their comments wake nobody.
     if: >-
       (github.event_name != 'discussion' && github.event_name != 'discussion_comment')
       || (github.event.sender.login == github.repository_owner
+          && !contains(github.event.comment.body || github.event.discussion.body, '<!-- gathering -->')
           && (github.event_name == 'discussion' || contains(github.event.comment.body, '</details>')))
     runs-on: ubuntu-latest
     timeout-minutes: 40
