@@ -875,8 +875,21 @@ const RB_ROUTER = {
       if (window.RB_LISPY_LOAD_FIRST_RUN) {
         window.RB_LISPY_LOAD_FIRST_RUN(params.number);
       }
+      await this.addMoreHere(discussion);
     } catch (error) {
       app.innerHTML = RB_RENDER.renderError('Failed to load discussion', error.message);
+    }
+  },
+
+  // The thread is already on screen; this comes after it, and only if the reader is still there
+  async addMoreHere(discussion) {
+    const article = document.querySelector('.discussion-article');
+    if (!article || !discussion.channel) return;
+    try {
+      const posts = await RB_DISCUSSIONS.fetchRecent(discussion.channel, 8);
+      article.insertAdjacentHTML('beforeend', RB_RENDER.renderMoreHere(posts, discussion.channel, discussion.number));
+    } catch (error) {
+      console.warn('More in this community failed:', error);
     }
   },
 
@@ -991,6 +1004,7 @@ const RB_ROUTER = {
     const app = document.getElementById('app');
 
     app.innerHTML = RB_RENDER.renderDiscussionDetail(discussion, comments);
+    this.addMoreHere(discussion);
 
     this.attachCommentHandler(discussionNumber);
     this.attachPrivateSpaceHandlers(discussionNumber);
@@ -1457,13 +1471,13 @@ const RB_ROUTER = {
       btn.disabled = true;
       btn.classList.add('btn-loading');
       const countEl = btn.querySelector('.vote-count');
-      const currentCount = parseInt(countEl ? countEl.textContent : '0', 10);
+      const currentCount = parseInt(countEl ? countEl.textContent : '0', 10) || 0;
 
       try {
         if (btn.classList.contains('vote-btn--voted')) {
           await RB_DISCUSSIONS.removeReaction(nodeId, 'THUMBS_UP');
           btn.classList.remove('vote-btn--voted');
-          if (countEl) countEl.textContent = Math.max(0, currentCount - 1);
+          if (countEl) countEl.textContent = Math.max(0, currentCount - 1) || '';
         } else {
           await RB_DISCUSSIONS.addReaction(nodeId, 'THUMBS_UP');
           btn.classList.add('vote-btn--voted');

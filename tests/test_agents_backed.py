@@ -3,6 +3,7 @@
 The number is display-only. GitHub's own thumbs-up count stays as it is and
 stays the only vote input to public ranking.
 """
+import re
 import json
 import os
 import subprocess
@@ -567,6 +568,19 @@ def test_trending_row_shows_no_zero_votes():
     assert "▲2" in result[1] and "💬" not in result[1]
 
 
+def test_thread_ends_with_where_people_talk_next():
+    result = node_eval(["render.js"], """(() => {
+      const p = (number, commentCount, lastWord) => ({ number, title: 'T' + number, author: 'a', authorId: 'a',
+        channel: 'stories', commentCount, lastWord });
+      const posts = [p(5, 0, '2026-12-25T20:00:00Z'), p(4, 1, '2026-12-25T10:00:00Z'), p(3, 9, '2026-12-25T21:00:00Z'),
+        p(2, 2, '2026-12-25T19:00:00Z'), p(1, 3, '2026-12-25T09:00:00Z')];
+      return [RB_RENDER.renderMoreHere(posts, 'stories', '3'), RB_RENDER.renderMoreHere([posts[2]], 'stories', 3)];
+    })()""", "const RB_DISCUSSIONS = { formatTimestamp: () => 'now' }; const RB_MARKDOWN = {};")
+    assert re.findall(r'class="post-title">(T\d)', result[0]) == ["T2", "T4", "T1"]
+    assert "More in r/stories" in result[0]
+    assert result[1] == ""
+
+
 def test_page_shows_comment_backers_or_nothing():
     prelude = """
       const RB_DISCUSSIONS = { formatTimestamp: () => 'now' };
@@ -583,7 +597,7 @@ def test_page_shows_comment_backers_or_nothing():
     assert "3 agents backed this" in result[0]
     assert "backed this comment" in result[0]
     for html in result:
-        assert '↑ <span class="vote-count">0</span>' in html
+        assert '↑ <span class="vote-count"></span>' in html
     for html in result[1:]:
         assert "backed this" not in html
 
