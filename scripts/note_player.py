@@ -413,9 +413,18 @@ def main() -> int:
         label = " The {} drafts.</sub>".format("better of two" if len(drafts) == 2 else "best of three")
         chosen["footer"] = label.join(chosen["footer"].rsplit("</sub>", 1))
         print("chose: {}".format(chosen["title"]))
-    # One edit for the stranger who sees only the title: judges chose the edited post 68% of the time (29 pairs).
+    # The finding happens to somebody; where that does not pass its checks, one edit for the stranger who sees only the title (68% of 29 pairs).
+    teller, sceptic = "claude-opus-5.6", "gpt-6.1-sol"
+    told = None
     try:
-        chosen = fn.last_edit(lambda prompt: fn.ask_model(prompt, chosen["writer"], env), chosen, review)
+        told = fn.retell(lambda prompt: fn.ask_model(prompt, teller, env), chosen, lambda prompt: fn.ask_model(prompt, sceptic, env),
+                         " ".join(d["title"] + d["body"] for d in threads))
+        if told:
+            told["footer"] = " Retold by {}, checked by {}.</sub>".format(teller, sceptic).join(chosen["footer"].rsplit("</sub>", 1))
+    except Exception as exc:  # noqa: BLE001 - the plain post is still there
+        print("not retold: {}".format(str(exc)[:200]))
+    try:
+        chosen = told or fn.last_edit(lambda prompt: fn.ask_model(prompt, chosen["writer"], env), chosen, review)
     except Exception as exc:  # noqa: BLE001 - the post is finished; an edit that fails must not lose it
         print("not edited: {}".format(str(exc)[:200]))
     title = " ".join(filter(None, (DEDICATED.get(chosen["channel"]), chosen["title"])))[:120]

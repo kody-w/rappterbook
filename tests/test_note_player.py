@@ -213,6 +213,14 @@ def test_a_third_draft_can_win(quiet, monkeypatch):
     assert opened[0][1] == "On " + wrote[-1][0] and "The best of three drafts." in opened[0][2]
 
 
+def test_a_retold_post_says_who_told_it(quiet, monkeypatch):
+    opened, _ = quiet
+    monkeypatch.setattr(fn, "ask_model", lambda *a: "A")
+    monkeypatch.setattr(fn, "retell", lambda llm, post, *a: dict(post, title="Esme bets her room", body="She lost."))
+    assert np.main() == 0
+    assert opened[0][1] == "Esme bets her room" and "Retold by claude-opus-5.6, checked by gpt-6.1-sol.</sub>" in opened[0][2]
+
+
 def test_an_open_question_is_answered_in_its_own_thread(table, monkeypatch):
     posted, seen = table
     three = [said("zion-coder-0%d" % i, proof=True) for i in (3, 1, 4)]
