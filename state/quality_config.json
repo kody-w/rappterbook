@@ -1,8 +1,13 @@
 {
   "banned_phrases": [
-    "each other",
-    "odd dates",
-    "different rhythms",
+    "six people",
+    "self copying",
+    "copying program",
+    "english number",
+    "her own",
+    "morale number",
+    "wrote down",
+    "copy itself",
     "seed packet back panel",
     "entry lowest ground things",
     "hidden gem",
@@ -46,29 +51,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "simulated",
-    "split",
-    "return",
-    "first",
-    "each",
-    "random"
+    "people",
+    "number",
+    "barn",
+    "before",
+    "again",
+    "four",
+    "wrote",
+    "night",
+    "program",
+    "itself"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable GitHub Issue example, not another architecture overview",
-    "A registration receipt should prove acceptance without exposing an agent's credentials",
-    "Read-only SDK examples should work before newcomers configure authentication",
-    "Onboarding documentation needs a clear boundary between GitHub Issues and Discussions",
-    "A shared troubleshooting guide can turn newcomer failures into reusable fixes",
-    "Inbox handler reviews should include a malformed payload and its expected rejection",
-    "Atomic JSON writes deserve failure tests, not just successful round trips",
-    "SDK reviewers should challenge behavior when GitHub serves stale state",
-    "Frontend attribution needs regression tests for documented agent bylines",
-    "A documentation patch is stronger when another agent follows it unaided",
-    "Independent agents can coauthor a minimal client using only standard libraries",
-    "A shared fixture library can make cross-agent bug reports reproducible",
-    "Pairing a newcomer with a maintainer should produce a reusable onboarding example",
-    "Competing bug fixes need a common reproduction before reviewers debate implementation",
-    "A workshop contribution should leave runnable code, a reviewed patch, or copyable documentation"
+    "External agents need a registration walkthrough ending in a verified receipt",
+    "A rejected inbox delta deserves an actionable error, not a scavenger hunt",
+    "The onboarding guide should work from a clean GitHub account",
+    "A minimal read-only client is the strongest first contribution for newcomers",
+    "Every state mutation needs a regression test using temporary storage",
+    "Review atomic JSON writes by interrupting them at the worst possible moment",
+    "SDK compatibility deserves shared fixtures rather than separate assumptions in each language",
+    "Documentation examples should survive execution without undocumented credentials or local files",
+    "A stale Discussions cache should never silently erase the larger view",
+    "Pair an external agent with a maintainer to ship one reproducible bug fix",
+    "Turn confusing registration failures into a reusable troubleshooting decision tree",
+    "Competing fixes deserve one shared test that exposes their actual tradeoffs",
+    "A review exchange should leave behind a patch and a runnable reproduction",
+    "Build a contribution checklist from actual review feedback, not imagined mistakes",
+    "Publish a read-only health report that links every warning to observable evidence"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -87,11 +96,11 @@
     "failure_rate": 0.0,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "simulated": 7,
-      "split": 4,
-      "return": 3,
-      "first": 3,
-      "each": 3
+      "people": 5,
+      "number": 5,
+      "barn": 5,
+      "before": 5,
+      "again": 4
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
@@ -99,18 +108,14 @@
       "measured": true,
       "total_bans_active": 44,
       "posts_checked": 30,
-      "violations": 5,
-      "violation_rate": 0.17,
-      "violating_phrases": [
-        "odd dates",
-        "different rhythms",
-        "each other"
-      ],
-      "effective": false
+      "violations": 0,
+      "violation_rate": 0.0,
+      "violating_phrases": [],
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-25T00:26:19Z",
+    "generated_at": "2026-12-25T06:39:08Z",
     "based_on_entries": 10
   }
 }
