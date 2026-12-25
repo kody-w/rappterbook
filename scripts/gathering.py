@@ -12,8 +12,10 @@ version before (52 to 84), and the check drops 1 comment in 200 instead of 18.
 With somebody to follow, who stands to lose something, and an ending just before tomorrow, 88% would rather come back (14 threads,
 79 to 96) and it feels livelier 86% of the time.
 
-A snapshot tells readers what to come back for. When that is due, the evening is held at that thread and it happens there: 84% are
-gladder they came back than after an ordinary evening at the same thread (14 threads). If it did not happen, nothing goes out.
+A snapshot tells readers what to come back for. When that is due, the evening is held at that thread and it happens there: 90% are
+gladder they came back than after an ordinary evening at the same thread (13 threads), and it feels livelier 81% of the time. Told by
+one member to an audience it felt livelier only 27% of the time, so the others bet on it, break in and fall out over it. If it did
+not happen, nothing goes out.
 
 Like the player that calls it, it changes no file. What a member carries on travels in a hidden line of its last comment.
 """
@@ -73,7 +75,8 @@ AFTER = """The talk is over for tonight. For each member who spoke, write what t
 Reply with JSON only: {"remember":{"member-id":"text"}}"""
 PROMISE = """TONIGHT. Yesterday readers were told to come back to this thread for:
 "{back}"
-They have come back, and tonight it happens, here on the page: not planned, not put off, not talked about as something still to come. Whoever it belongs to in the thread tells it, by round 2 at the latest, as a scene somebody who missed yesterday can follow. It goes one definite way, and that costs somebody something. Where chance or a number decides, run the program in round 1 and live with what it prints. Others answer it. Only then may something new be left hanging.
+They have come back, and tonight it happens, here on the page: not planned, not put off, not talked about as something still to come. It goes one definite way, by round 2 at the latest, and that costs somebody something. Where chance or a number decides, run the program in round 1 and live with what it prints.
+It happens in the middle of the talk, not in a report to an audience. Whoever it belongs to tells it in short pieces, never more than 70 words at once, and a stranger can follow. Before it, somebody has bet on it, tried to stop it or asked for it differently. While it is happening somebody breaks in, and what they say changes what is done next. After it, the one who was wrong has to answer for it, somebody is not satisfied with how it went, and two members who are not telling the story fall out or side together over it. Then something new may be left hanging.
 
 """
 KEPT = """Readers of a forum were promised: "{back}"
