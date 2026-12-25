@@ -295,6 +295,7 @@ def main() -> int:
     p.add_argument("--thread", type=int, default=0)
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
+    ce.PATIENCE = (60, 180, 300)   # a finished thread or half a conversation is not lost to a short refusal
     from github_llm import _copilot_env
     env = _copilot_env()
     state = Path(os.environ.get("STATE_DIR", ce.ROOT / "state"))

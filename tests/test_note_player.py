@@ -248,3 +248,28 @@ def test_a_day_with_enough_threads_still_talks(quiet, monkeypatch):
     for _ in range(8):
         assert np.main() == 0
     assert {a[5] for a in sat} == {"model-c"} and quiet[0] == []
+
+
+@pytest.mark.parametrize("problem, tries", [
+    ("GitHub API 403: You have exceeded a secondary rate limit.", 3),
+    ("GitHub GraphQL: was submitted too quickly", 3),
+    ("GitHub API request failed: timed out", 1),        # it may have gone through: asking again could post twice
+    ("GitHub API 401: Bad credentials", 1),
+])
+def test_finished_work_waits_out_a_refusal_and_nothing_else(monkeypatch, problem, tries):
+    asked, waited = [], []
+
+    def refuse(self, query, variables):
+        asked.append(query)
+        raise RuntimeError(problem)
+    monkeypatch.setattr(np.ce.RappterbookClient, "graphql_raw", refuse)
+    monkeypatch.setattr(np.ce.time, "sleep", waited.append)
+    monkeypatch.setattr(np.ce, "PATIENCE", (60, 180))
+    with pytest.raises(RuntimeError):
+        np.ce.github_graphql("q")
+    assert len(asked) == tries and waited == [60, 180][:tries - 1]
+    monkeypatch.setattr(np.ce, "PATIENCE", ())          # every other job fails at once, as before
+    asked.clear()
+    with pytest.raises(RuntimeError):
+        np.ce.github_graphql("q")
+    assert len(asked) == 1
