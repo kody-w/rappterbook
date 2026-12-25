@@ -304,7 +304,10 @@ def run(channel: str, name: str, repo: str, owner: str, state: Path, env: dict, 
            and any(marked("result", c, owner) == {"sha": b["sha"], "result": "passed"} for c in d["comments"]["nodes"])]
     won = [(d, b, p) for d, b, p in won if same_change(repo, b["sha"], p, get)]
     for d, b, p in sorted(won, key=lambda t: t[1]["pr"]):
-        said = "it won and would go in" if dry_run else let_in(repo, b["sha"], p["number"], get)
+        try:
+            said = "it won and would go in" if dry_run else let_in(repo, b["sha"], p["number"], get)
+        except Exception as exc:  # noqa: BLE001 - a winner that cannot go in yet must not stop the next vote
+            said = "waiting: " + str(exc)[:200]
         print("{}#{}: {}".format(repo, p["number"], said))
         if said == "in":
             keeper = (fn.COLONIES.get(channel) or {}).get("keeper") or "zion-archivist-01"

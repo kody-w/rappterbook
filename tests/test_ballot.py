@@ -119,6 +119,16 @@ def test_a_majority_cannot_pass_red_tests(forum):
     assert not [x for x in forum["on_pr"] if x[0] == "PUT"]
 
 
+def test_a_winner_that_cannot_go_in_yet_does_not_stop_the_next_vote(forum, monkeypatch):
+    forum["step"]()
+    forum["step"]()
+
+    def missing(*a):
+        raise RuntimeError("404: no approve-voted.yml there yet")
+    monkeypatch.setattr(ballot, "let_in", missing)
+    assert forum["step"]() == "r/marsbarn: nothing to vote on"
+
+
 def barn(**now):
     """A project that answers like GitHub: rules met only when the tests are green and this exact commit is approved."""
     w = dict(dict(head="v", behind=0, checks="success", approved=None, patch="@@ -1 +1 @@\n old\n+x", state="open", done=[]), **now)
