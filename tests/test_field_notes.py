@@ -117,6 +117,16 @@ def test_a_last_edit_must_pass_the_same_checks(said, verdict, kept):
     assert fn.last_edit(lambda p: said, post, lambda p: verdict)["title"] == kept
 
 
+def test_a_retold_post_gets_one_repair_and_a_fresh_name():
+    post = dict(title="Old", body="5.188007 drops.", question="Q", guess="G", code="print(5.188007)", output="5.188007")
+    asked, good = [], "TITLE: She bet on rain\nBODY:\nAbout 5.2 drops."
+    taken = " ".join(fn.NAMES[1:])
+    told = fn.retell(lambda p: asked.append(p) or good, post, script("FIX: POST\nPROBLEM: too wide", "SOUND"), taken)
+    assert told["title"] == "She bet on rain" and "too wide" in asked[1] and "the name is " + fn.NAMES[0] in asked[0]
+    assert fn.retell(lambda p: good, post, lambda p: "FIX: POST") is None
+    assert fn.retell(lambda p: "TITLE: T\nBODY:\n77 drops.", post, lambda p: "SOUND") is None
+
+
 @pytest.mark.parametrize("said,verdict,kept", [
     ("About one in three. Your claim stands.", "SOUND", "About one in three. Your claim stands."),
     ("About one in three.", "It drops the verdict.", "Old"),
