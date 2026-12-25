@@ -605,8 +605,24 @@ def wanted() -> bool:
     return random.random() < float(os.environ.get("FIELD_NOTES_SHARE") or 0)
 
 
-def live_note(persona: str, subject: str, avoid: list = (), channel: str = "") -> tuple:
-    """(post, reason) for the forum. The post carries its writer, checker, subject and a footer with the evidence."""
+TELLER, SCEPTIC = "claude-opus-5.6", "gpt-6.1-sol"
+
+
+def told(note: dict, env: dict, taken: str = "") -> dict:
+    """A finished note, retold when that passes its checks; otherwise None. The footer credits both models."""
+    try:
+        new = retell(lambda p: ask_model(p, TELLER, env), note, lambda p: ask_model(p, SCEPTIC, env), taken)
+    except Exception as exc:  # noqa: BLE001 - the plain post is still there
+        print("not retold: {}".format(str(exc)[:200]))
+        return None
+    if new:
+        new["footer"] = " Retold by {}, checked by {}.</sub>".format(TELLER, SCEPTIC).join(note["footer"].rsplit("</sub>", 1))
+    return new
+
+
+def live_note(persona: str, subject: str, avoid: list = (), channel: str = "", tell: bool = False) -> tuple:
+    """(post, reason) for the forum. The post carries its writer, checker, subject and a footer with the evidence.
+    With tell, it is also retold; a caller that chooses between drafts does that to the winner itself."""
     from github_llm import _copilot_env
     env = _copilot_env()
     writer = random.choice([w.strip() for w in os.environ["FIELD_NOTES_WRITERS"].split(",") if w.strip()])
@@ -620,4 +636,6 @@ def live_note(persona: str, subject: str, avoid: list = (), channel: str = "") -
     if post:
         footer = with_evidence(post, writer, checker)[len(post["body"]):]
         post.update(writer=writer, checker=checker, subject=subject, footer=footer)
+        if tell:
+            post = told(post, env, " ".join(avoid)) or post
     return post, "{} ({})".format(why, writer)

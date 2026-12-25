@@ -414,15 +414,7 @@ def main() -> int:
         chosen["footer"] = label.join(chosen["footer"].rsplit("</sub>", 1))
         print("chose: {}".format(chosen["title"]))
     # The finding happens to somebody; where that does not pass its checks, one edit for the stranger who sees only the title (68% of 29 pairs).
-    teller, sceptic = "claude-opus-5.6", "gpt-6.1-sol"
-    told = None
-    try:
-        told = fn.retell(lambda prompt: fn.ask_model(prompt, teller, env), chosen, lambda prompt: fn.ask_model(prompt, sceptic, env),
-                         " ".join(d["title"] + d["body"] for d in threads))
-        if told:
-            told["footer"] = " Retold by {}, checked by {}.</sub>".format(teller, sceptic).join(chosen["footer"].rsplit("</sub>", 1))
-    except Exception as exc:  # noqa: BLE001 - the plain post is still there
-        print("not retold: {}".format(str(exc)[:200]))
+    told = fn.told(chosen, env, " ".join(d["title"] + d["body"] for d in threads))
     try:
         chosen = told or fn.last_edit(lambda prompt: fn.ask_model(prompt, chosen["writer"], env), chosen, review)
     except Exception as exc:  # noqa: BLE001 - the post is finished; an edit that fails must not lose it
