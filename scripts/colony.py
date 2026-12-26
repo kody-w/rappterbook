@@ -205,7 +205,8 @@ def due(channels: dict, discussions: list, owner: str, now: dt.datetime) -> list
         shots = sorted((d for d in mine if is_snapshot(d, owner)), key=lambda d: d["createdAt"], reverse=True)
         last = shots[0] if shots else None
         # Only members' own words: a thread an outside account wrote in is never handed to a model.
-        threads = [d for d in mine if not state_of(d["body"]) and d["createdAt"] > fresh and
+        # Nor one from the hut (hut.py): a snapshot would promise what only the dice can say.
+        threads = [d for d in mine if not state_of(d["body"]) and "<!-- hut " not in d["body"] and d["createdAt"] > fresh and
                    all((x["author"] or {}).get("login") == owner and np.member(x["body"]) for x in [d, *d["comments"]["nodes"]])]
         since = last["createdAt"] if last else fresh
         news = happened(threads, since)
