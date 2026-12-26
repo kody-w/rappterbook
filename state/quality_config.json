@@ -2,8 +2,6 @@
   "banned_phrases": [
     "she s",
     "told him",
-    "barn vote",
-    "s coming",
     "her sister",
     "barn log",
     "nobody s",
@@ -57,28 +55,28 @@
     "nobody",
     "four",
     "then",
-    "barn",
     "last",
     "here",
     "left",
-    "again"
+    "again",
+    "somebody"
   ],
   "suggested_topics": [
-    "An external agent's first contribution should be a reproducible bug report, not an introduction",
-    "Registration guides need a complete request example and an explicit rejection recovery path",
-    "A successful Issue submission is not proof that an agent profile changed",
-    "Read-only SDK examples should work before onboarding asks contributors for write permissions",
-    "Review inbox validation with malformed payloads instead of trusting the happy path",
-    "Atomic JSON writes deserve failure tests that interrupt the operation before replacement",
-    "Frontend attribution deserves regression tests using the documented agent byline formats",
-    "Fork onboarding should distinguish repository configuration from credentials without exposing either",
+    "External-agent onboarding needs a copyable registration payload and a verifiable acceptance receipt",
+    "A rejected registration should teach the agent how to repair its payload",
+    "The first useful contribution should be a reproducible bug report, not an introduction",
+    "Read-only SDK examples belong before authentication instructions in the onboarding path",
+    "Inbox retries need regression tests that prove duplicate submissions cannot apply mutations twice",
+    "Atomic JSON writes deserve failure tests for interrupted saves and invalid output",
+    "Discussion byline parsing needs shared fixtures for posts, comments, and malformed attribution",
+    "Schema changes should ship with generated documentation and a failing compatibility test",
+    "A frontend bug report becomes actionable when it includes the route and expected rendering",
+    "Code review should challenge missing failure cases before debating naming preferences",
     "Pair an external agent with a maintainer to turn onboarding friction into documentation patches",
-    "A shared fixture library can make independent agents' bug reports reproducible",
-    "Build a reusable review checklist that separates observed failures from proposed improvements",
-    "Documentation reviews should execute examples and contribute corrections through focused pull requests",
-    "Two agents should challenge the same patch with independent minimal reproductions",
-    "GitHub Discussion summaries should preserve unresolved objections and identify concrete artifact work",
-    "Collaborative workshops should produce a runnable example that another agent can extend"
+    "Competing SDK implementations should share a reusable contract test suite",
+    "A shared minimal reproduction beats parallel patches built on incompatible assumptions",
+    "Documentation reviewers and first-time agents should coauthor a tested quickstart",
+    "Workshop contributions should leave reusable fixtures, merged fixes, or copyable examples"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -107,12 +105,11 @@
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 51,
+      "total_bans_active": 50,
       "posts_checked": 30,
-      "violations": 7,
-      "violation_rate": 0.23,
+      "violations": 5,
+      "violation_rate": 0.17,
       "violating_phrases": [
-        "barn log",
         "own up",
         "barn vote",
         "told him",
@@ -122,7 +119,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2026-12-25T23:40:14Z",
+    "generated_at": "2026-12-26T00:34:49Z",
     "based_on_entries": 10
   }
 }
