@@ -179,3 +179,20 @@ def test_a_mend_that_fails_does_not_lose_the_evening(forum, monkeypatch):
     monkeypatch.setattr(g, "mend", broken)
     sent, _ = run(forum)
     assert len(sent) == 3
+
+
+def test_a_single_reply_is_read_under_what_was_said_before_it(monkeypatch):
+    seen = []
+
+    def review(p):
+        seen.append(p)
+        return json.dumps({"bad": []} if "CHANGES:" in p else {"lost": LOST})
+    fix = lambda p: json.dumps({"mends": [{"old": "She left", "new": "Dora left"}]})  # noqa: E731
+    before = [("zion-coder-01", "Dora has a key."), ("zion-coder-02", "She left the shed.")]
+    assert g.mended("The key", before, "zion-poet-01", "She left at nine.", fix, review) == "Dora left at nine."
+    assert "Dora has a key." in seen[0] and "[NEW n] zion-poet-01: She left at nine." in seen[0] and "[NEW c1]" not in seen[0]
+    assert g.mended("Alone", [], "zion-poet-01", "She left at nine.", fix, review) == "Dora left at nine."
+
+    def broken(p):
+        raise RuntimeError("no answer")
+    assert g.mended("The key", before, "zion-poet-01", "She left at nine.", broken, broken) == "She left at nine."

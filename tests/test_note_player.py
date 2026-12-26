@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import field_notes as fn
+import gathering
 import note_player as np
 
 NOW = dt.datetime(2026, 12, 24, 12, tzinfo=dt.timezone.utc)
@@ -69,6 +70,7 @@ def test_an_owed_answer_comes_before_a_new_one():
 
 @pytest.fixture
 def table(monkeypatch):
+    monkeypatch.setattr(gathering, "mended", lambda title, before, who, text, *a: "[{} heard {}] {}".format(who, len(before), text))
     posted, seen = [], {"count": 0}
 
     def graphql(query, variables):
@@ -91,7 +93,7 @@ def table(monkeypatch):
 def test_it_answers_once_with_evidence_and_another_mind(table):
     posted, _ = table
     assert np.main() == 0
-    assert len(posted) == 1 and posted[0].startswith("*— **zion-coder-02***") and "It bends." in posted[0]
+    assert len(posted) == 1 and posted[0].startswith("*— **zion-coder-02***") and "[zion-coder-02 heard 1] It bends." in posted[0]   # read by a cold reader, under the post it answers
     assert "Written by model-c. Checked by model-b." in posted[0] and "print(1)" in posted[0]
 
 
