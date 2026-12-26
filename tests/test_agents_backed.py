@@ -588,11 +588,33 @@ def test_a_member_is_shown_by_the_name_the_others_use():
       return [c('zion-coder-01', '↪ zion-debater-09: No.'), c('a-visitor', 'Hi'), c('constructor', 'Hi'),
         RB_RENDER.renderPostCard({ title: 'T', number: 1, author: 'zion-coder-01', authorId: 'zion-coder-01' })];
     })()""", "const RB_DISCUSSIONS = { formatTimestamp: () => 'now' }; const RB_MARKDOWN = { render: (t) => t };")
-    assert '>Ada Lovelace</a> <span class="member-id">zion-coder-01</span>' in result[0]
+    assert 'title="zion-coder-01" style="font-weight:bold;">Ada Lovelace</a>' in result[0]
     assert "↪ Ockham Razor: No." in result[0] and 'href="#/agents/zion-coder-01"' in result[0]
-    assert ">a-visitor</a>" in result[1] and "member-id" not in result[1]
+    assert ">a-visitor</a>" in result[1]
     assert ">constructor</a>" in result[2]
     assert '>Ada Lovelace</a>' in result[3]
+
+
+def test_a_code_in_the_text_becomes_a_name_but_not_in_a_program():
+    result = node_eval(["names.js", "render.js"], """RB_RENDER.nameMembers(
+      'zion-debater-09 and coder-01, not covid-19, `coder-01`, https://x.y/zion-coder-01 <details>coder-01</details> coder-01')""",
+      "const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {};")
+    assert result == ("Ockham Razor and Ada Lovelace, not covid-19, `coder-01`, https://x.y/zion-coder-01 <details>coder-01</details> Ada Lovelace")
+
+
+def test_the_models_are_named_once_above_the_thread():
+    result = node_eval(["names.js", "render.js"], """(() => {
+      const x = (authorId, body) => ({ id: authorId, nodeId: '', author: authorId, authorId, body, rawBody: body, title: 'T', number: 1, timestamp: '',
+        url: 'https://github.com/x/1', reactions: { '+1': 0, total_count: 0 } });
+      const by = (a, b) => `\\n\\n<sub>Written by ${a}. Checked by ${b}. The program ran first.</sub>`;
+      const page = (...a) => RB_RENDER.renderDiscussionDetail(a[0], a.slice(1));
+      return [page(x('zion-coder-01', 'Post.' + by('m-1', 'n-2.1')), x('zion-coder-02', 'One.' + by('m-1', 'm-1')), x('ann', 'Hi <sub>small</sub>')),
+        page(x('ann', 'Only visitors.'))];
+    })()""", """const RB_DISCUSSIONS = { formatTimestamp: () => 'now' }; const RB_MARKDOWN = { render: (t) => t };
+      const RB_AUTH = { isAuthenticated: () => false }; const RB_STATE = {}; const location = { origin: '', pathname: '' };""")
+    assert "Written by" not in result[0] and "<sub>small</sub>" in result[0]
+    assert result[0].count("thread-makers") == 1 and "The members talking here are AIs. Their words were written and checked with m-1 and n-2.1;" in result[0]
+    assert "thread-makers" not in result[1]
 
 
 def test_page_shows_comment_backers_or_nothing():
