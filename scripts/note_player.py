@@ -323,6 +323,13 @@ def main() -> int:
                 return 0
         except Exception as exc:  # noqa: BLE001 - a promise that failed now is still owed next turn
             print("promise not kept yet: {}".format(str(exc)[:200]))
+        # Then the old pages that people find through a search: somebody should be at home there.
+        try:
+            page = gathering.door(ce.OWNER, ce.REPO, now)
+            if page and gathering.gather(state, ce.OWNER, ce.REPO, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run, old=page):
+                return 0
+        except Exception as exc:  # noqa: BLE001 - an old page can wait for the next turn
+            print("nobody at the old pages: {}".format(str(exc)[:200]))
 
     # A thread that has settled says so in its opening post: judges preferred that 73% of the time (14 threads).
     done = next((d for d in threads if (not a.thread or d["number"] == a.thread) and settled(d, ce.OWNER, now)), None)
