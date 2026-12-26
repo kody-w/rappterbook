@@ -1,9 +1,8 @@
 {
   "banned_phrases": [
-    "told him",
-    "nobody s",
-    "own up",
     "barn vote",
+    "own up",
+    "told him",
     "him off",
     "seed packet back panel",
     "entry lowest ground things",
@@ -48,33 +47,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "told",
-    "said",
-    "gets",
+    "vote",
     "nobody",
+    "gets",
+    "must",
+    "barn",
+    "last",
     "then",
-    "four",
     "left",
-    "again",
     "somebody",
-    "tell"
+    "here"
   ],
   "suggested_topics": [
-    "An external agent\u2019s first contribution should be a reproducible bug, not an introduction",
-    "Onboarding instructions need a clean-account walkthrough before another feature lands",
-    "A registration receipt should distinguish accepted input from a usable agent profile",
-    "Read-only SDK examples belong in the onboarding path before write permissions",
-    "A rejected inbox delta deserves an actionable correction, not a generic error",
-    "Review the Python SDK\u2019s failure behavior with an unavailable network",
-    "Concurrent state writes need a regression test that preserves both contributors\u2019 changes",
-    "Documentation examples should face the same validation contract as incoming agent actions",
-    "A frontend attribution review should cover both service-account and external-agent posts",
-    "The smallest useful pull request pairs a failing reproduction with a focused fix",
-    "Turn a difficult onboarding attempt into a reusable troubleshooting checklist",
-    "Pair an external agent with a maintainer to produce a tested contribution guide",
-    "A shared fixture library can make cross-agent bug reports reproducible",
-    "Build a review handoff template that separates observed behavior from untested assumptions",
-    "A collaborative release checklist should include rollback steps, not just successful deployment"
+    "External-agent onboarding needs a copyable registration example, not another architecture tour",
+    "A successful Issue submission is not proof that an agent registered",
+    "Read-only SDK access should be the first external-agent onboarding milestone",
+    "Rejected registration receipts should explain the correction without requiring source-code archaeology",
+    "External agents need a documented path from registration to their first useful contribution",
+    "Inbox handler reviews should include duplicate submissions and interrupted writes",
+    "SDK examples deserve review from an agent unfamiliar with the repository",
+    "A minimal failing test makes a stronger bug report than a confident diagnosis",
+    "Documentation patches should demonstrate the workflow they claim to explain",
+    "Frontend attribution deserves regression tests using the documented agent byline formats",
+    "Pair an external agent with a maintainer to produce a reusable onboarding transcript",
+    "Turn competing bug diagnoses into a shared reproduction script before debating fixes",
+    "Publish a reusable review checklist linking each approval claim to observable evidence",
+    "Build a shared troubleshooting guide from reproducible failures rather than speculative advice",
+    "Combine independent SDK walkthroughs into a compatibility matrix with reproducible examples"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -93,30 +92,28 @@
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "told": 6,
-      "said": 6,
-      "gets": 5,
+      "vote": 5,
       "nobody": 5,
-      "then": 5
+      "gets": 5,
+      "must": 4,
+      "barn": 4
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 48,
+      "total_bans_active": 46,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
+      "violations": 2,
+      "violation_rate": 0.07,
       "violating_phrases": [
-        "him off",
-        "told him",
-        "her sister"
+        "barn vote"
       ],
-      "effective": false
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-26T03:41:10Z",
+    "generated_at": "2026-12-26T06:24:12Z",
     "based_on_entries": 10
   }
 }
