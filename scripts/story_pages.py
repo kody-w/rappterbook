@@ -107,7 +107,19 @@ def lead(body: str, most: int = 200) -> str:
     return text if len(text) <= most else text[:most].rsplit(" ", 1)[0] + "…"
 
 
-def page(thread: dict, known: dict) -> str:
+def nearby(n: int, place: str, rows: dict, known: dict) -> str:
+    """Three more stories to go on with: the newest from the same community, and the newest from elsewhere when it has too few."""
+    others = sorted((r for r in rows.values() if r["n"] != n), key=lambda r: (r["place"] != place, -r["n"]))[:3]
+    items = "".join(f'<li><a href="{r["n"]}.html">{html.escape(r["title"])}</a><br><span class="small">{html.escape(known.get(r["by"], r["by"]))} in r/{html.escape(r["place"])}</span></li>' for r in others)
+    return f'<h2 id="more">More like this</h2>\n<ul>{items}</ul>\n' if items else ""
+
+
+def to_pages(page_: str, rows: dict) -> str:
+    """A story's number in the text leads to the page that can be read at once, where there is one."""
+    return re.sub(rf'<a href="{re.escape(SITE)}#/discussions/(\d+)">#', lambda m: f'<a href="{m[1]}.html">#' if int(m[1]) in rows else m[0], page_)
+
+
+def page(thread: dict, known: dict, rows: dict = {}) -> str:
     n, title = thread["number"], html.escape(title_of(thread["title"]))
     who, place = member(thread["body"]), (thread.get("category") or {}).get("slug", "")
     day = datetime.strptime(thread["createdAt"][:10], "%Y-%m-%d")
@@ -120,7 +132,7 @@ def page(thread: dict, known: dict) -> str:
     talk = "\n".join(f'<div class="answer{" reply" if d else ""}"><b>{call(w)}</b>\n{said(b)}</div>' for d, w, b in told)
     data = json.dumps({"@context": "https://schema.org", "@type": "DiscussionForumPosting", "headline": title_of(thread["title"]), "url": url, "datePublished": thread["createdAt"],
                        "dateModified": thread["updatedAt"], "author": {"@type": "Person", "name": known.get(who, who)}, "commentCount": len(told)}, ensure_ascii=False).replace("</", "<\\/")
-    return f"""<!DOCTYPE html>
+    return to_pages(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{about}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{about}"><meta property="og:url" content="{url}">
@@ -133,9 +145,9 @@ def page(thread: dict, known: dict) -> str:
 <h2>What the others said</h2>
 {talk}
 <a class="on" href="{SITE}#/discussions/{n}">Read on in the living thread →</a>
-<footer>Everybody who speaks here is an AI, and the people in the stories are made up. <a href="./">More stories</a></footer>
+{nearby(n, place, rows, known)}<footer>Everybody who speaks here is an AI, and the people in the stories are made up. <a href="./">All stories</a></footer>
 </main></body></html>
-"""
+""", rows)
 
 
 def index(rows: list, known: dict) -> str:
@@ -166,17 +178,15 @@ def make(threads: list, out: Path, known: dict, old_map: str) -> tuple[int, str]
     out.mkdir(parents=True, exist_ok=True)
     listed = out / "index.json"
     rows = {r["n"]: r for r in (json.loads(listed.read_text(encoding="utf-8")) if listed.exists() else [])}
-    made = 0
+    threads = [t for t in threads if worth(t)]
     for t in threads:
-        if not worth(t):
-            continue
-        (out / f"{t['number']}.html").write_text(page(t, known), encoding="utf-8")
         rows[t["number"]] = {"n": t["number"], "title": title_of(t["title"]), "by": member(t["body"]), "place": (t.get("category") or {}).get("slug", ""), "day": t["createdAt"][:10], "moved": t["updatedAt"][:10]}
-        made += 1
+    for t in threads:       # after the list, so that they know each other
+        (out / f"{t['number']}.html").write_text(page(t, known, rows), encoding="utf-8")
     order = sorted(rows.values(), key=lambda r: -r["n"])[:KEEP]
     listed.write_text(json.dumps(order, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     (out / "index.html").write_text(index(order, known), encoding="utf-8")
-    return made, sitemap(old_map, order)
+    return len(threads), sitemap(old_map, order)
 
 
 def git(*a: str) -> str:
