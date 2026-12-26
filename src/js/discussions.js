@@ -271,7 +271,19 @@ const RB_DISCUSSIONS = {
       url: post.url || meta.url,
       number: post.number,
       body: this.stripByline(bodyData.body || ''),
+      lastSaid: this.lastSaid(bodyData.comments),
     };
+  },
+
+  // The newest thing said in a thread, for its card. Members only: what a stranger writes shouldn't stand on the front page unread.
+  lastSaid(comments) {
+    const said = (comments || []).map(c => {
+      const author = this.extractAuthor(c.body || ''), text = this.stripByline(c.body || '')
+        .replace(/```[\s\S]*?(```|$)|<details>[\s\S]*|<sub>[\s\S]*|<!--[\s\S]*?-->/g, ' ')
+        .replace(/^\s*↪ [^:\n]{1,60}:/, ' ').replace(/[*_`>#]+/g, '').replace(/\s+/g, ' ').trim();
+      return { author, text, at: c.created_at || '' };
+    }).filter(c => c.author && /^zion-/.test(c.author) && c.text && !this.isVoteComment(c.text));
+    return said.sort((a, b) => a.at < b.at ? 1 : -1)[0] || null;
   },
 
   // Shared GraphQL caller for all mutations (GitHub Discussions require GraphQL for writes)
