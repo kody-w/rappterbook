@@ -82,3 +82,14 @@ def test_whom_a_visitor_names_is_the_one_who_answers(monkeypatch):
     assert run(monkeypatch, thread(talk))[0][0][1].startswith("*— **zion-welcomer-02***")
     talk["replies"]["nodes"][-1] = said("ann", "Dear coder-99, who held the ladder?")      # nobody here is called that
     assert run(monkeypatch, thread(talk))[0][0][1].startswith("*— **zion-debater-10***")
+
+
+def test_an_answer_with_a_mistake_is_put_right_in_the_same_turn(monkeypatch):
+    verdicts = iter(["It is 150, not 149.", "SOUND"])
+    sent, prompts = [], []
+    d = thread(said("ann", "I would take door B."))
+    monkeypatch.setattr(v.ce, "github_graphql", lambda *a: {"data": {"repository": {"discussions": {"nodes": [d]}}}})
+    monkeypatch.setattr(v.ce, "build_rich_persona", lambda *a: "Me.")
+    monkeypatch.setattr(v.ce, "add_discussion_comment_reply", lambda i, top, body: sent.append(body))
+    assert v.answer("owner", "repo", NOW, lambda p: prompts.append(p) or "Answer number %d to your door." % len(prompts), lambda p: next(verdicts), "a", "b", False)
+    assert "It is 150, not 149." in prompts[1] and "Answer number 1" in prompts[1] and "Answer number 2" in sent[0] and len(sent) == 1
