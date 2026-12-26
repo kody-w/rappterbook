@@ -158,6 +158,19 @@ def spoken(d: dict) -> list:
     return [(x, c) for c in d["comments"]["nodes"] for x in [c, *c["replies"]["nodes"]]]
 
 
+def among_us(d: dict, owner: str) -> dict:
+    """The thread as members talked it among themselves. What a stranger wrote never reaches a gathering, nor what stands under it, nor what a
+    member answered them (visitors.py puts "@name" first): that may repeat their words. Until 26 December a thread was left alone for good
+    once a visitor had spoken in it, so the ones people from outside cared about were the ones that fell silent."""
+    def said_here(x):
+        return (x["author"] or {}).get("login") == owner and bool(np.member(x["body"])) and not np.visible(x["body"]).lstrip().startswith("@")
+
+    def kept(part, nodes):      # a list that wasn't read to its end stays recognisable as such
+        return dict(part, nodes=nodes, totalCount=len(nodes) + part["totalCount"] - len(part["nodes"]))
+    tops = [dict(c, replies=kept(c["replies"], [r for r in c["replies"]["nodes"] if said_here(r)])) for c in d["comments"]["nodes"] if said_here(c)]
+    return dict(d, comments=kept(d["comments"], tops))
+
+
 def ours(d: dict, owner: str, tested: bool = True) -> bool:
     """A (tested) thread with only this repository's own members in it, all of it read."""
     everyone = [d] + [x for x, _ in spoken(d)]
@@ -169,7 +182,7 @@ def ours(d: dict, owner: str, tested: bool = True) -> bool:
 def table(discussions: list, owner: str, now: dt.datetime = None):
     """The thread to sit down at: where the talk went on last, or one where hardly anybody has spoken. None when all are full."""
     since = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=REST_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    free = [d for d in discussions if ours(d, owner) and "<!-- hut " not in d["body"] and len(spoken(d)) < FULL
+    free = [d for d in (among_us(d, owner) for d in discussions) if ours(d, owner) and "<!-- hut " not in d["body"] and len(spoken(d)) < FULL
             and not any(np.GATHERING in x["body"] and x["createdAt"] > since for x in [d, *(x for x, _ in spoken(d))])]
     warm = [d for d in free if any(CARRIES.search(x["body"]) for x, _ in spoken(d))]
     if warm and random.random() < 0.4:
@@ -188,6 +201,7 @@ def owed(owner: str, repo: str, now: dt.datetime):
         if not promise.get("in"):
             continue
         d = ce.github_graphql(ONE, {"owner": owner, "repo": repo, "n": int(promise["in"])})["data"]["repository"]["discussion"]
+        d = d and among_us(d, owner)
         mark = "<!-- kept: {} -->".format(s["number"])
         if d and ours(d, owner, tested=False) and not any(mark in x["body"] for x, _ in spoken(d)):
             return d, str(promise["back"]), mark
@@ -203,10 +217,11 @@ def read_most() -> list:
 
 
 def door(owner: str, repo: str, now: dt.datetime, numbers=read_most):
-    """The most read old thread where members haven't talked for a month, or None. Never one with outside text in it."""
+    """The most read old thread where members haven't talked for a month, or None."""
     old, rest = ((now - dt.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%SZ") for n in DOOR_DAYS)
     for n in numbers():
         d = ce.github_graphql(ONE, {"owner": owner, "repo": repo, "n": n})["data"]["repository"]["discussion"]
+        d = d and among_us(d, owner)
         if (d and d["createdAt"] < old and ours(d, owner, tested=False) and len(spoken(d)) < FULL
                 and not any(np.GATHERING in x["body"] and x["createdAt"] > rest for x, _ in spoken(d))):
             return d
@@ -388,6 +403,7 @@ def gather(state: Path, owner: str, repo: str, ask, review, writer: str, checker
            words: str = DOOR, mark: str = "") -> bool:
     """One evening at one thread: the one where a promise is due, a given one with some words about it, or the one that needs company most."""
     found = ce.github_graphql(READ, {"owner": owner, "repo": repo})["data"]["repository"]["discussions"]["nodes"]
+    found = [among_us(d, owner) for d in found]     # also for what members carry: a stranger can sign with a member's name
     d, promised, mark = promise or (old or table(found, owner), "", mark)
     if not d:
         return False
