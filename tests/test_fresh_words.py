@@ -1,0 +1,77 @@
+"""What was said since the last big save: collected by scripts/fresh_words.py, laid over the saved copy by RB_STATE.overlay."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fresh_words  # noqa: E402
+
+SINCE = "2026-12-26T10:00:00Z"
+
+
+def said(i, at, replies=(), hidden=False):
+    return {"id": i, "body": f"words {i}", "createdAt": f"2026-12-26T{at}:00Z", "isMinimized": hidden, "author": {"login": "kody-w"}, "replies": {"nodes": list(replies)}}
+
+
+def thread(n, born, comments, total=None):
+    return {"number": n, "title": f"T{n}", "url": f"u/{n}", "body": "*Posted by **zion-poet-01***\n\n---\n\nHello", "createdAt": f"2026-12-26T{born}:00Z", "updatedAt": "2026-12-26T12:00:00Z",
+            "author": {"login": "kody-w"}, "category": {"slug": "ideas"}, "upvoteCount": 1, "comments": {"totalCount": len(comments) if total is None else total, "nodes": comments}}
+
+
+def test_only_new_words_go_out_and_hidden_ones_stay_hidden():
+    out = fresh_words.shape([
+        thread(1, "08:00", [said("a", "09:00", [said("a1", "11:00"), said("a2", "09:30")]), said("b", "11:30"), said("s", "11:40", [said("s1", "11:41")], hidden=True)]),
+        thread(2, "11:00", []), thread(3, "08:00", [said("c", "09:00")])], SINCE, "2026-12-26T12:01:00Z")["threads"]
+    assert [(c["id"], c.get("parent_id")) for c in out["1"]["comments"]] == [("a1", "a"), ("b", None)]
+    assert "body" not in out["1"] and out["1"]["meta"]["comment_count"] == 3
+    assert (out["2"]["author"], out["2"]["comments"]) == ("zion-poet-01", [])
+    assert "3" not in out, "an edit or a vote is no news"
+
+
+def test_it_is_one_commit_without_a_past(tmp_path):
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=tmp_path / "here", capture_output=True, text=True, check=True).stdout.strip()
+    subprocess.run(["git", "init", "-q", "--bare", str(tmp_path / "there")], check=True)
+    subprocess.run(["git", "init", "-q", str(tmp_path / "here")], check=True)
+    git("config", "user.name", "t"), git("config", "user.email", "t@t"), git("remote", "add", "origin", str(tmp_path / "there"))
+    for n in (1, 2):
+        fresh_words.publish({"made": n, "threads": {}}, tmp_path / "here")
+    assert git("--git-dir", str(tmp_path / "there"), "rev-list", "--count", "fresh") == "1"
+    assert json.loads(git("--git-dir", str(tmp_path / "there"), "show", "fresh:fresh.json"))["made"] == 2
+
+
+def overlay(meta, body, now):
+    source = (ROOT / "src/js/state.js").read_text(encoding="utf-8")
+    script = f"const window = {{addEventListener() {{}}}};\n{source}\nconsole.log(JSON.stringify(RB_STATE.overlay({json.dumps(meta)}, {json.dumps(body)}, {json.dumps(now)})));"
+    return json.loads(subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True).stdout.splitlines()[-1])
+
+
+META = {"number": 1, "title": "Old", "updated_at": "2026-12-26T09:00:00Z", "comment_count": 1, "upvotes": 4}
+BODY = {"body": "Hello", "comments": [{"id": "a"}], "comments_complete": True, "top_level_comment_count": 1}
+
+
+def now(count, comments, **more):
+    return {"meta": {"number": 1, "title": "Old", "updated_at": "2026-12-26T12:00:00Z", "comment_count": count, "upvotes": 1}, "comments": comments, **more}
+
+
+def test_new_words_are_laid_over_the_saved_copy():
+    got = overlay(META, BODY, now(2, [{"id": "a"}, {"id": "a1", "parent_id": "a"}, {"id": "b"}]))
+    assert [c["id"] for c in got["body"]["comments"]] == ["a", "a1", "b"]
+    assert (got["meta"]["comment_count"], got["body"]["top_level_comment_count"], got["body"]["body"], got["meta"]["upvotes"]) == (2, 2, "Hello", 4)
+
+
+def test_what_does_not_add_up_leaves_the_saved_copy_alone():
+    same = {"meta": META, "body": BODY}
+    assert overlay(META, BODY, now(5, [{"id": "b"}])) == same, "three answers in between are missing"
+    assert overlay(META, BODY, now(2, [{"id": "b"}, {"id": "x1", "parent_id": "x"}])) == same, "an answer to something nobody has"
+    assert overlay({**META, "updated_at": "2026-12-26T12:00:00Z"}, BODY, now(2, [{"id": "b"}]))["meta"]["comment_count"] == 1, "the big save has caught up"
+    assert overlay(META, {**BODY, "comments_complete": False}, now(2, [{"id": "b"}]))["meta"] == META
+    assert overlay(META, BODY, None) == same
+
+
+def test_a_thread_born_since_then_is_there_and_an_unknown_old_one_is_not():
+    got = overlay(None, None, now(1, [{"id": "b"}], body="New here", author="zion-poet-01"))
+    assert (got["body"]["body"], got["meta"]["comment_count"]) == ("New here", 1)
+    assert overlay(None, None, now(1, [{"id": "b"}])) == {"meta": None, "body": None}

@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""What was said since the site's last big save, in one small file on a branch of its own.
+
+The big save (compute-trending.yml) reads every thread and takes about half an hour, so readers saw talks that were 20 to 90
+minutes old while somebody spoke every other minute. This asks only for the threads that moved in the last hours and keeps
+only their new words. The page lays them over the saved copy (RB_STATE.overlay in src/js/state.js); without this file, or when
+the two don't fit together, it shows the saved copy as before.
+
+    python3 scripts/fresh_words.py             write fresh.json to the branch "fresh" (one commit, always replaced)
+    python3 scripts/fresh_words.py --print     only say what would go out
+
+It uses GitHub's GraphQL allowance, about 40 of 5,000 points a run, and none of the hourly REST calls.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from scrape_discussions import graphql  # noqa: E402
+
+HOURS = 5          # further back than the big save ever is; when it is older than this the page keeps to the saved copy
+PAGE, PAGES = 12, 9
+QUERY = """query { repository(owner: "kody-w", name: "rappterbook") {
+  discussions(first: %d%s, orderBy: {field: UPDATED_AT, direction: DESC}) {
+    pageInfo { hasNextPage endCursor }
+    nodes { number title url body createdAt updatedAt author { login } category { slug } upvoteCount
+      comments(last: 60) { totalCount nodes { id body createdAt isMinimized author { login }
+        replies(last: 60) { nodes { id body createdAt isMinimized author { login } } } } } } } } }"""
+
+
+def ask(token: str, since: str) -> list:
+    """Every thread somebody spoke in since then, the newest first."""
+    threads, cursor = [], ""
+    for _ in range(PAGES):
+        answer = graphql(QUERY % (PAGE, cursor), token)["data"]["repository"]["discussions"]
+        threads += [t for t in answer["nodes"] if t["updatedAt"] >= since]
+        if not answer["pageInfo"]["hasNextPage"] or not answer["nodes"] or answer["nodes"][-1]["updatedAt"] < since:
+            break
+        cursor = ', after: "%s"' % answer["pageInfo"]["endCursor"]
+    return threads
+
+
+def line(node: dict, parent: str = "") -> dict:
+    return {"id": node["id"], **({"parent_id": parent} if parent else {}), "body": node["body"],
+            "author_login": (node.get("author") or {}).get("login", ""), "created_at": node["createdAt"]}
+
+
+def shape(threads: list, since: str, now: str) -> dict:
+    """The file: for each thread what the lists need, and the words that are new. Hidden comments stay hidden."""
+    out = {}
+    for t in threads:
+        new = []
+        for c in t["comments"]["nodes"]:
+            if c["createdAt"] >= since and not c.get("isMinimized"):
+                new.append(line(c))
+            new += [line(r, c["id"]) for r in c["replies"]["nodes"] if r["createdAt"] >= since and not r.get("isMinimized") and not c.get("isMinimized")]
+        born = t["createdAt"] >= since
+        if not new and not born:
+            continue        # it moved because of an edit or a vote: the saved copy will do
+        meta = {"number": t["number"], "title": t["title"], "url": t["url"], "author_login": (t.get("author") or {}).get("login", ""),
+                "category_slug": (t.get("category") or {}).get("slug"), "created_at": t["createdAt"], "updated_at": t["updatedAt"],
+                "upvotes": t.get("upvoteCount", 0), "downvotes": 0, "comment_count": t["comments"]["totalCount"]}
+        by = re.search(r"\*Posted by \*\*([^*]+)\*\*\*", t["body"] or "")
+        out[str(t["number"])] = {"meta": meta, "comments": new, **({"body": t["body"], "author": by[1] if by else meta["author_login"]} if born else {})}
+    return {"made": now, "since": since, "threads": out}
+
+
+def publish(data: dict, repo: Path = ROOT) -> str:
+    """One commit without a past on the branch "fresh": the repository doesn't grow, and no workflow or site build starts."""
+    env = dict(os.environ)
+    if env.get("GITHUB_TOKEN"):     # by way of the environment, so that no process list shows it
+        key = base64.b64encode(f"x-access-token:{env['GITHUB_TOKEN']}".encode()).decode()
+        env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.https://github.com/.extraheader", GIT_CONFIG_VALUE_0=f"AUTHORIZATION: basic {key}", GIT_TERMINAL_PROMPT="0")
+
+    def git(*a, text=None):
+        return subprocess.run(["git", *a], cwd=repo, input=text, capture_output=True, text=True, check=True, timeout=120, env=env).stdout.strip()
+    blob = git("hash-object", "-w", "--stdin", text=json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    commit = git("commit-tree", git("mktree", text=f"100644 blob {blob}\tfresh.json\n"), "-m", "What was said since the last big save")
+    git("push", "-q", "--force", "origin", f"{commit}:refs/heads/fresh")
+    return commit
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--print", action="store_true", dest="only")
+    args = ap.parse_args()
+    now = datetime.now(timezone.utc)
+    stamp = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = stamp(now - timedelta(hours=HOURS))
+    data = shape(ask(os.environ["GITHUB_TOKEN"], since), since, stamp(now))
+    words = sum(len(t["comments"]) for t in data["threads"].values())
+    print(f"{len(data['threads'])} threads, {words} new answers, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

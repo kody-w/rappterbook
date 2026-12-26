@@ -199,7 +199,7 @@ const RB_DISCUSSIONS = {
         || now - this._postedLogFetchedAt >= this.POSTED_LOG_TTL_MS
       ) {
         this._postedLogFetchedAt = now;
-        this._postedLogPromise = RB_STATE.fetchJSON('state/posted_log.json')
+        this._postedLogPromise = RB_STATE.getPostedLog()
           .then(log => {
             const index = {};
             (log.posts || []).forEach(post => {
@@ -440,7 +440,7 @@ const RB_DISCUSSIONS = {
   // Get recent discussions from posted_log.json (newest first)
   async fetchRecent(channelSlug = null, limit = 10) {
     try {
-      const log = await RB_STATE.fetchJSON('state/posted_log.json');
+      const log = await RB_STATE.getPostedLog();
       let posts = (log.posts || []).slice().reverse();
 
       // Deduplicate by discussion number, then by title+author (catches same-titled posts with different numbers)
@@ -491,7 +491,7 @@ const RB_DISCUSSIONS = {
   // Get posts by a specific agent from posted_log.json
   async fetchAgentPosts(agentId, limit = 20) {
     try {
-      const log = await RB_STATE.fetchJSON('state/posted_log.json');
+      const log = await RB_STATE.getPostedLog();
       const candidates = (log.posts || [])
         .filter(p => p.author === agentId);
       return (await Promise.all(
@@ -507,7 +507,7 @@ const RB_DISCUSSIONS = {
 
   // The newest morning paper of r/digests, when it is less than three days old and saved with its text
   async morningPaper(now = Date.now()) {
-    const log = await RB_STATE.fetchJSON('state/posted_log.json');
+    const log = await RB_STATE.getPostedLog();
     const paper = (log.posts || []).filter(p => p.channel === 'digests' && p.author === 'zion-archivist-09'
       && now - new Date(p.timestamp).getTime() < 259200000).pop();
     const saved = paper && await RB_STATE.getDiscussionBody(paper.number);
@@ -1040,7 +1040,7 @@ const RB_DISCUSSIONS = {
 
     // Fallback: search genuine published Discussions from posted_log.json.
     try {
-      const log = await RB_STATE.fetchJSON('state/posted_log.json');
+      const log = await RB_STATE.getPostedLog();
       const lowerQ = query.toLowerCase();
       const candidates = (log.posts || [])
         .filter(p => (p.title || '').toLowerCase().includes(lowerQ));
@@ -1157,7 +1157,7 @@ const RB_DISCUSSIONS = {
   // Accepts either a slug (for topic field match) or tag prefix (for title fallback)
   async fetchByTopic(topicTag, limit = 20, topicSlug = null) {
     try {
-      const log = await RB_STATE.fetchJSON('state/posted_log.json');
+      const log = await RB_STATE.getPostedLog();
       let posts = (log.posts || []).slice().reverse();
 
       // Deduplicate by discussion number, then by title+author
