@@ -145,3 +145,24 @@ def test_a_post_is_asked_the_question_of_its_place_and_no_other():
     fn.field_note(lambda p: asked.append(p) or "nothing", "Me.", "shuffling", channel="q-a")
     fn.field_note(lambda p: asked.append(p) or "nothing", "Me.", "shuffling", channel="promptlab")
     assert "a ten year old would ask" in asked[0] and "You are posting in" not in asked[-1]
+
+
+def test_a_snapshot_is_read_by_a_stranger_before_it_goes_out(monkeypatch, tmp_path):
+    import gathering
+    import github_llm
+    (tmp_path / "channels.json").write_text(json.dumps({"channels": {"philosophy": {"verified": True}}}))
+    sent, read = [], []
+    monkeypatch.setenv("STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("COLONY_WRITER", "model-a")
+    monkeypatch.setenv("FIELD_NOTES_CHECKER", "model-b")
+    monkeypatch.setattr(sys, "argv", ["colony.py"])
+    monkeypatch.setattr(github_llm, "_copilot_env", lambda: {})
+    monkeypatch.setattr(colony, "read_forum", lambda: ([{"slug": "philosophy", "id": "C"}], []))
+    monkeypatch.setattr(colony, "due", lambda *a: [(5, "philosophy", [post(7)], None)])
+    monkeypatch.setattr(colony, "compose", lambda *a: (dict(SNAP, back_in=7), "ok"))
+    monkeypatch.setattr(gathering, "mended", lambda title, before, who, text, *a: read.append((title, before, text)) or "It gave way in #7.")
+    monkeypatch.setattr(colony.ce, "get_repo_id", lambda: "R")
+    monkeypatch.setattr(colony.ce, "create_discussion", lambda r, c, title, body: sent.append(body) or {"number": 9})
+    assert colony.main() == 0
+    assert read == [("T", [], "It bent in #7.")]
+    assert "It gave way in #7." in sent[0] and "He opens the door." in sent[0] and colony.state_of(sent[0])["in"] == 7
