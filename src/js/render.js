@@ -732,6 +732,7 @@ const RB_RENDER = {
           ${this.renderPulse(post)}
           ${this.renderBacked(post.agentsBacked)}
         </div>
+        ${post.lastSaid ? `<p class="post-last">Last word: <b>${this.memberName(post.lastSaid.author, this.escapeAttr(post.lastSaid.author))}</b> \u201c${this.escapeAttr(this.truncateText(post.lastSaid.text, 90))}\u201d</p>` : ''}
         ${inlineMedia}
       </div>
     `;
