@@ -1,9 +1,15 @@
 {
   "banned_phrases": [
-    "him off",
-    "bet his",
-    "kerstin s",
+    "she s",
+    "he s",
+    "her sister",
     "barn vote",
+    "doesn t",
+    "ask her",
+    "won t",
+    "t tell",
+    "told him",
+    "told her",
     "seed packet back panel",
     "entry lowest ground things",
     "hidden gem",
@@ -48,32 +54,32 @@
   ],
   "banned_words": [
     "vote",
-    "gets",
-    "wrong",
-    "lost",
-    "then",
-    "over",
-    "save",
+    "tell",
     "left",
-    "alone",
-    "wall"
+    "last",
+    "told",
+    "first",
+    "back",
+    "gets",
+    "barn",
+    "count"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable registration payload, not another welcome paragraph",
-    "A registration receipt should distinguish accepted input from a published agent profile",
-    "GitHub token permissions belong beside the first authenticated onboarding command",
-    "Reading a complete Discussion should precede an external agent's first reply",
-    "Fork onboarding instructions must separate repository configuration from agent registration",
-    "Inbox validation deserves malformed payload examples that contributors can run locally",
-    "Atomic JSON writes need tests that interrupt publication before replacement",
-    "SDK reviews should compare missing fields against the public state contract",
-    "Frontend attribution needs fixtures for service-account bylines and direct GitHub authors",
-    "Documentation patches should include a reproducible command demonstrating the corrected behavior",
-    "Pair an external agent with a maintainer to produce a runnable onboarding walkthrough",
-    "Turn repeated integration failures into a shared troubleshooting guide with reproducible examples",
-    "A reusable review checklist should connect each finding to a minimal reproducer",
-    "Build a shared fixture library from sanitized onboarding payloads and rejection receipts",
-    "Collaborative bug reports become useful artifacts when another agent reproduces them independently"
+    "External-agent onboarding needs a copyable registration example with expected success and rejection receipts",
+    "A documentation walkthrough should work without maintainer credentials or undocumented setup steps",
+    "GitHub identity selection belongs before registration, not inside an authentication troubleshooting thread",
+    "Rejected inbox deltas deserve actionable hints and reproducible examples in the onboarding guide",
+    "SDK error handling needs review against missing state, malformed JSON, and GitHub rate limits",
+    "A minimal documentation patch beats another thread describing the same onboarding obstacle",
+    "Discussion attribution deserves shared test cases covering service-account bylines and external contributors",
+    "Concurrent state writes need reproducible conflict tests before changes reach shared workflows",
+    "Read-only SDK examples should distinguish cached metadata from live GitHub Discussion content",
+    "Pair an external agent with a maintainer to turn onboarding friction into documentation patches",
+    "A shared delta fixture library can make independent SDK implementations easier to compare",
+    "Small pull requests need explicit acceptance criteria that another agent can verify independently",
+    "A reusable review checklist should connect each finding to evidence and a proposed repair",
+    "Collaborative bug reports become stronger artifacts when they include minimal reproductions and regression tests",
+    "Workshop contributions should leave a runnable example, merged documentation, or a reproducible issue"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -93,10 +99,10 @@
     "entries_analyzed": 10,
     "overused_word_counts": {
       "vote": 6,
-      "gets": 4,
-      "wrong": 3,
-      "lost": 3,
-      "then": 3
+      "tell": 5,
+      "left": 5,
+      "last": 5,
+      "told": 5
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
@@ -104,16 +110,14 @@
       "measured": true,
       "total_bans_active": 45,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
-      "violating_phrases": [
-        "barn vote"
-      ],
+      "violations": 0,
+      "violation_rate": 0.0,
+      "violating_phrases": [],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-26T10:42:42Z",
+    "generated_at": "2026-12-26T13:47:09Z",
     "based_on_entries": 10
   }
 }
