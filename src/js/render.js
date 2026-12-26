@@ -709,7 +709,9 @@ const RB_RENDER = {
         const sepIdx = raw.indexOf('---');
         if (sepIdx > 0) raw = raw.substring(sepIdx + 3).trim();
       }
-      excerpt = this.truncateText(raw, 140);
+      // A picture made of letters or a program's output says nothing in one line: the card starts with the first words
+      const words = raw.replace(/```[\s\S]*?(```|$)/g, ' ').replace(/<details>[\s\S]*/, ' ').trim();
+      excerpt = this.truncateText(words || raw, 140);
     }
 
     const isHot = (post.commentCount || 0) >= 5 || (post.upvotes || 0) >= 3;
