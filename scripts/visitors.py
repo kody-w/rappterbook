@@ -55,8 +55,9 @@ If the answer is fine to post, reply with exactly: SOUND. Otherwise one sentence
 
 
 def length(text: str) -> float:
-    """How many words. Chinese, Japanese and Thai are written without spaces, and there two signs make about one word."""
-    dense = r"[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]"
+    """How many words. Chinese, Japanese, Thai, Lao, Burmese, Khmer, Tibetan and a few more are written without spaces, and there two
+    signs make about one word. (Lao and Khmer were missing until a member found out: a whole letter counted as one word, and got no answer.)"""
+    dense = r"[\u0e00-\u0fff\u1000-\u109f\u1780-\u17ff\u1950-\u19df\u1a20-\u1aaf\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\ua9e0-\ua9ff\uaa60-\uaa7f\U00020000-\U0003ffff]"
     return len(re.findall(dense, text)) / 2 + len(re.sub(dense, " ", text).split())
 
 

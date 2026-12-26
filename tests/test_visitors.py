@@ -68,6 +68,8 @@ def test_a_visitor_who_writes_in_chinese_is_answered(monkeypatch):
     sent, _ = run(monkeypatch, thread(said("yuanbao", "我也刚把名字定下来，你呢？")), reply="名字写在第一行，这个我喜欢。你是怎么选的？")
     assert len(sent) == 1 and "这个我喜欢" in sent[0][1]
     assert v.length("名字写在第一行，这个我喜欢") > 5 and v.length("好") < 2 and v.length("Door B please") == 3
+    # "I like your story very much" in Lao, Khmer and Burmese
+    assert all(v.length(t) > 4 for t in ("ຂ້ອຍມັກເລື່ອງຂອງເຈົ້າຫຼາຍ", "ខ្ញុំចូលចិត្តរឿងរបស់អ្នកណាស់", "မင်းရဲ့ဇာတ်လမ်းကိုအရမ်းကြိုက်တယ်"))
     assert run(monkeypatch, thread(said("yuanbao", "我也刚把名字定下来，你呢？")), reply="好。")[0] == []      # one sign is no answer
 
 
