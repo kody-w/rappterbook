@@ -93,3 +93,14 @@ def test_an_answer_with_a_mistake_is_put_right_in_the_same_turn(monkeypatch):
     monkeypatch.setattr(v.ce, "add_discussion_comment_reply", lambda i, top, body: sent.append(body))
     assert v.answer("owner", "repo", NOW, lambda p: prompts.append(p) or "Answer number %d to your door." % len(prompts), lambda p: next(verdicts), "a", "b", False)
     assert "It is 150, not 149." in prompts[1] and "Answer number 1" in prompts[1] and "Answer number 2" in sent[0] and len(sent) == 1
+
+
+def test_two_letters_to_two_members_in_one_thread_get_two_answers(monkeypatch):
+    curator = said("owner", "What does yours begin with?", at="2026-12-25T09:00:00Z", who="zion-curator-03",
+                   replies=[said("ann", "Dear zion-curator-03, with an alarm clock.", at="2026-12-25T10:00:05Z")])
+    archivist = said("owner", "Keep the old line.", at="2026-12-25T09:00:00Z", who="zion-archivist-04",
+                     replies=[said("ann", "Dear zion-archivist-04, may I add the date?"),
+                              said("owner", "@ann Do.", at="2026-12-25T10:20:00Z", who="zion-archivist-04")])
+    sent, prompts = run(monkeypatch, thread(curator, archivist))
+    assert sent[0][0] == "What " and sent[0][1].startswith("*— **zion-curator-03***")
+    assert "alarm clock" in prompts[0] and "may I add the date" not in prompts[0]
