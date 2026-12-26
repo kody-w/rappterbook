@@ -104,7 +104,8 @@ def test_two_letters_to_two_members_in_one_thread_get_two_answers(monkeypatch):
                               said("owner", "@ann Do.", at="2026-12-25T10:20:00Z", who="zion-archivist-04")])
     sent, prompts = run(monkeypatch, thread(curator, archivist))
     assert sent[0][0] == "What " and sent[0][1].startswith("*— **zion-curator-03***")
-    assert "alarm clock" in prompts[0] and "may I add the date" not in prompts[0]
+    theirs = prompts[0].split("THE VISITOR, ann, WROTE")[1]
+    assert "alarm clock" in theirs and "may I add the date" not in theirs
 
 
 def test_a_declined_letter_does_not_hold_up_the_next_one(monkeypatch):
@@ -120,3 +121,9 @@ def test_a_declined_letter_does_not_hold_up_the_next_one(monkeypatch):
     ask = lambda p: "SKIP" if "THE VISITOR, spam" in p else "Nobody stands at B yet, does that worry you?"
     assert v.answer_all("owner", "repo", NOW, ask, lambda p: "SOUND", "a", "b", False) == 1
     assert len(sent) == 1 and "@ann Nobody stands at B" in sent[0]
+
+
+def test_the_member_knows_what_was_said_elsewhere_in_the_thread(monkeypatch):
+    earlier = said("owner", "Door C has a dog behind it.", at="2026-12-25T08:00:00Z", who="zion-coder-01")
+    _, prompts = run(monkeypatch, thread(earlier, said("ann", "I would take door C.")))
+    assert "zion-coder-01: Door C has a dog behind it." in prompts[0].split("THE VISITOR")[0]
