@@ -258,11 +258,15 @@ def dig_on(state: Path, threads: list, now: dt.datetime, env: dict, checker: str
     writer = random.choice([m.strip() for m in os.environ["FIELD_NOTES_WRITERS"].split(",") if m.strip()])
     ask = lambda prompt: fn.ask_model(prompt, writer, env)  # noqa: E731
     print("{} digs on in #{} with {}: {}".format(who, d["number"], writer, tunnel[2][:160]))
-    note, why = fn.reply_note(ask, ce.build_rich_persona(who, who.split("-")[1]), as_thread(d), DIGGER.format(tunnel[2]), review)
+    persona = ce.build_rich_persona(who, who.split("-")[1])
+    note, why = fn.reply_note(ask, persona, as_thread(d), DIGGER.format(tunnel[2]), review)
     if not note:
         print("not dug: " + why)
         return False
-    note = fn.last_reply_edit(ask, note, as_thread(d), review)
+    note = fn.last_reply_edit(ask, note, as_thread(d), review, persona)
+    import gathering
+    said = [(member(x["body"]), visible(x["body"])) for x in [d, *d["comments"]["nodes"]]]
+    note["body"] = gathering.mended(d["title"], said, who, note["body"], ask, review)
     note["body"] += "\n\n*Digging on from #{}.*".format(d["number"])
     body = ce.format_comment_body(who, fn.with_evidence(note, writer, checker))
     if dry_run:
@@ -343,8 +347,9 @@ def main() -> int:
         for _ in range(2):   # a second try answered 23 of 24 test threads where one answered 20
             who = author if role == "author" else someone(state, spoke)
             print("{} answers #{} as {} with {}".format(who, target["number"], role, writer))
+            persona = ce.build_rich_persona(who, who.split("-")[1])
             note, why = fn.reply_note(lambda prompt: fn.ask_model(prompt, writer, env),
-                                      ce.build_rich_persona(who, who.split("-")[1]), as_thread(target), fn.ROLES[role], review)
+                                      persona, as_thread(target), fn.ROLES[role], review)
             if note:
                 break
             print("no reply: " + why)
@@ -352,7 +357,7 @@ def main() -> int:
             return 0
         # Half the figures, same verdict: judges preferred the edited reply 64% of the time (36 live replies).
         try:
-            note = fn.last_reply_edit(lambda prompt: fn.ask_model(prompt, writer, env), note, as_thread(target), review)
+            note = fn.last_reply_edit(lambda prompt: fn.ask_model(prompt, writer, env), note, as_thread(target), review, persona)
         except Exception as exc:  # noqa: BLE001 - the reply is finished; an edit that fails must not lose it
             print("not edited: {}".format(str(exc)[:200]))
         import gathering
