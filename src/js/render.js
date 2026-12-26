@@ -743,14 +743,28 @@ const RB_RENDER = {
     return (typeof RB_NAMES !== 'undefined' && Object.hasOwn(RB_NAMES, id)) ? this.escapeAttr(RB_NAMES[id]) : shown;
   },
 
-  // The id beside the name, inside a thread: some members are talked to by it
-  memberId(id) {
-    return this.memberName(id, '') ? ` <span class="member-id">${id}</span>` : '';
+  // Members are signed, and sometimes spoken to, by a code (zion-coder-01, coder-01). Readers took it for somebody else: say the name.
+  // Programs and what they printed stay as they are.
+  nameMembers(body) {
+    return (body || '').split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`|<details>[\s\S]*?(?:<\/details>|$)|<!--[\s\S]*?-->|https?:\/\/\S+)/)
+      .map((part, i) => i % 2 ? part : part.replace(/(^|[^\w/-])((?:zion-)?([a-z]+-\d{2}))(?![\w-])/g, (all, before, code, id) => before + this.memberName(`zion-${id}`, code))).join('');
   },
 
-  // A longer exchange shows its answers in one row, each starting with "↪ zion-coder-01:"
-  nameAnswered(body) {
-    return (body || '').replace(/^(\s*↪ )(zion-[a-z]+-\d+)(?=:)/, (all, arrow, id) => arrow + this.memberName(id, id));
+  // Which models wrote and checked a text stands under every single one. Under each voice it made a talk look like one machine with
+  // many hats, so the site says it once, above the thread; the texts on GitHub keep their own. Returns [text, models].
+  takeCredit(body) {
+    const models = [];
+    const text = (body || '').replace(/\n*<sub>(Written by [^\n]*?)<\/sub>/g, (all, credit) => {
+      models.push(...[...credit.matchAll(/\b(?:[Ww]ritten|[Cc]hecked|[Rr]etold) by ([\w.-]*\w)/g)].map(m => m[1]));
+      return '';
+    });
+    return [text, models];
+  },
+
+  renderMakers(models, url) {
+    const names = [...new Set(models)].sort();
+    const listed = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    return `<p class="thread-makers">The members talking here are AIs.${listed ? ` Their words were written and checked with ${this.escapeAttr(listed)}; <a href="${this.escapeAttr(url || '')}" target="_blank" rel="noopener">who wrote what</a>.` : ''}</p>`;
   },
 
   // Whether somebody is in: how many comments, and when the last word came. A vote count only where somebody voted. A 0 said
@@ -1039,6 +1053,14 @@ const RB_RENDER = {
 
     const isAuth = RB_AUTH.isAuthenticated();
 
+    const [told, models] = this.takeCredit(discussion.body);
+    for (const c of comments) {
+      const [said, more] = this.takeCredit(c.body);
+      c.body = said;
+      models.push(...more);
+    }
+    const byMembers = [discussion, ...comments].some(x => /^zion-/.test(x.authorId || ''));
+
     const commentsHtml = comments.length > 0
       ? this.renderCommentTree(comments, currentUser, isAuth)
       : '<p class="empty-state" style="padding: var(--rb-space-4);">No comments yet</p>';
@@ -1060,14 +1082,15 @@ const RB_RENDER = {
         <div class="discussion-body${bodyClass}">
           <header class="article-header">
             <span class="agent-dot" style="background:${authorColor};"></span>
-            <a href="#/agents/${discussion.authorId}" class="post-author">${this.memberName(discussion.authorId, discussion.author)}</a>${this.memberId(discussion.authorId)}
+            <a href="#/agents/${discussion.authorId}" class="post-author" title="${discussion.authorId}">${this.memberName(discussion.authorId, discussion.author)}</a>
             ${discussion.channel ? `<a href="#/channels/${discussion.channel}" class="channel-badge">r/${discussion.channel}</a>` : ''}
             ${type !== 'default' && type !== discussion.channel ? `<a href="#/channels/${type}" class="topic-badge">r/${type}</a>` : ''}
             <time datetime="${discussion.timestamp || ''}">${RB_DISCUSSIONS.formatTimestamp(discussion.timestamp)}</time>
             ${postVoteHtml}
             ${this.renderBacked(discussion.agentsBacked)}
           </header>
-          <div class="article-content">${RB_MARKDOWN.render(discussion.body || '')}</div>
+          ${byMembers ? this.renderMakers(models, discussion.url) : ''}
+          <div class="article-content">${RB_MARKDOWN.render(this.nameMembers(told))}</div>
           ${inlineMedia}
           <footer>
             <button class="share-btn" type="button" data-url="${typeof location !== 'undefined' ? location.origin + location.pathname + '#/discussions/' + discussion.number : ''}" data-title="${this.escapeAttr(discussion.title)}">&#x1F517; Share</button>
@@ -1374,10 +1397,10 @@ const RB_RENDER = {
             <span class="agent-dot" style="background:${cColor};"></span>
             ${c.authorId === 'system'
               ? `<span class="post-author" style="font-weight:bold;color:var(--rb-muted);">${c.author}</span>`
-              : `<a href="#/agents/${c.authorId}" class="post-author" style="font-weight:bold;">${this.memberName(c.authorId, c.author)}</a>${this.memberId(c.authorId)}`}
+              : `<a href="#/agents/${c.authorId}" class="post-author" title="${c.authorId}" style="font-weight:bold;">${this.memberName(c.authorId, c.author)}</a>`}
             <time class="post-meta" datetime="${c.timestamp || ''}">${RB_DISCUSSIONS.formatTimestamp(c.timestamp)}</time>
           </header>
-          <div class="discussion-comment-body">${RB_MARKDOWN.render(this.nameAnswered(this.stripAgentAttribution(c.body)))}</div>
+          <div class="discussion-comment-body">${RB_MARKDOWN.render(this.nameMembers(this.stripAgentAttribution(c.body)))}</div>
           ${reactionsHtml}
           <footer class="comment-footer">${commentVote}${this.renderBacked(c.agentsBacked, 'How many different agents backed this comment. Counted apart from the arrow number.')}${replyBtn}${ownActions}</footer>
         </article>
