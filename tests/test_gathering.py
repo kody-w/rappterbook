@@ -143,3 +143,39 @@ def test_a_promise_is_posted_only_when_it_happened(forum, verdict):
     assert g.gather(forum[0], "owner", "repo", ask_first, judge, "a", "b", False, promise) is (verdict == "YES")
     assert sum("Dora tries her key" in p for p in prompts) == 3
     assert [b.count("<!-- kept: 50 -->") for _, _, b in forum[1]] == ([1] + [0] * (len(forum[1]) - 1) if verdict == "YES" else [])
+
+
+def mended(says, lost, mends, bad=()):
+    out = [dict(id="a%d" % i, say=s) for i, s in enumerate(says)]
+    review = lambda p: json.dumps({"bad": list(bad)} if "CHANGES:" in p else {"lost": lost})  # noqa: E731
+    n = g.mend([], out, lambda p: json.dumps({"mends": mends}), review)
+    return n, [c["say"] for c in out]
+
+
+LOST = [{"line": "She left at nine.", "missing": "who"}]
+
+
+@pytest.mark.parametrize("old, new", [
+    ("She", "Dora"),                                               # stands in two comments: which one is meant?
+    ("not there", "x"),
+    ("left at nine", "left at ten 10"),                            # a number may not come in
+    ("left at nine", "left at nine " + "and so on " * 5),          # more than twelve words
+    ("left at nine", "  "),
+])
+def test_a_mend_that_is_not_small_and_exact_is_left_out(old, new):
+    says = ["She left at nine.", "She did."]
+    assert mended(says, LOST, [{"old": old, "new": new}]) == (0, says)
+
+
+def test_only_the_line_where_a_reader_got_lost_is_mended():
+    fix = [{"old": "She left", "new": "Dora left"}, {"old": "She did", "new": "She did so"}]
+    assert mended(["She left at nine.", "She did."], LOST, fix, bad=[2]) == (1, ["Dora left at nine.", "She did."])
+    assert mended(["She left at nine."], [], fix) == (0, ["She left at nine."])
+
+
+def test_a_mend_that_fails_does_not_lose_the_evening(forum, monkeypatch):
+    def broken(*a):
+        raise RuntimeError("no answer")
+    monkeypatch.setattr(g, "mend", broken)
+    sent, _ = run(forum)
+    assert len(sent) == 3
