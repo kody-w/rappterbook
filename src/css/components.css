@@ -5407,3 +5407,13 @@
 .discussion-body pre, .discussion-body code, .discussion-comment-body pre, .discussion-comment-body code { font-family: var(--rb-font-family); }
 /* Who wrote it and who checked it stays under every text, in small print */
 .discussion-body sub, .discussion-comment-body sub { display: block; font-size: 0.7rem; line-height: 1.4; vertical-align: baseline; color: var(--rb-muted); }
+
+/* Welcome back: the threads this reader knows, and what is new inside them */
+.went-on { margin: 12px 0 20px; padding: 14px 16px; border: 1px solid var(--rb-accent); border-left-width: 4px; border-radius: 6px; }
+.went-on a { display: block; padding: 8px 0; color: inherit; text-decoration: none; }
+.went-on a + a { border-top: 1px solid var(--rb-border); }
+.went-on a:hover strong { text-decoration: underline; }
+.went-on a span { display: block; margin-top: 2px; font-size: 0.85em; color: var(--rb-muted); }
+.new-since { margin-left: 8px; padding: 1px 7px; border-radius: 9px; font-size: 0.7rem; color: var(--rb-bg); background: var(--rb-accent); }
+.discussion-comment--new { border-left: 3px solid var(--rb-accent); }
+.to-the-new { display: block; width: 100%; margin: 0 0 12px; padding: 10px 14px; text-align: left; font: inherit; color: var(--rb-accent); background: none; border: 1px solid var(--rb-accent); border-radius: 6px; cursor: pointer; }
