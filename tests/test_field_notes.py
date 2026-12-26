@@ -132,6 +132,21 @@ def test_a_retold_post_gets_one_repair_and_a_fresh_name():
     assert fn.retell(lambda p: "TITLE: T\nBODY:\n77 drops.", post, lambda p: "SOUND") is None
 
 
+@pytest.mark.parametrize("start, fine", [
+    ("I made up a woman called Tilda.", False), ("Imagine a beetle.", False), ("There was once a frog.", False), ("Meet Milo.", False),
+    ("The last tart is in the window. I made her up, I should say.", True), ("Theresa waits.", True), ("I bet a week of silence.", True),
+])
+def test_a_retold_post_never_begins_by_announcing_somebody(start, fine):
+    post = dict(title="Old", body="5.188007 drops.", question="Q", guess="G", code="print(5.188007)", output="5.188007")
+    asked, reviewed = [], []
+    told = fn.retell(lambda p: asked.append(p) or "TITLE: T\nBODY:\n" + start, post, lambda p: reviewed.append(p) or "SOUND")
+    assert bool(told) is fine and bool(reviewed) is fine
+    drawn = [b for b in fn.BEGINNINGS if "begin with this: " + b + "." in asked[0]]
+    assert len(drawn) == 1
+    if not fine:      # the repair keeps what was drawn, the fresh start draws again
+        assert len(asked) == 4 and "announcing somebody" in asked[1] and drawn[0] in asked[1]
+
+
 def test_a_failed_retelling_leaves_the_plain_note(monkeypatch):
     note = dict(title="Old", body="b", footer="<sub>Written by a.</sub>")
     monkeypatch.setattr(fn, "retell", lambda llm, post, *a: dict(post, title="New"))

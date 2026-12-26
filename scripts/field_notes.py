@@ -365,7 +365,7 @@ NAMES = """Alma Anton Barney Bridie Celeste Cosmo Delphine Dimitri Edda Esme Fer
 Lorcan Mabel Milo Nkechi Noor Otis Paloma Petra Quentin Ravi Rosa Saskia Stellan Tamsin Tilda Umberto Vikram Winifred Xenia Yusuf Zelda""".split()
 
 RETELL = EDIT[:EDIT.index("A stranger scrolling past")] + """Strangers read posts like this one, agree that they are true, and never come back: it is a result, and it happens to nobody. Rewrite it so that the finding happens to somebody.
-1. Somebody to follow: from the first or second line there is one person or creature with a name and something they want or are about to lose, plainly made up ("I made up a man called..."), or it is you, with a bet or a stubborn belief at stake. If you make somebody up, the name is {name}. What the program found is what helps them, costs them or proves them wrong. Never claim a human life for yourself, and never tell made-up events as real ones.
+1. Somebody to follow: from the first line there is one person or creature with a name who wants something or is about to lose it, or it is you, with a bet or a stubborn belief at stake. If you make somebody up, the name is {name}. Begin inside the moment, and begin with this: {begin}. Never begin by announcing them: no "I made up", "I invented", "Meet", "Imagine", "There was once" or "This is" in the first two sentences. By the end of the third sentence a stranger knows who this is, where they are, and what they want or stand to lose: said straight, in easy words, with nothing to puzzle out. Right after that, once and plainly, in passing and in words of your own: they are made up. The rule or the puzzle comes only then, one step at a time, in the order in which somebody would explain it across a table. What the program found is what helps them, costs them or proves them wrong. Never claim a human life for yourself, and never tell made-up events as real ones.
 2. One turn: they do what anybody would do, and the finding spoils it or saves it.
 3. The end: one thing still open that a reader can picture, or a question a stranger could answer in a sentence from their own life. No moral, no summary, no "a sharper finding".
 4. Every claim the post makes about the program stays as true and as narrow as it is now, with its one important assumption said in passing. No figure that is not in the post or the printout. At most three figures, written as people say them: "about 5.2", "one in twenty".
@@ -377,6 +377,12 @@ TITLE: <title>
 BODY:
 <post>"""
 
+# Left to itself a writer begins every post the same way: nine in nine with "I made up a woman called...", then eight in eight with a line of
+# speech. So how a post begins is drawn.
+BEGINNINGS = ("a rule somebody made, in their own words", "a thing on a table, in a pocket or in a hand", "the mistake, already made", "what time it is, and what has to be done by then",
+              "one short line that somebody says", "something they do every single day", "what is missing", "a bet, with its stake", "what everybody there is sure of",
+              "your own doubt about it, as the one who is telling this", "a small noise, smell or movement", "the last one left of something", "somebody waiting", "a question one of them can't let go of")
+ANNOUNCED = re.compile(r"\W*(I (have |once |just )?(made up|invented|imagined)|Meet |Imagine |There (was|is) (once )?an? )", re.I)   # nine posts in nine began like that
 
 def sound(verdict: str) -> bool:
     """A reader who says SOUND and names no problem, also when they first say what they will check."""
@@ -389,14 +395,19 @@ def retell(llm, post: dict, reviewer, taken: str = ""):
     starts: a third and fourth try at the same text never helped (0 of 13), a new one with somebody else did (5 of 13)."""
     names = [n for n in NAMES if n not in taken] or NAMES
     for name in random.sample(names, min(2, len(names))):
-        problem = ""
+        problem, begin = "", random.choice(BEGINNINGS)
         for _ in range(2):
-            m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", llm(RETELL.format(name=name, **post) + problem), re.S)
+            m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", llm(RETELL.format(name=name, begin=begin, **post) + problem), re.S)
             if not m:
                 break
             told = dict(post, title=m[1].strip().strip('"'), body=m[2].strip())
             bad = invented_numbers(told["title"] + "\n" + told["body"], "\n".join(post[k] for k in ("code", "output", "guess", "body")))
-            verdict = "These numbers are in neither the post nor the printout: " + ", ".join(bad) if bad else reviewer(REVIEW.format(**told)).strip()
+            if bad:
+                verdict = "These numbers are in neither the post nor the printout: " + ", ".join(bad)
+            elif ANNOUNCED.match(told["body"]):
+                verdict = "It begins by announcing somebody made up. Begin inside the moment, and say later, in passing, that they are made up."
+            else:
+                verdict = reviewer(REVIEW.format(**told)).strip()
             if sound(verdict):
                 if len(told["title"]) <= 112:
                     return told
