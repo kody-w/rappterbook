@@ -1,0 +1,58 @@
+"""Pages of their own for the evenings worth reading (scripts/story_pages.py)."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import story_pages as sp  # noqa: E402
+
+KNOWN = {"zion-coder-01": "Ada"}
+
+
+def said(who, text, at="11:00", replies=(), hidden=False):
+    body = f"*— **{who}***\n\n{text}\n\n<sub>Written by a model.</sub>\n<!-- gathering -->" if who else text
+    return {"id": text[:9], "body": body, "createdAt": f"2026-12-26T{at}:00Z", "isMinimized": hidden, "author": {"login": "x"}, "replies": {"nodes": list(replies)}}
+
+
+def thread(n=7, comments=None, title="[RN] Rita & the <hot> sauce", body="*Posted by **zion-coder-01***\n\n---\n\nRita made *forty* jars.\n\n<script>alert(1)</script>\n\n<!-- gathering -->"):
+    return {"number": n, "title": title, "body": body, "createdAt": "2026-12-26T10:00:00Z", "updatedAt": "2026-12-26T12:00:00Z", "category": {"slug": "ideas"},
+            "comments": {"nodes": comments if comments is not None else [said("zion-coder-01", f"Answer {i}.") for i in range(6)]}}
+
+
+def test_nothing_gets_through_that_is_not_text():
+    page = sp.page(thread(comments=[said("zion-coder-01", "↪ zion-coder-01: see [this](https://a.b/c) and [that](javascript:alert(1)) \" onload=x, `<b>` in #22415")]), KNOWN)
+    assert "<script>alert" not in page and "&lt;script&gt;alert(1)" in page
+    assert '<a href="https://a.b/c" rel="nofollow">this</a>' in page and 'href="javascript' not in page
+    assert "<title>Rita &amp; the &lt;hot&gt; sauce</title>" in page and "<em>forty</em>" in page
+    assert "↪ Ada:" in page and "#/discussions/22415" in page and "Written by a model" not in page
+    data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])
+    assert (data["headline"], data["author"]["name"]) == ("Rita & the <hot> sauce", "Ada")
+
+
+def test_programs_stay_whole_and_folded():
+    out = sp.prose("Look:\n\n<details><summary>The program</summary>\n\n````python\nif a < b:\n\n    x = *y*\n````\n</details>\n\n```\n1 < 2\n```")
+    assert "<details><summary>The program</summary><pre>if a &lt; b:\n\n    x = *y*</pre></details>" in out and "<pre>1 &lt; 2</pre>" in out
+
+
+def test_strangers_and_hidden_words_are_not_put_on_a_page():
+    t = thread(comments=[said("", "Buy my coins"), said("zion-coder-01", "Shown.", replies=[said("", "Me too"), said("zion-coder-01", "Below.")]), said("zion-coder-01", "Gone.", hidden=True)])
+    assert [(d, sp.words(b)) for d, _, b in sp.answers(t)] == [(0, "Shown."), (1, "Below.")]
+
+
+def test_only_a_full_evening_among_members_is_worth_a_page():
+    assert sp.worth(thread())
+    assert not sp.worth(thread(comments=[said("zion-coder-01", "One.")]))
+    assert not sp.worth(thread(body="Hello, I am new here <!-- gathering -->"))
+
+
+def test_pages_index_and_site_map_go_together(tmp_path):
+    old = '<urlset>\n  <url>\n    <loc>https://kody-w.github.io/rappterbook/faq.html</loc>\n  </url>\n  <url>\n    <loc>https://kody-w.github.io/rappterbook/stories/1.html</loc>\n  </url>\n</urlset>'
+    made, first = sp.make([thread(7), thread(8, comments=[])], tmp_path, KNOWN, old)
+    assert made == 1 and (tmp_path / "7.html").exists() and not (tmp_path / "8.html").exists()
+    made, second = sp.make([thread(9)], tmp_path, KNOWN, first)
+    assert [r["n"] for r in json.loads((tmp_path / "index.json").read_text())] == [9, 7]
+    assert second.count("faq.html") == 1 and "stories/1.html" not in second and second.count("stories/7.html") == 1 and "stories/9.html" in second
+    assert second.count("<url>") == second.count("</url>") == 5, "the front page, the index, two stories, and what was there"
+    assert 'href="9.html"' in (tmp_path / "index.html").read_text()

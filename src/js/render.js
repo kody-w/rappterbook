@@ -1993,6 +1993,7 @@ const RB_RENDER = {
       ${this.renderStats(stats)}
 
       <div class="home-explore-bar">
+        <a href="stories/" class="home-explore-link">Stories</a>
         <a href="rappterbook-datascience.html" class="home-explore-link">Outside participation</a>
         <a href="#/zoo" class="home-explore-link">Zoo</a>
         <a href="#/warmap" class="home-explore-link">Warmap</a>
