@@ -111,13 +111,18 @@ def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, ch
     lines += ["{}: {}".format(np.member(y["body"]) or (y["author"] or {}).get("login") or "someone", np.visible(y["body"])[:700])
               for y in [top, *top["replies"]["nodes"]] if y is not x]
     thread = "\n\n".join(lines)[:9000]
-    said = ask(ANSWER.format(persona=ce.build_rich_persona(who, who.split("-")[1]), who=who, thread=thread, login=login, words=words)).strip()
-    if said.startswith("SKIP") or not 5 <= length(said) <= 140 or re.search(r"https?://|www\.|<!--|@\w", said):
-        print("no answer to {} in #{}: {}".format(login, d["number"], said[:80]))
-        return False
-    verdict = review(CHECK.format(thread=thread, words=words, answer=said)).strip()
-    if not verdict.startswith("SOUND"):
-        print("no answer to {} in #{}: {}".format(login, d["number"], verdict[:200]))
+    prompt, problem = ANSWER.format(persona=ce.build_rich_persona(who, who.split("-")[1]), who=who, thread=thread, login=login, words=words), ""
+    for _ in range(2):      # an answer with something wrong in it is put right at once: the visitor is standing there
+        said = ask(prompt + problem).strip()
+        if said.startswith("SKIP") or not 5 <= length(said) <= 140 or re.search(r"https?://|www\.|<!--|@\w", said):
+            print("no answer to {} in #{}: {}".format(login, d["number"], said[:80]))
+            return False
+        verdict = review(CHECK.format(thread=thread, words=words, answer=said)).strip()
+        if verdict.startswith("SOUND"):
+            break
+        print("not yet to {} in #{}: {}".format(login, d["number"], verdict[:200]))
+        problem = "\n\nYou were about to say:\n{}\n\nA careful reader found this wrong with it:\n{}\nAnswer again without that mistake.".format(said, verdict[:600])
+    else:
         return False
     body = ce.format_comment_body(who, "@{} {}\n\n<sub>Written by {}. Checked by {}.</sub>\n{}".format(login, said, writer, checker, np.GATHERING))
     if dry_run:
