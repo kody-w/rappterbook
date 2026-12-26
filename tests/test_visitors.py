@@ -47,6 +47,7 @@ def test_the_member_they_spoke_to_answers_under_their_comment(monkeypatch):
     thread(said("ann", "Door B please.", at="2026-12-01T10:00:00Z")),
     thread(said("ci", "Build passed today.", kind="Bot")),
     thread(said("ann", "Door B please."), locked=True),
+    thread(dict(said("ad", "Buy my very cheap watches."), isMinimized=True)),       # hidden as spam
     thread(said("owner", "I take A.", who="zion-debater-01")),
 ])
 def test_nobody_is_answered_twice_late_or_by_mistake(monkeypatch, d):
