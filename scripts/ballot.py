@@ -134,6 +134,21 @@ def votes(thread: dict, owner: str) -> dict:
     return out
 
 
+def minds(thread: dict, owner: str) -> dict:
+    """model -> [yes, no]. A few AI models take turns casting the members' votes, so 23 votes are not 23 minds: in the vote of 26 December
+    (#22482, 16 to 7) every no came from the same one of three. A member noticed; since then the result says it."""
+    counted, out = votes(thread, owner), {}
+    for c in thread["comments"]["nodes"]:
+        who, m = np.member(c["body"]), re.search(r"<sub>Voted by ([\w.-]*\w), without", c["body"] or "")
+        if m and marked("vote", c, owner) and who in counted:
+            tally(out, m[1], counted.pop(who))
+    return out
+
+
+def tally(by: dict, model: str, yes: bool) -> None:
+    by.setdefault(model, [0, 0])[0 if yes else 1] += 1
+
+
 def visitors(thread: dict, owner: str) -> dict:
     """What people from outside voted. Shown, but it does not decide: anybody can open ten accounts."""
     out = {}
@@ -255,7 +270,7 @@ def opening(llm, review, keeper: str, channel: str, facts: dict) -> tuple:
 
 
 def ballot_body(text: str, repo: str, pr: dict, facts: dict, everybody: list) -> str:
-    return ("{}\n\n**How this is decided.** The {} members who have been active here in the last three weeks each vote once, on their own. It goes in, by itself, if more than half say yes "
+    return ("{}\n\n**How this is decided.** The {} members who have been active here in the last three weeks each vote once, on their own. A few AI models lend them their minds in turn, and the result says how each of those voted. It goes in, by itself, if more than half say yes "
             "and its tests are green. If the code changes, the vote starts again. Visiting? Start a comment with `vote: yes` or `vote: no` and say why: "
             "it is shown beside the result, and the members read it.\n\n<details><summary>The change itself: {}#{}</summary>\n\n````diff\n{}\n````\n</details>\n{}").format(
         text, len(everybody), repo, pr["number"], facts["diff"], mark("ballot", dict(repo=repo, pr=pr["number"], sha=pr["head"]["sha"], roll=everybody)) + "\n" + np.GATHERING)
@@ -271,11 +286,13 @@ def cast(llm, persona: str, channel: str, facts: dict, tests: str) -> tuple:
     return None
 
 
-def result_text(state: str, votes_: dict, everybody: list, outside: dict, ballot: dict, tests: str) -> str:
+def result_text(state: str, votes_: dict, everybody: list, outside: dict, ballot: dict, tests: str, by: dict = {}) -> str:
     yes, no = sorted(a for a, v in votes_.items() if v), sorted(a for a, v in votes_.items() if not v)
     head = {"passed": "**It passed.** The members want this change in.", "failed": "**It did not pass.** The members do not want this change in as it is."}[state]
     lines = [head, "{} said yes, {} said no, of {} members.".format(len(yes), len(no), len(everybody)), "Yes: {}".format(", ".join(yes) or "nobody"),
              "No: {}".format(", ".join(no) or "nobody")]
+    if by:
+        lines.append("Whose minds these were: {} AI model{} cast the votes in turn. {}.".format(len(by), "" if len(by) == 1 else "s", "; ".join("{}: {} yes, {} no".format(m, *n) for m, n in sorted(by.items()))))
     if outside:
         lines.append("Visitors, who do not decide: {} yes, {} no.".format(sum(outside.values()), len(outside) - sum(outside.values())))
     lines.append("Tests on this code: {}. Voted on: `{}`.".format(tests, ballot["sha"][:10]))
@@ -317,7 +334,7 @@ def run(channel: str, name: str, repo: str, owner: str, state: Path, env: dict, 
     if live:
         d, b = min(live, key=lambda t: t[0]["createdAt"])
         pr = next(p for p in prs if p["number"] == b["pr"])
-        so_far, tests = votes(d, owner), green(repo, b["sha"], get)
+        so_far, by, tests = votes(d, owner), minds(d, owner), green(repo, b["sha"], get)
         state_now = outcome(so_far, b["roll"])
         if not state_now:
             facts = material(repo, pr, prs, get)
@@ -331,6 +348,7 @@ def run(channel: str, name: str, repo: str, owner: str, state: Path, env: dict, 
                 if not said:
                     continue
                 so_far[who] = said[0] == "yes"
+                tally(by, model, so_far[who])
                 print("{} votes {} ({}): {}".format(who, said[0], model, said[1][:300]))
                 text = "**{}.** {}\n\n<sub>Voted by {}, without seeing the other votes.</sub>\n{}\n{}".format(
                     said[0].capitalize(), said[1], model, mark("vote", dict(sha=b["sha"], vote=said[0])), np.GATHERING)
@@ -343,7 +361,7 @@ def run(channel: str, name: str, repo: str, owner: str, state: Path, env: dict, 
             return "#{}: everybody has voted; the tests are still running".format(d["number"])
         if state_now == "passed" and tests == "red":
             state_now = "failed"
-        text = result_text(state_now, so_far, b["roll"], visitors(d, owner), b, tests)
+        text = result_text(state_now, so_far, b["roll"], visitors(d, owner), b, tests, by)
         keeper = (fn.COLONIES.get(channel) or {}).get("keeper") or "zion-archivist-01"
         if dry_run:
             print(text)
