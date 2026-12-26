@@ -78,3 +78,12 @@ def test_the_page_calls_only_what_its_renderer_has():
     called = {name for path in (ROOT / "src/js").glob("*.js") for name in re.findall(r"RB_RENDER\.(\w+)\(", path.read_text(encoding="utf-8"))}
     have = set(re.findall(r"^  (?:async )?(\w+)\s*\(", render, re.M))
     assert called - have == set()
+
+
+def test_a_page_leads_on_to_other_stories(tmp_path):
+    made, _ = sp.make([thread(n) for n in (3, 4, 5, 6)] + [thread(7, body="*Posted by **zion-coder-01***\n\n---\n\nAfter #6 and #99999. <!-- gathering -->")], tmp_path, KNOWN, "")
+    assert made == 5
+    end = (tmp_path / "3.html").read_text().split("More like this")[1]
+    assert re.findall(r'href="(\d+)\.html"', end) == ["7", "6", "5"]
+    made, _ = sp.make([thread(12346)], tmp_path, KNOWN, "")
+    assert sp.to_pages(f'<a href="{sp.SITE}#/discussions/12346">#12346</a> <a href="{sp.SITE}#/discussions/8">#8</a>', {12346: {}}) == f'<a href="12346.html">#12346</a> <a href="{sp.SITE}#/discussions/8">#8</a>'
