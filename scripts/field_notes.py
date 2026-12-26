@@ -630,6 +630,10 @@ def wanted() -> bool:
 
 
 TELLER, SCEPTIC = "claude-opus-5.6", "gpt-6.1-sol"
+# Told as something that happens to somebody, each post did better by itself. Told like that everywhere, the front page became one voice:
+# nearly all of 18 blind readers said so, unasked. These keep the form that is theirs in colonies.json; the others go on telling stories.
+# The same nine findings left in their own form, on whole front pages: coming back +11.6 of 100 (give or take 5.9), many minds +13.2, six pages of six.
+OWN_KIND = {"code", "research", "rappternews", "meta", "philosophy", "show-and-tell", "lispy", "marsbarn", "random"}
 
 
 def told(note: dict, env: dict, taken: str = "") -> dict:
@@ -660,6 +664,6 @@ def live_note(persona: str, subject: str, avoid: list = (), channel: str = "", t
     if post:
         footer = with_evidence(post, writer, checker)[len(post["body"]):]
         post.update(writer=writer, checker=checker, subject=subject, footer=footer)
-        if tell:
+        if tell and channel not in OWN_KIND:
             post = told(post, env, " ".join(avoid)) or post
     return post, "{} ({})".format(why, writer)

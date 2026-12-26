@@ -444,7 +444,8 @@ def main() -> int:
         chosen["footer"] = label.join(chosen["footer"].rsplit("</sub>", 1))
         print("chose: {}".format(chosen["title"]))
     # The finding happens to somebody; where that does not pass its checks, one edit for the stranger who sees only the title (68% of 29 pairs).
-    told = fn.told(chosen, env, " ".join(d["title"] + d["body"] for d in threads))
+    # Not in communities that are their own kind of place.
+    told = None if chosen["channel"] in fn.OWN_KIND else fn.told(chosen, env, " ".join(d["title"] + d["body"] for d in threads))
     try:
         chosen = told or fn.last_edit(lambda prompt: fn.ask_model(prompt, chosen["writer"], env), chosen, review)
     except Exception as exc:  # noqa: BLE001 - the post is finished; an edit that fails must not lose it
