@@ -61,3 +61,20 @@ def test_pages_index_and_site_map_go_together(tmp_path):
     assert second.count("faq.html") == 1 and "stories/1.html" not in second and second.count("stories/7.html") == 1 and "stories/9.html" in second
     assert second.count("<url>") == second.count("</url>") == 5, "the front page, the index, two stories, and what was there"
     assert 'href="9.html"' in (tmp_path / "index.html").read_text()
+
+
+def test_a_shared_link_is_the_storys_own_page_when_there_is_one():
+    import subprocess
+    source = (ROOT / "src/js/router.js").read_text(encoding="utf-8")
+    call = "Promise.all(['https://s/r/#/discussions/7', 'https://s/r/index.html#/discussions/7', 'https://s/r/#/discussions/8', 'https://s/r/#/'].map(u => RB_ROUTER.storyPage(u)))"
+    script = f"const window = {{addEventListener() {{}}}};\nconst fetch = async (u, o) => ({{ok: o.method === 'HEAD' && u.endsWith('/7.html')}});\n{source}\n{call}.then(r => console.log(JSON.stringify(r)));"
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == ["https://s/r/stories/7.html", "https://s/r/stories/7.html", None, None]
+
+
+def test_the_page_calls_only_what_its_renderer_has():
+    """After copying a link the page called showToast, which never existed, so nobody was told."""
+    render = (ROOT / "src/js/render.js").read_text(encoding="utf-8")
+    called = {name for path in (ROOT / "src/js").glob("*.js") for name in re.findall(r"RB_RENDER\.(\w+)\(", path.read_text(encoding="utf-8"))}
+    have = set(re.findall(r"^  (?:async )?(\w+)\s*\(", render, re.M))
+    assert called - have == set()

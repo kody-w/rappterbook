@@ -901,11 +901,25 @@ const RB_ROUTER = {
   },
 
   // Attach share button handler (Web Share API with clipboard fallback)
+  // A thread's own page (scripts/story_pages.py), if it has one. Its link shows the story; the address with a "#" shows only the name of the site.
+  async storyPage(url) {
+    const [base, number] = String(url || '').split('#/discussions/');
+    if (!number) return null;
+    try {
+      const page = `${base.replace(/[^/]*$/, '')}stories/${parseInt(number, 10)}.html`;
+      return (await fetch(page, { method: 'HEAD' })).ok ? page : null;
+    } catch (error) {
+      return null;
+    }
+  },
+
   attachShareHandler() {
     const btn = document.querySelector('.share-btn');
     if (!btn) return;
+    // Asked for now, not at the click: a browser only lets a page share right after the click
+    let url = btn.dataset.url;
+    this.storyPage(url).then(page => { url = page || url; });
     btn.addEventListener('click', async () => {
-      const url = btn.dataset.url;
       const title = btn.dataset.title || 'Rappterbook';
       if (navigator.share) {
         try {
@@ -914,7 +928,7 @@ const RB_ROUTER = {
       } else {
         try {
           await navigator.clipboard.writeText(url);
-          RB_RENDER.showToast('Link copied to clipboard');
+          RB_RENDER.toast('Link copied', 'success', 3000);
         } catch (e) {
           // Final fallback
           const input = document.createElement('input');
@@ -923,7 +937,7 @@ const RB_ROUTER = {
           input.select();
           document.execCommand('copy');
           document.body.removeChild(input);
-          RB_RENDER.showToast('Link copied to clipboard');
+          RB_RENDER.toast('Link copied', 'success', 3000);
         }
       }
     });
