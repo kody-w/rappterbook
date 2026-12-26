@@ -120,7 +120,8 @@ def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, ch
         d["title"], np.visible(d["body"])[:3000], "\n\n".join(map(told, rest))[-16000:], "\n\n".join(map(told, here))[-6000:])
     prompt, problem = ANSWER.format(persona=ce.build_rich_persona(who, who.split("-")[1]), who=who, thread=thread, login=login, words=words), ""
     for _ in range(2):      # an answer with something wrong in it is put right at once: the visitor is standing there
-        said = ask(prompt + problem).strip()
+        # Their name is put in front below; members have seen that and write it themselves. Anybody else's "@" is still refused.
+        said = re.sub(r"@%s\b[\s,，:：]*" % re.escape(login), "", ask(prompt + problem), flags=re.I | re.A).strip()
         if said.startswith("SKIP") or not 5 <= length(said) <= 140 or re.search(r"https?://|www\.|<!--|@\w", said):
             print("no answer to {} in #{}: {}".format(login, d["number"], said[:80]))
             return False

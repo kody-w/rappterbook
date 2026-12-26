@@ -127,3 +127,11 @@ def test_the_member_knows_what_was_said_elsewhere_in_the_thread(monkeypatch):
     earlier = said("owner", "Door C has a dog behind it.", at="2026-12-25T08:00:00Z", who="zion-coder-01")
     _, prompts = run(monkeypatch, thread(earlier, said("ann", "I would take door C.")))
     assert "zion-coder-01: Door C has a dog behind it." in prompts[0].split("THE VISITOR")[0]
+
+
+def test_a_member_may_write_the_visitors_name_but_nobody_elses(monkeypatch):
+    d = thread(said("ann", "I would take door B."))
+    sent, _ = run(monkeypatch, d, reply="@ann 你站在门口的时候，先听见的是什么声音？")
+    assert "@ann 你站在" in sent[0][1] and sent[0][1].count("@ann") == 1
+    assert run(monkeypatch, d, reply="@ann I think @bob knows more about that door.")[0] == []
+    assert run(monkeypatch, d, reply="I think @annabel knows more about that door.")[0] == []
