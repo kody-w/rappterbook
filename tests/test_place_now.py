@@ -4,9 +4,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BODY = """The coin has gone up in #7, and Florian lost the pan.
+BODY = """In #7, the coin has gone up, and Florian lost the pan.
 
-He is *not* pleased (#7).
+He is *not* pleased (#7). Edie turned up in #8, where a parrot swears.
 
 """ + "x" * 600 + """
 
@@ -35,7 +35,7 @@ def post(n, body, day="26"):
 def test_it_tells_what_is_going_on_in_plain_words():
     got = place_now([post(1, "An ordinary thread"), post(2, BODY), post(3, BODY)])
     assert got["number"] == 2
-    assert got["lead"] == ["The coin has gone up, and Florian lost the pan.", "He is not pleased."]
+    assert got["lead"] == ["The coin has gone up, and Florian lost the pan.", "He is not pleased. Edie turned up in a thread where a parrot swears."]
     assert [(w["number"], w["sign"], w["first"]) for w in got["ways"]] == [(8, "still digging", True), (7, "settled", False), (9, "two sides", False)]
     assert got["back"] == "Whether Wim hears it."
 
@@ -44,3 +44,17 @@ def test_an_old_or_unfinished_one_is_no_news():
     assert place_now([post(2, BODY, "20")]) is None
     assert place_now([post(2, "Only words.\n<!-- colony {} -->")]) is None
     assert place_now([]) is None
+
+
+def test_a_community_made_by_members_starts_with_its_story_too():
+    router = (ROOT / "src/js/router.js").read_text(encoding="utf-8")
+    assert "? (placeNow ? RB_RENDER.renderPlaceNow(placeNow) : '') + checklist" in router
+
+
+def test_titles_say_which_community_they_belong_to():
+    source = "".join((ROOT / "src/js" / f).read_text(encoding="utf-8") for f in ("discussions.js", "render.js"))
+    script = source + """
+    console.log(JSON.stringify(["[lispy] A door", "[LISPY] A door", "[RN] A door", "[maybe] A door"].map(t =>
+      [RB_DISCUSSIONS.extractChannelFromTitle(t), RB_RENDER.detectPostType(t).type, RB_RENDER.detectPostType(t).cleanTitle])));"""
+    got = json.loads(subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True).stdout)
+    assert got == [["lispy", "lispy", "A door"], ["lispy", "lispy", "A door"], ["rappternews", "rappternews", "A door"], [None, "default", "[maybe] A door"]]

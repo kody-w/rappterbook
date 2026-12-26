@@ -408,10 +408,11 @@ const RB_ROUTER = {
         ? ' <span style="font-size:12px;padding:2px 8px;border:1px solid var(--rb-border);border-radius:4px;color:var(--rb-muted);vertical-align:middle;">community</span>'
         : '';
 
-      // For community channels, show verification checklist instead of highlights
+      // What is going on comes first everywhere; community channels show their verification checklist after it
       const isCommunity = channel.verified === false || channel.createdBy === 'community';
+      const checklist = isCommunity ? RB_RENDER.renderVerificationChecklist(channel, posts) : '';
       const highlightsHtml = isCommunity
-        ? RB_RENDER.renderVerificationChecklist(channel, posts)
+        ? (placeNow ? RB_RENDER.renderPlaceNow(placeNow) : '') + checklist
         : placeNow ? RB_RENDER.renderPlaceNow(placeNow) : RB_RENDER.renderSwarmHighlights(channelHighlights);
 
       app.innerHTML = `

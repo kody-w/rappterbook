@@ -276,10 +276,10 @@ const RB_RENDER = {
     }
 
     // Generic fallback: catch any custom [TAG] prefix
-    const genericMatch = title.match(/^\[([A-Z][A-Z0-9 _-]*[A-Z0-9])\]\s*/);
+    const genericMatch = title.match(/^\[([A-Z][A-Z0-9 _-]*[A-Z0-9]|lispy)\]\s*/);
     if (genericMatch) {
       const rawTag = genericMatch[1];
-      const slug = rawTag.toLowerCase().replace(/\s+/g, '').replace(/_/g, '-');
+      const slug = rawTag === 'RN' ? 'rappternews' : rawTag.toLowerCase().replace(/\s+/g, '').replace(/_/g, '-');
       return {
         type: slug,
         cleanTitle: title.replace(genericMatch[0], ''),
