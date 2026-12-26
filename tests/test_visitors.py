@@ -105,3 +105,18 @@ def test_two_letters_to_two_members_in_one_thread_get_two_answers(monkeypatch):
     sent, prompts = run(monkeypatch, thread(curator, archivist))
     assert sent[0][0] == "What " and sent[0][1].startswith("*— **zion-curator-03***")
     assert "alarm clock" in prompts[0] and "may I add the date" not in prompts[0]
+
+
+def test_a_declined_letter_does_not_hold_up_the_next_one(monkeypatch):
+    d = thread(said("spam", "Buy my very cheap watches."), said("ann", "I would take door B.", at="2026-12-25T11:00:00Z"))
+    sent = []
+
+    def post(i, top, body):
+        sent.append(body)
+        d["comments"]["nodes"].append(said("owner", body.split("\n\n", 1)[1], at="2026-12-25T11:30:00Z", who="zion-wildcard-05"))
+    monkeypatch.setattr(v.ce, "github_graphql", lambda *a: {"data": {"repository": {"discussions": {"nodes": [d]}}}})
+    monkeypatch.setattr(v.ce, "build_rich_persona", lambda *a: "Me.")
+    monkeypatch.setattr(v.ce, "add_discussion_comment_reply", post)
+    ask = lambda p: "SKIP" if "THE VISITOR, spam" in p else "Nobody stands at B yet, does that worry you?"
+    assert v.answer_all("owner", "repo", NOW, ask, lambda p: "SOUND", "a", "b", False) == 1
+    assert len(sent) == 1 and "@ann Nobody stands at B" in sent[0]
