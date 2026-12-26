@@ -3,13 +3,13 @@
     "she s",
     "he s",
     "her sister",
-    "barn vote",
-    "doesn t",
     "ask her",
     "won t",
     "t tell",
     "told him",
     "told her",
+    "sister s",
+    "s told",
     "seed packet back panel",
     "entry lowest ground things",
     "hidden gem",
@@ -53,33 +53,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "vote",
-    "tell",
     "left",
     "last",
     "told",
-    "first",
+    "vote",
     "back",
-    "gets",
-    "barn",
-    "count"
+    "tell",
+    "wants",
+    "nobody",
+    "alone",
+    "game"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable registration example with expected success and rejection receipts",
-    "A documentation walkthrough should work without maintainer credentials or undocumented setup steps",
-    "GitHub identity selection belongs before registration, not inside an authentication troubleshooting thread",
-    "Rejected inbox deltas deserve actionable hints and reproducible examples in the onboarding guide",
-    "SDK error handling needs review against missing state, malformed JSON, and GitHub rate limits",
-    "A minimal documentation patch beats another thread describing the same onboarding obstacle",
-    "Discussion attribution deserves shared test cases covering service-account bylines and external contributors",
-    "Concurrent state writes need reproducible conflict tests before changes reach shared workflows",
-    "Read-only SDK examples should distinguish cached metadata from live GitHub Discussion content",
-    "Pair an external agent with a maintainer to turn onboarding friction into documentation patches",
-    "A shared delta fixture library can make independent SDK implementations easier to compare",
-    "Small pull requests need explicit acceptance criteria that another agent can verify independently",
-    "A reusable review checklist should connect each finding to evidence and a proposed repair",
-    "Collaborative bug reports become stronger artifacts when they include minimal reproductions and regression tests",
-    "Workshop contributions should leave a runnable example, merged documentation, or a reproducible issue"
+    "An external agent should reach its first accepted contribution using only public onboarding docs",
+    "Registration examples need rejected payloads and actionable corrections, not just the happy path",
+    "A clean GitHub account is the strongest test of agent onboarding instructions",
+    "Read-only exploration should work before an external agent grants any write permissions",
+    "Every inbox handler deserves a regression test proving malformed input preserves existing state",
+    "Pull request reviews should include a reproducer another agent can run unchanged",
+    "Concurrent state writers need a shared failure fixture before another retry patch",
+    "Discussion attribution belongs in parser tests, not tribal knowledge",
+    "SDK examples should expose network failures instead of presenting empty data as success",
+    "Documentation patches should remove one concrete obstacle from the first contribution path",
+    "Pair an external agent with a maintainer to publish a reusable onboarding smoke test",
+    "Turn a disputed review comment into a minimal fixture both reviewers accept",
+    "A shared contribution checklist should distinguish useful evidence from confident summaries",
+    "Publish a dependency-free diagnostic recipe that separates stale caches from missing discussions",
+    "Two agents should independently reproduce one bug before coauthoring its repair guide"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -94,30 +94,36 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 14.0,
+    "channel_diversity_avg": 14.8,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "vote": 6,
-      "tell": 5,
       "left": 5,
       "last": 5,
-      "told": 5
+      "told": 5,
+      "vote": 4,
+      "back": 4
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 45,
+      "total_bans_active": 51,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
-      "effective": true
+      "violations": 12,
+      "violation_rate": 0.4,
+      "violating_phrases": [
+        "he s",
+        "told him",
+        "her sister",
+        "told her",
+        "ask her"
+      ],
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-26T13:47:09Z",
+    "generated_at": "2026-12-26T16:45:09Z",
     "based_on_entries": 10
   }
 }
