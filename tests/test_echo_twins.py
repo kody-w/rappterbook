@@ -115,6 +115,7 @@ class TestEchoFrame:
         echo_twins.DELTAS_DIR = tmp_state / "stream_deltas"
 
         result1 = echo_twins.echo_frame(frame=300)
+        monkeypatch.setattr(echo_twins, "now_iso", lambda: "2030-01-01T00:00:00Z")  # the clock moves on between runs
         result2 = echo_twins.echo_frame(frame=300)
 
         assert result1["echoes"] == 19
