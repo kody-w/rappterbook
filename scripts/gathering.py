@@ -169,7 +169,7 @@ def ours(d: dict, owner: str, tested: bool = True) -> bool:
 def table(discussions: list, owner: str, now: dt.datetime = None):
     """The thread to sit down at: where the talk went on last, or one where hardly anybody has spoken. None when all are full."""
     since = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=REST_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    free = [d for d in discussions if ours(d, owner) and len(spoken(d)) < FULL
+    free = [d for d in discussions if ours(d, owner) and "<!-- hut " not in d["body"] and len(spoken(d)) < FULL
             and not any(np.GATHERING in x["body"] and x["createdAt"] > since for x in [d, *(x for x, _ in spoken(d))])]
     warm = [d for d in free if any(CARRIES.search(x["body"]) for x, _ in spoken(d))]
     if warm and random.random() < 0.4:
@@ -290,11 +290,11 @@ def seat(tables_: list, moves: list, cast: list, prefix: str) -> list:
     return added
 
 
-def talk(tables_: list, cast: list, recall, ask, review, promised: str = "", old: bool = False) -> list:
+def talk(tables_: list, cast: list, recall, ask, review, promised: str = "", words: str = "") -> list:
     """The comments to add, in order, or none when something was promised for tonight and did not happen. Each may hold its program, and the last one of each member what it carries on."""
     people = "\n\n".join(card(a, recall(a)) for a in cast)
     world = lambda: WORLD.format(cast=people, threads=shown(tables_), rules=fn.PYTHON_RULES.format(lines=60, seconds=20))  # noqa: E731
-    tonight = PROMISE.format(back=promised) if promised else DOOR if old else ""
+    tonight = PROMISE.format(back=promised) if promised else words
     said, ran, results = [], [], ""
     for turn, (prefix, prompt) in enumerate(zip("abc", (FIRST, NEXT, LAST))):
         moves = asked(ask, world() + tonight + (prompt.format(results=results) if turn else prompt)).get("moves", [])
@@ -384,10 +384,11 @@ def body_of(c: dict, writer: str, checker: str) -> str:
     return ce.format_comment_body(c["by"], text)
 
 
-def gather(state: Path, owner: str, repo: str, ask, review, writer: str, checker: str, dry_run: bool, promise: tuple = None, old: dict = None) -> bool:
-    """One evening at one thread: the one where a promise is due, an old one that searchers land on, or the one that needs company most."""
+def gather(state: Path, owner: str, repo: str, ask, review, writer: str, checker: str, dry_run: bool, promise: tuple = None, old: dict = None,
+           words: str = DOOR, mark: str = "") -> bool:
+    """One evening at one thread: the one where a promise is due, a given one with some words about it, or the one that needs company most."""
     found = ce.github_graphql(READ, {"owner": owner, "repo": repo})["data"]["repository"]["discussions"]["nodes"]
-    d, promised, mark = promise or (old or table(found, owner), "", "")
+    d, promised, mark = promise or (old or table(found, owner), "", mark)
     if not d:
         return False
     chosen = [d]
@@ -395,7 +396,7 @@ def gather(state: Path, owner: str, repo: str, ask, review, writer: str, checker
     cast = awake(state, chosen, recall)
     print("gathering with {} at {}: {}".format(writer, ", ".join("#%d" % d["number"] for d in chosen), ", ".join(cast)))
     tables_ = [as_table(d) for d in chosen]
-    out = talk(tables_, cast, recall, ask, review, promised, old=bool(old))
+    out = talk(tables_, cast, recall, ask, review, promised, words if old else "")
     try:
         print("mended {} lines".format(mend(tables_, out, ask, review) if out else 0))
     except Exception as exc:  # noqa: BLE001 - the evening is finished; a mend that fails must not lose it

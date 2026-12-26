@@ -305,7 +305,7 @@ def main() -> int:
     state = Path(os.environ.get("STATE_DIR", ce.ROOT / "state"))
     where = {"owner": ce.OWNER, "repo": ce.REPO}
     forum = ce.github_graphql(READ, where)["data"]["repository"]
-    threads = forum["discussions"]["nodes"]
+    threads = [d for d in forum["discussions"]["nodes"] if "<!-- hut " not in d["body"]]     # hut.py looks after its own
     now = dt.datetime.now(dt.timezone.utc)
     checker = os.environ["FIELD_NOTES_CHECKER"]
     review = lambda prompt: fn.ask_model(prompt, checker, env)  # noqa: E731
@@ -315,6 +315,13 @@ def main() -> int:
         import visitors
         writer = "claude-opus-5.6"
         visitors.answer_all(ce.OWNER, ce.REPO, now, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run)
+        # The hut in r/marsbarn, for one week: what the public dice did this morning waits for nobody.
+        try:
+            import hut
+            if hut.turn(state, ce.OWNER, ce.REPO, now, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run):
+                return 0
+        except Exception as exc:  # noqa: BLE001 - what failed now is still due next turn
+            print("nothing from the hut: {}".format(str(exc)[:200]))
         # Then the readers who were told to come back today for something: it has to have happened.
         import gathering
         try:
