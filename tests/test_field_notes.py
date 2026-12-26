@@ -144,11 +144,13 @@ def test_a_failed_retelling_leaves_the_plain_note(monkeypatch):
 
 
 @pytest.mark.parametrize("said,verdict,kept", [
-    ("About one in three. Your claim stands.", "SOUND", "About one in three. Your claim stands."),
-    ("About one in three.", "It drops the verdict.", "Old"),
+    ("About one in three. You were right.", "SOUND", "About one in three. You were right."),
+    ("About one in three.", "It leaves unclear who was right.", "Old"),
     ("About 77 of them.", "SOUND", "Old"),
     ("", "SOUND", "Old"),
 ])
-def test_a_reply_keeps_its_verdict_through_the_last_edit(said, verdict, kept):
+def test_a_reply_goes_through_the_last_edit_or_stays_as_it_was(said, verdict, kept):
+    asked = []
     reply = dict(body="Old", guess="G", code="print(0.3149)", output="0.3149")
-    assert fn.last_reply_edit(lambda p: said, reply, "The thread.", lambda p: verdict)["body"] == kept
+    assert fn.last_reply_edit(lambda p: asked.append(p) or said, reply, "The thread.", lambda p: verdict, "You are Unix Pipe.")["body"] == kept
+    assert asked[0].startswith("You are Unix Pipe.")
