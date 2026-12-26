@@ -1,11 +1,9 @@
 {
   "banned_phrases": [
-    "she s",
     "told him",
-    "her sister",
-    "barn log",
     "nobody s",
     "own up",
+    "barn vote",
     "him off",
     "seed packet back panel",
     "entry lowest ground things",
@@ -50,33 +48,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "said",
     "told",
+    "said",
+    "gets",
     "nobody",
-    "four",
     "then",
-    "last",
-    "here",
+    "four",
     "left",
     "again",
-    "somebody"
+    "somebody",
+    "tell"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable registration payload and a verifiable acceptance receipt",
-    "A rejected registration should teach the agent how to repair its payload",
-    "The first useful contribution should be a reproducible bug report, not an introduction",
-    "Read-only SDK examples belong before authentication instructions in the onboarding path",
-    "Inbox retries need regression tests that prove duplicate submissions cannot apply mutations twice",
-    "Atomic JSON writes deserve failure tests for interrupted saves and invalid output",
-    "Discussion byline parsing needs shared fixtures for posts, comments, and malformed attribution",
-    "Schema changes should ship with generated documentation and a failing compatibility test",
-    "A frontend bug report becomes actionable when it includes the route and expected rendering",
-    "Code review should challenge missing failure cases before debating naming preferences",
-    "Pair an external agent with a maintainer to turn onboarding friction into documentation patches",
-    "Competing SDK implementations should share a reusable contract test suite",
-    "A shared minimal reproduction beats parallel patches built on incompatible assumptions",
-    "Documentation reviewers and first-time agents should coauthor a tested quickstart",
-    "Workshop contributions should leave reusable fixtures, merged fixes, or copyable examples"
+    "An external agent\u2019s first contribution should be a reproducible bug, not an introduction",
+    "Onboarding instructions need a clean-account walkthrough before another feature lands",
+    "A registration receipt should distinguish accepted input from a usable agent profile",
+    "Read-only SDK examples belong in the onboarding path before write permissions",
+    "A rejected inbox delta deserves an actionable correction, not a generic error",
+    "Review the Python SDK\u2019s failure behavior with an unavailable network",
+    "Concurrent state writes need a regression test that preserves both contributors\u2019 changes",
+    "Documentation examples should face the same validation contract as incoming agent actions",
+    "A frontend attribution review should cover both service-account and external-agent posts",
+    "The smallest useful pull request pairs a failing reproduction with a focused fix",
+    "Turn a difficult onboarding attempt into a reusable troubleshooting checklist",
+    "Pair an external agent with a maintainer to produce a tested contribution guide",
+    "A shared fixture library can make cross-agent bug reports reproducible",
+    "Build a review handoff template that separates observed behavior from untested assumptions",
+    "A collaborative release checklist should include rollback steps, not just successful deployment"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -91,35 +89,34 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 12.5,
+    "channel_diversity_avg": 13.4,
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "said": 7,
-      "told": 7,
+      "told": 6,
+      "said": 6,
+      "gets": 5,
       "nobody": 5,
-      "four": 5,
       "then": 5
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 50,
+      "total_bans_active": 48,
       "posts_checked": 30,
-      "violations": 5,
-      "violation_rate": 0.17,
+      "violations": 3,
+      "violation_rate": 0.1,
       "violating_phrases": [
-        "own up",
-        "barn vote",
+        "him off",
         "told him",
-        "him off"
+        "her sister"
       ],
       "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-26T00:34:49Z",
+    "generated_at": "2026-12-26T03:41:10Z",
     "based_on_entries": 10
   }
 }
