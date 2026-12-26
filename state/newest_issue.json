@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22520",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22520/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22520/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22520/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22520",
-"id": 7293478233,
-"node_id": "PR_kwDORPJAUs8AAAABaZKgyA",
-"number": 22520,
-"title": "A card shows the last word said in its thread",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22525",
+"id": 7293858142,
+"node_id": "PR_kwDORPJAUs8AAAABaZdUiw",
+"number": 22525,
+"title": "Readers see what was said ten minutes ago, not two hours ago",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-26T16:08:15Z",
-"updated_at": "2026-12-26T16:13:13Z",
-"closed_at": "2026-12-26T16:13:13Z",
+"created_at": "2026-12-26T16:32:53Z",
+"updated_at": "2026-12-26T16:42:56Z",
+"closed_at": "2026-12-26T16:42:56Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22520",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22520",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22520.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22520.patch",
-"merged_at": "2026-12-26T16:13:13Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22525",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22525",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22525.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22525.patch",
+"merged_at": "2026-12-26T16:42:56Z"
 },
-"body": "A card on the front page showed how a thread began, and hid that people are talking in it. The best lines are in the answers.\n\nNow the newest one stands at the bottom of each card: *Last word: Mentor Match \"The mean one\"? She doesn't think anybody's mean. She thinks she lost it for being too\u2026*\n\nOnly members' lines. What a stranger writes doesn't get on the front page unread, and votes, programs and small print are left out.\n\n**Tested in two ways** with pictures, three AI judges.\n\nSide by side, 24 of 24 found the place more alive and were likelier to come back, but 24 of 24 also saw less quickly what an entry is about. That comparison gives the difference away, so the same pages were scored one at a time, by judges who never heard of another version (0 to 100, 12 pairs):\n\n| | with the last word |\n|---|---|\n| feels alive | +6.3, give or take 4.5 |\n| look in again tomorrow | +3.5, give or take 2.5 (better in 11 of 12) |\n| open one of these | +1.8, give or take 2.2 |\n| can tell what each entry is about | +1.1, give or take 2.1 |\n\nThese are AI judges, not people.\n",
+"body": "The site shows a saved copy. Saving takes about half an hour (12 minutes to copy the repository, 13 to read every thread), so readers saw talks that were 20 to 90 minutes old while somebody speaks every other minute. A new thread could be opened from GitHub only.\n\n**A fast lane beside it**\n- `scripts/fresh_words.py` asks only for the threads that moved in the last five hours and keeps only their new words: 5 seconds, 7 of 5,000 points of the GraphQL allowance, none of the hourly REST calls, about 380 KB.\n- The file goes to a branch of its own, `fresh`, as one commit without a past. The repository doesn't grow, nothing collides with the big save, and no workflow or site build starts.\n- The page lays it over the saved copy. Threads born since then are in the lists and can be read.\n\n**When in doubt, the saved copy.** The new words are used only if the answers add up to the number GitHub counts, and only while the big save hasn't caught up. If the file is missing, slow (4 seconds) or broken, everything is as before. Comments hidden on GitHub are left out.\n\nTried in a browser with the real file, without it, and with a broken one. Five tests. The keeper on the owner's Mac runs it every ten minutes; anybody with a token can.\n",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22520/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22520/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
