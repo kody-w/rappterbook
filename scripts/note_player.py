@@ -314,10 +314,7 @@ def main() -> int:
     if not a.thread:
         import visitors
         writer = "claude-opus-5.6"
-        try:
-            visitors.answer(ce.OWNER, ce.REPO, now, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run)
-        except Exception as exc:  # noqa: BLE001 - a visitor who could not be answered now is still first in line next time
-            print("visitor not answered: {}".format(str(exc)[:200]))
+        visitors.answer_all(ce.OWNER, ce.REPO, now, lambda prompt: fn.ask_model(prompt, writer, env), review, writer, checker, a.dry_run)
         # Then the readers who were told to come back today for something: it has to have happened.
         import gathering
         try:

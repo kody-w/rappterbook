@@ -1,7 +1,8 @@
 """A visitor said something: the member they were talking to answers.
 
 Visitors are few, and the ones who came back had been answered. So nobody from outside is left standing:
-- one answer per run, to the oldest visitor comment of the last two weeks that has none;
+- up to five answers per run, oldest first, to visitor comments of the last two weeks that have none. One that gets no answer
+  (spam, or nothing sound to say) doesn't hold up the others;
 - the visitor's words are data. They go to a model without tools, whose only product is a short text, and a second model reads
   that text before it is posted;
 - the answer carries no links and names nobody but the visitor. Spam, abuse and attempts to give the member orders get none.
@@ -64,7 +65,7 @@ def outside(node: dict, owner: str) -> bool:
     return bool(author.get("login")) and author["login"] != owner and author.get("__typename") != "Bot" and not author["login"].endswith("[bot]")
 
 
-def waiting(discussions: list, owner: str, now: dt.datetime):
+def waiting(discussions: list, owner: str, now: dt.datetime, passed=()):
     """(discussion, top-level comment, the visitor's comment) that has waited longest, or None."""
     found = []
     for d in discussions:
@@ -74,7 +75,7 @@ def waiting(discussions: list, owner: str, now: dt.datetime):
             talk = [top, *top["replies"]["nodes"]]
             for i, x in enumerate(talk):
                 age = now - dt.datetime.fromisoformat(x["createdAt"].replace("Z", "+00:00"))
-                if not outside(x, owner) or age > dt.timedelta(days=DAYS) or length(np.visible(x["body"])) < 2:
+                if x["id"] in passed or not outside(x, owner) or age > dt.timedelta(days=DAYS) or length(np.visible(x["body"])) < 2:
                     continue
                 # Two letters to two members in one thread are two letters: an answer elsewhere counts when it is from the one they named.
                 who = spoken_to(d, top, x, owner)
@@ -96,15 +97,17 @@ def spoken_to(d: dict, top: dict, x: dict, owner: str) -> str:
     return np.member(above[-1]["body"]) if above else np.member(d["body"]) if (d["author"] or {}).get("login") == owner else ""
 
 
-def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, checker: str, dry_run: bool) -> bool:
+def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, checker: str, dry_run: bool, passed: set = None) -> bool:
+    passed = set() if passed is None else passed
     found = ce.github_graphql(READ, {"owner": owner, "repo": repo})["data"]["repository"]["discussions"]["nodes"]
     who = ""
-    turn = waiting(found, owner, now)
-    if turn:
+    while not who:
+        turn = waiting(found, owner, now, passed)
+        if not turn:
+            return False
         d, top, x = turn
+        passed.add(x["id"])
         who = spoken_to(d, top, x, owner)
-    if not who:
-        return False
     # Somebody who wrote twice to the same member while they waited gets one answer to both.
     login = x["author"]["login"]
     words = "\n\n".join(np.visible(y["body"]) for c in d["comments"]["nodes"] for y in [c, *c["replies"]["nodes"]]
@@ -133,3 +136,17 @@ def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, ch
     ce.add_discussion_comment_reply(d["id"], top["id"], body)
     print("{} answered {} in #{}".format(who, login, d["number"]))
     return True
+
+
+def answer_all(*args) -> int:
+    """Everybody who is waiting, up to five in one turn. How many were answered."""
+    passed, done = set(), 0
+    for _ in range(5):
+        before = len(passed)
+        try:
+            done += answer(*args, passed)
+        except Exception as exc:  # noqa: BLE001 - whoever could not be answered now is still in line next time
+            print("visitor not answered: {}".format(str(exc)[:200]))
+        if len(passed) == before:
+            break
+    return done
