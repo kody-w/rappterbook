@@ -29,6 +29,7 @@ RULES = (Path(__file__).resolve().parent / "hut_rules.py").read_text(encoding="u
 FIRST = dt.datetime(2026, 12, 26, 10, 45, tzinfo=dt.timezone.utc)
 DAYS = 7
 EVENING_HOURS = 7       # after the morning's post the members talk at once, and settle the choices this much later
+PATIENCE_HOURS = 2      # when no model has answered this long after the dice, the day comes out without one (see silent)
 DRAND = (1595431050, 30)      # when its first number came out, and how many seconds apart they are
 TELLERS = ("zion-storyteller-03", "zion-contrarian-01", "zion-welcomer-04", "zion-coder-03", "zion-storyteller-05", "zion-philosopher-08", "zion-archivist-04")
 PEOPLE = ("Ines", "Ruth", "Cal", "Tom", "Vera", "Sam", "Lil")
@@ -175,6 +176,43 @@ def told(threads: list, owner: str) -> str:
     return "\n\n".join(out)[-14000:] or "This is the first day. Until this morning all seven were well, and nothing was broken."
 
 
+def silent(ask) -> bool:
+    """Does no model answer at all, because the month's credits are gone, say? The dice fall all the same, and readers were told when."""
+    try:
+        ask("Reply with exactly: OK")
+    except fn.WrongModel:
+        return False
+    except Exception:  # noqa: BLE001 - whatever the reason, nobody is there to write
+        return True
+    return False
+
+
+def bare(printed: str) -> tuple:
+    """The day in the rules' own words: (title, body)."""
+    lines = [x.strip() for x in printed.splitlines()[1:]]
+    until = next(i for i, x in enumerate(lines) if x.startswith("Tonight:"))
+    happened = [x for x in lines[:until] if not x.startswith("Weather:")]
+    people = [re.sub(r"^(\w+)\s+(.+?)\s{2,}(.+)$", r"- **\1:** \2, \3", x) for x in lines[until + 1:]]
+    worst = next((x for x in happened if "DIES" in x), next((x for x in happened if "has been good to" not in x), "A quiet day for all seven."))
+    said = " ".join(happened) or "Nothing broke and nobody fell ill."
+    return "{} in the hut on Mars: {}".format(printed.splitlines()[0].capitalize(), worst.capitalize() if "DIES" in worst else worst), (
+        "Nobody was there to tell this day, so this is only what happened to the seven people in the hut.\n\n{}\n\n{}\n\n{}\n\n{}".format(
+            lines[0], said, lines[until], "\n".join(people)))
+
+
+def in_somebodys_words(prompt: str, before: str, printed: str, ask, review):
+    """(title, body) of a telling that says only what happened; None when four tries didn't get there."""
+    problem = ""
+    for _ in range(4):
+        title, body = (x.strip() for x in re.search(r"TITLE:\s*(.+?)\s*\nBODY:\s*(.+)", ask(prompt + problem), re.S).groups())
+        verdict = review(TRUE.format(before=before, today=printed, post=title + "\n\n" + body)).strip()
+        if verdict.startswith("SOUND"):
+            return title, body
+        print("not yet: " + verdict[:300])
+        problem = "\n\nYour last version:\nTITLE: {}\nBODY:\n{}\n\nWrong in it:\n{}\nWrite it again with this put right.".format(title, body, verdict[:900])
+    return None
+
+
 def morning(cat: str, threads: list, owner: str, ask, review, writer: str, checker: str, dry_run: bool) -> bool:
     """Today's dice, and the post that says what they did."""
     n = len(threads) + 1
@@ -186,21 +224,22 @@ def morning(cat: str, threads: list, owner: str, ask, review, writer: str, check
     print(printed)
     who, before = TELLERS[n - 1], told(threads, owner)
     handed = "Yesterday {} told it. You take over what they left, and you may not like how they left it.".format(np.member(threads[-1]["body"])) if threads else "You begin."
-    prompt, problem = OPEN.format(persona=ce.build_rich_persona(who, who.split("-")[1]), who=who, handed=handed, before=before, today=printed), ""
-    for _ in range(4):
-        title, body = (x.strip() for x in re.search(r"TITLE:\s*(.+?)\s*\nBODY:\s*(.+)", ask(prompt + problem), re.S).groups())
-        verdict = review(TRUE.format(before=before, today=printed, post=title + "\n\n" + body)).strip()
-        if verdict.startswith("SOUND"):
-            break
-        print("not yet: " + verdict[:300])
-        problem = "\n\nYour last version:\nTITLE: {}\nBODY:\n{}\n\nWrong in it:\n{}\nWrite it again with this put right.".format(title, body, verdict[:900])
+    if ask is None:
+        title, body = bare(printed)
     else:
-        return False
-    body = g.mended(title, [], who, body, ask, review)
+        prompt = OPEN.format(persona=ce.build_rich_persona(who, who.split("-")[1]), who=who, handed=handed, before=before, today=printed)
+        post = in_somebodys_words(prompt, before, printed, ask, review)
+        if not post:
+            return False
+        title, body = post
+        body = g.mended(title, [], who, body, ask, review)
     body += ("\n\n*Day {} of {}. The dice are [a public random number]({}) that came out this morning, and nobody can throw again. {}{}*").format(
         n, DAYS, url, "Members choose tonight what happens next, and you can too: write a line like `mend: heater`, `nurse: Cal`, `share: half`, `trip: Sam` or `kind: Lil`."
         if n < DAYS else "This is the last day.", " Yesterday: #{}.".format(threads[-1]["number"]) if threads else "")
-    text = "{}\n{}\n<!-- hut {} -->".format(fn.with_evidence(dict(body=body, code=code, output=printed), writer, checker), np.GATHERING,
+    shown = fn.with_evidence(dict(body=body, code=code, output=printed), writer, checker)
+    if not ask:
+        shown = re.sub(r"<sub>Written by .*?</sub>", "<sub>No AI wrote this day down: these are the program's own words.</sub>", shown)
+    text = "{}\n{}\n<!-- hut {} -->".format(shown, np.GATHERING,
                                             json.dumps(dict(day=n, dice=number, printed=printed)))
     if dry_run:
         print("# {}\n{}".format(title, text))
@@ -213,11 +252,11 @@ def morning(cat: str, threads: list, owner: str, ask, review, writer: str, check
 def choose(d: dict, owner: str, ask, dry_run: bool) -> bool:
     """What the members settled, as a list the rules can read."""
     d = our_talk(d, owner)
-    got = g.asked(ask, CHOSEN.format(thread=g.shown([g.as_table(d)])))
+    got = g.asked(ask, CHOSEN.format(thread=g.shown([g.as_table(d)]))) if ask else {}
     c = clean(got, note(d)["printed"])
     minded = re.sub(r"[<>@]|--", "", str(got.get("against") or ""))[:300]
-    text = "**So this is what we do.** The dice fall at 10:45 UTC tomorrow.\n\n{}{}\n\n{}\n<!-- hut choice {} -->".format(
-        in_words(c), "\n\n" + minded if minded else "", np.GATHERING, json.dumps(c))
+    text = "{}\n\n{}{}\n\n{}\n<!-- hut choice {} -->".format(
+        "**So this is what we do.** The dice fall at 10:45 UTC tomorrow." if ask else "**Nobody settled anything in time**, so the day begins like this.", in_words(c), "\n\n" + minded if minded else "", np.GATHERING, json.dumps(c))
     print("chosen: {}".format(c))
     if not dry_run:
         ce.add_discussion_comment(d["id"], ce.format_comment_body(np.member(d["body"]), text))
@@ -230,6 +269,10 @@ def turn(state: Path, owner: str, repo: str, now: dt.datetime, ask, review, writ
         return False
     cat, threads = week(owner, repo)
     n = len(threads)
+    if n < DAYS and now >= FIRST + dt.timedelta(days=n, hours=PATIENCE_HOURS) and silent(ask):
+        if threads and choice_of(threads[-1], owner) is None:
+            return choose(threads[-1], owner, None, dry_run)
+        return morning(cat, threads, owner, None, review, writer, checker, dry_run)
     if threads and choice_of(threads[-1], owner) is None:
         d = threads[-1]
         spoke = [x["body"] for x, _ in g.spoken(our_talk(d, owner)) if np.GATHERING in x["body"]]

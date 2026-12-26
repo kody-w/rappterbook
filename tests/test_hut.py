@@ -104,3 +104,23 @@ def test_an_ordinary_evening_leaves_the_hut_alone():
     d = day(1)
     d["body"] += "\n\n<details><summary>s</summary>\n\nprint(1)\n</details>\n\n<sub>Written by a. Checked by b.</sub>"
     assert g.ours(d, "owner") and g.table([d], "owner", hut.FIRST + 48 * HOUR) is None
+
+
+def test_a_day_comes_out_when_no_model_answers(monkeypatch, tmp_path, capsys):
+    def gone(prompt): raise RuntimeError("no credits left")
+    said = []
+    monkeypatch.setattr(hut, "dice", lambda n: (DICE[n - 1], "https://api.drand.sh/public/%d" % n))
+    monkeypatch.setattr(hut.ce, "add_discussion_comment", lambda i, text: said.append(text))
+    monkeypatch.setattr(g, "gather", lambda *a, **k: gone(""))
+    talked = day(1, node("Oh no. <!-- gathering -->"))
+    turn = lambda threads, hours, dry: monkeypatch.setattr(hut, "week", lambda *a: ("cat", threads)) or hut.turn(  # noqa: E731
+        tmp_path, "owner", "repo", hut.FIRST + hours * HOUR, gone, gone, "a", "b", dry)
+    with pytest.raises(RuntimeError):       # a short silence is waited out
+        turn([talked], 25, False)
+    assert turn([talked], 27, False) and "Nobody settled anything in time" in said[0]
+    chosen = day(1, node(said[0]))
+    assert hut.choice_of(chosen, "owner") == dict.fromkeys(hut.MAY)
+    assert turn([chosen], 27, True)
+    post = capsys.readouterr().out.split("# Day 2 in the hut on Mars: ")[1]
+    assert "No AI wrote this day down" in post and "Written by" not in post
+    assert "- **Tom:** " in post and hut.MARK.search(post)

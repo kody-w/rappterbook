@@ -123,6 +123,8 @@ def _load_latest_delta(frame: int | None = None) -> tuple[int, dict]:
             merged["comments_added"].extend(d.get("comments_added", []))
             merged["agents_activated"].extend(d.get("agents_activated", []))
             merged["observations"].update(d.get("observations", {}))
+            if d.get("completed_at"):
+                merged["completed_at"] = max(d["completed_at"], merged.get("completed_at", ""))
         except (json.JSONDecodeError, OSError, TypeError):
             continue
 
