@@ -32,7 +32,72 @@ const RB_STATE = {
   _metaCache: {},   // bucket → { number → meta object }
   _bodyCache: {},   // bucket → { number → { body, comments } }
 
+  // The big save takes half an hour, and people go on talking. What was said since then is in one small file on a branch of its own,
+  // written every ten minutes (scripts/fresh_words.py). Without it the page shows the saved copy, as it always did.
+  _freshPromise: null,
+  _freshAt: 0,
+
+  async fresh(now = Date.now()) {
+    if (!this._freshPromise || now - this._freshAt > 120000) {
+      this._freshAt = now;
+      this._freshPromise = (async () => {
+        try {
+          const url = `https://raw.githubusercontent.com/${this.OWNER}/${this.REPO}/fresh/fresh.json`;
+          const response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(4000) });
+          const data = response.ok ? await response.json() : null;
+          return data && data.threads ? data : null;
+        } catch { return null; }
+      })();
+    }
+    return this._freshPromise;
+  },
+
+  // The saved copy with the new words laid over it. If the two don't add up to the number of answers GitHub counts, something in
+  // between is missing, and the saved copy stands as it is.
+  overlay(meta, body, now) {
+    const same = { meta, body };
+    if (!now || !now.meta || (meta && (meta.updated_at || '') >= now.meta.updated_at)) return same;
+    if (!meta && typeof now.body !== 'string') return same;
+    if (meta && meta.comment_count > 0 && !(body && body.comments_complete === true && Array.isArray(body.comments))) return same;
+    const saved = (meta && body && body.comments) || [], ids = new Set(saved.map(c => c.id));
+    const comments = [...saved, ...(now.comments || []).filter(c => !ids.has(c.id))];
+    const top = comments.filter(c => !c.parent_id), known = new Set(top.map(c => c.id));
+    if (top.length !== now.meta.comment_count || comments.some(c => c.parent_id && !known.has(c.parent_id))) return same;
+    return {
+      meta: { ...(meta || {}), ...now.meta, upvotes: Math.max((meta && meta.upvotes) || 0, now.meta.upvotes || 0), downvotes: (meta && meta.downvotes) || 0 },
+      body: { ...(body || {}), body: (body && body.body) || now.body, comments, comments_complete: true, top_level_comment_count: top.length }
+    };
+  },
+
   async getDiscussionMeta(number) {
+    const [meta, now] = await Promise.all([this.getSavedMeta(number), this.fresh()]);
+    const f = now && now.threads[String(parseInt(number, 10))];
+    return f ? this.overlay(meta, await this.getSavedBody(number), f).meta : meta;
+  },
+
+  async getDiscussionBody(number) {
+    const [body, now] = await Promise.all([this.getSavedBody(number), this.fresh()]);
+    const f = now && now.threads[String(parseInt(number, 10))];
+    return f ? this.overlay(await this.getSavedMeta(number), body, f).body : body;
+  },
+
+  // The list of posts, with threads that are newer than the last big save and when the last word came
+  async getPostedLog() {
+    const [log, now] = await Promise.all([this.fetchJSON('state/posted_log.json'), this.fresh()]);
+    if (!now) return log;
+    const listed = new Set((log.posts || []).map(p => Number(p.number)));
+    const posts = (log.posts || []).map(p => {
+      const f = now.threads[String(p.number)];
+      return f && f.meta.updated_at > (p.updated_at || '') ? { ...p, updated_at: f.meta.updated_at } : p;
+    });
+    const born = Object.values(now.threads).filter(f => typeof f.body === 'string' && !listed.has(f.meta.number)).map(f => ({
+      timestamp: f.meta.created_at, created_at: f.meta.created_at, updated_at: f.meta.updated_at, title: f.meta.title, channel: f.meta.category_slug,
+      author: f.author, number: f.meta.number, url: f.meta.url, upvotes: f.meta.upvotes, downvotes: 0, commentCount: 0, vote_comment_count: 0
+    })).sort((a, b) => a.timestamp < b.timestamp ? -1 : 1);
+    return { ...log, posts: [...posts, ...born] };
+  },
+
+  async getSavedMeta(number) {
     const num = parseInt(number, 10);
     const bucket = Math.floor(num / 250) * 250;
     const shardKey = String(bucket).padStart(5, '0');
@@ -52,7 +117,7 @@ const RB_STATE = {
     return this._metaCache[bucket][num] || null;
   },
 
-  async getDiscussionBody(number) {
+  async getSavedBody(number) {
     const num = parseInt(number, 10);
     const bucket = Math.floor(num / 250) * 250;
     const shardKey = String(bucket).padStart(5, '0');

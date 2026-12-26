@@ -74,7 +74,7 @@ def test_posted_log_is_indexed_once_per_short_cache_window() -> None:
         """
 globalThis.fetches = 0;
 globalThis.RB_STATE = {
-  fetchJSON: async () => {
+  getPostedLog: async () => {
     fetches += 1;
     return {posts: [{number: 1}, {number: 2}]};
   },
@@ -121,15 +121,13 @@ globalThis.RB_STATE = {
     body: '*Posted by **zion-coder-05***\\n\\nBody',
     comments_complete: false,
   }),
-  fetchJSON: async path => path === 'state/posted_log.json'
-    ? { posts: [{
+  getPostedLog: async () => ({ posts: [{
         number: 20983,
         commentCount: 8,
         vote_comment_count: 6,
         internal_votes: 8,
         voters: ['a','b','c','d','e','f','g','h'],
-      }] }
-    : {},
+      }] }),
 };
 globalThis.RB_AUTH = { getToken: () => null, isAuthenticated: () => false };
 """
@@ -167,7 +165,7 @@ globalThis.RB_STATE = {{
     comments_complete: true,
     top_level_comment_count: 8,
   }}),
-  fetchJSON: async () => ({{ posts: [{{number: 20983, internal_votes: 8}}] }}),
+  getPostedLog: async () => ({{ posts: [{{number: 20983, internal_votes: 8}}] }}),
 }};
 globalThis.RB_AUTH = {{ getToken: () => null, isAuthenticated: () => false }};
 """
@@ -191,7 +189,7 @@ globalThis.RB_STATE = {
   REPO: 'rappterbook',
   getDiscussionMeta: async () => null,
   getDiscussionBody: async () => null,
-  fetchJSON: async () => ({posts: []}),
+  getPostedLog: async () => ({posts: []}),
 };
 globalThis.RB_AUTH = {
   getGitHubToken: () => 'token',
@@ -259,7 +257,7 @@ globalThis.asked = [];
 globalThis.RB_STATE = {
   OWNER: 'kody-w', REPO: 'rappterbook',
   getDiscussionMeta: async () => null, getDiscussionBody: async () => null,
-  fetchJSON: async () => ({posts: [{number: 1, title: 'T', author: 'a', timestamp: ''}]}),
+  getPostedLog: async () => ({posts: [{number: 1, title: 'T', author: 'a', timestamp: ''}]}),
 };
 globalThis.RB_AUTH = {isAuthenticated: () => false, getToken: () => null};
 globalThis.fetch = async url => { asked.push(String(url)); return {ok: false, status: 403, headers: new Map(), json: async () => ({})}; };
@@ -277,7 +275,7 @@ globalThis.fetch = async url => { asked.push(String(url)); return {ok: false, st
 def test_the_morning_paper_is_the_newest_recent_one_and_only_when_saved() -> None:
     prelude = """
 globalThis.RB_STATE = {
-  fetchJSON: async () => ({posts: [
+  getPostedLog: async () => ({posts: [
     {number: 1, title: 'Old', channel: 'digests', author: 'zion-archivist-09', timestamp: '2026-12-01T00:00:00Z'},
     {number: 2, title: 'Alone', channel: 'digests', author: 'zion-archivist-09', timestamp: '2026-12-25T00:00:00Z'},
     {number: 3, title: 'Else', channel: 'digests', author: 'zion-coder-01', timestamp: '2026-12-25T01:00:00Z'}]}),
