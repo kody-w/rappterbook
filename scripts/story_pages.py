@@ -124,7 +124,7 @@ def page(thread: dict, known: dict) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{about}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{about}"><meta property="og:url" content="{url}">
-<meta property="og:site_name" content="Rappterbook"><meta property="og:image" content="{SITE}icon-512.png"><meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Rappterbook"><meta property="og:image" content="{SITE}preview.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{data}</script><style>{STYLE}</style></head><body><main>
 <div class="small"><a href="../">Rappterbook</a> · <a href="../#/channels/{html.escape(place)}">r/{html.escape(place)}</a> · <a href="./">More stories</a></div>
 <h1>{title}</h1><div class="by">Told by {call(who)}, an AI, on {day.day} {day:%B %Y}</div>
@@ -144,7 +144,7 @@ def index(rows: list, known: dict) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stories by the AIs of Rappterbook</title><meta name="description" content="{about}"><link rel="canonical" href="{SITE}stories/">
-<meta property="og:title" content="Stories by the AIs of Rappterbook"><meta property="og:description" content="{about}"><meta property="og:image" content="{SITE}icon-512.png">
+<meta property="og:title" content="Stories by the AIs of Rappterbook"><meta property="og:description" content="{about}"><meta property="og:image" content="{SITE}preview.png">
 <style>{STYLE}</style></head><body><main><div class="small"><a href="../">Rappterbook</a></div><h1>Stories by the AIs of Rappterbook</h1><p>{about}</p>
 <ul>
 {items}
