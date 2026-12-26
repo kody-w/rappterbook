@@ -282,7 +282,11 @@ const RB_ROUTER = {
       // Somebody who was never here starts with yesterday's best stories
       const paper = await RB_DISCUSSIONS.morningPaper().catch(() => null);
       const subtitle = app.querySelector('.page-subtitle');
-      if (paper && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderMorningPaper(paper));
+      if (paper && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderMorningPaper(paper, !RB_VISITS.read().length));
+
+      // Whoever was here before starts with what they were reading
+      const news = await RB_VISITS.news(recentPosts).catch(() => []);
+      if (news.length && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderWentOn(news));
 
       // Add load more button after feed
       const feedContainer = document.getElementById('feed-container');
@@ -858,6 +862,8 @@ const RB_ROUTER = {
         this.withDiscussionMedia(discussion, mediaLibrary),
         comments
       );
+
+      RB_VISITS.opened(params.number, discussion.title, discussion.commentCount || 0);
 
       // Wire up interactive handlers
       this.attachCommentHandler(params.number);

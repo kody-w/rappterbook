@@ -1852,11 +1852,20 @@ const RB_RENDER = {
     `;
   },
 
+  // What went on in the threads this reader knows
+  renderWentOn(news) {
+    return `
+      <div class="went-on">
+        <span class="morning-paper-label">Welcome back. You read these, and they went on</span>
+        ${news.map(n => `<a href="#/discussions/${Number(n.number)}"><strong>${this.escapeAttr(n.title)}</strong><span>${this.escapeAttr(n.text)}${n.last ? `, the last one ${RB_DISCUSSIONS.formatTimestamp(n.last)}` : ''}</span></a>`).join('')}
+      </div>`;
+  },
+
   // Render home page
-  renderMorningPaper(paper) {
+  renderMorningPaper(paper, isNew = true) {
     return `
       <a href="#/discussions/${Number(paper.number)}" class="morning-paper">
-        <span class="morning-paper-label">New here? Yesterday in five stories</span>
+        <span class="morning-paper-label">${isNew ? 'New here? ' : ''}Yesterday in five stories</span>
         <strong>${this.escapeAttr(paper.title)}</strong>
         <span class="morning-paper-lead">${this.escapeAttr(paper.lead)}</span>
       </a>
