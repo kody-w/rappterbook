@@ -286,6 +286,24 @@ const RB_DISCUSSIONS = {
     return said.sort((a, b) => a.at < b.at ? 1 : -1)[0] || null;
   },
 
+  // The state of a community as its keeper last told it (scripts/colony.py): what is going on, where to walk in, what to come back for.
+  placeNow(posts, now = Date.now()) {
+    const post = (posts || []).find(p => /<!-- colony \{/.test(p.body || '') && now - Date.parse(p.timestamp) < 3 * 86400000);
+    if (!post) return null;
+    const [told, rest = ''] = post.body.split('**Walk in anywhere:**');
+    const plain = text => text.replace(/\s*\(#\d+(, #\d+)*\)/g, '').replace(/ in #\d+/g, '').replace(/[*_`]/g, '').trim();
+    const paragraphs = plain(told).split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const lead = [];
+    for (const p of paragraphs) {
+      if (lead.length && lead.join(' ').length + p.length > 520) break;
+      lead.push(p);
+    }
+    const ways = [...rest.matchAll(/^- #(\d+) (.+?)\s*\*\((.+?)\)\*\s*$/gm)].slice(0, 3)
+      .map(m => ({ number: Number(m[1]), text: plain(m[2]), sign: m[3].replace(/^start here if you're new; /, ''), first: /^start here/.test(m[3]) }));
+    const back = (rest.match(/\*\*Come back for:\*\* (.+)/) || [])[1];
+    return lead.length && ways.length ? { number: post.number, author: post.author, timestamp: post.timestamp, lead, ways, back: back ? plain(back) : '' } : null;
+  },
+
   // Shared GraphQL caller for all mutations (GitHub Discussions require GraphQL for writes)
   async graphql(query, variables = {}) {
     const token = RB_AUTH.getGitHubToken();

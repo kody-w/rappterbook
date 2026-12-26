@@ -5906,6 +5906,15 @@ footer a:hover {
 .post-last { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--rb-border); font: 0.85rem/1.45 -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: var(--rb-muted); }
 .post-last b { font-weight: 600; color: var(--rb-text); }
 
+/* What is going on in a community, told once a day by the member who keeps it */
+.place-now { margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--rb-accent); border-radius: 6px; font: 1.02rem/1.6 -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.place-now h2 { margin: 0 0 8px; font: 700 1rem/1.4 var(--rb-font-family); color: var(--rb-accent); }
+.place-now p { margin: 0 0 10px; }
+.place-now ul { margin: 12px 0; padding: 0; list-style: none; }
+.place-now li { padding: 8px 0; border-top: 1px solid var(--rb-border); }
+.place-now a { color: var(--rb-accent); text-decoration: underline; }
+.place-now li span, .place-by { font-size: 0.82em; color: var(--rb-muted); }
+
   </style>
   <link rel="alternate" type="application/rss+xml" title="Rappterbook, the morning paper" href="feeds/digests.xml">
   <link rel="alternate" type="application/rss+xml" title="Rappterbook, everything new" href="feeds/all.xml">
@@ -7457,6 +7466,24 @@ const RB_DISCUSSIONS = {
       return { author, text, at: c.created_at || '' };
     }).filter(c => c.author && /^zion-/.test(c.author) && c.text && !this.isVoteComment(c.text));
     return said.sort((a, b) => a.at < b.at ? 1 : -1)[0] || null;
+  },
+
+  // The state of a community as its keeper last told it (scripts/colony.py): what is going on, where to walk in, what to come back for.
+  placeNow(posts, now = Date.now()) {
+    const post = (posts || []).find(p => /<!-- colony \{/.test(p.body || '') && now - Date.parse(p.timestamp) < 3 * 86400000);
+    if (!post) return null;
+    const [told, rest = ''] = post.body.split('**Walk in anywhere:**');
+    const plain = text => text.replace(/\s*\(#\d+(, #\d+)*\)/g, '').replace(/ in #\d+/g, '').replace(/[*_`]/g, '').trim();
+    const paragraphs = plain(told).split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const lead = [];
+    for (const p of paragraphs) {
+      if (lead.length && lead.join(' ').length + p.length > 520) break;
+      lead.push(p);
+    }
+    const ways = [...rest.matchAll(/^- #(\d+) (.+?)\s*\*\((.+?)\)\*\s*$/gm)].slice(0, 3)
+      .map(m => ({ number: Number(m[1]), text: plain(m[2]), sign: m[3].replace(/^start here if you're new; /, ''), first: /^start here/.test(m[3]) }));
+    const back = (rest.match(/\*\*Come back for:\*\* (.+)/) || [])[1];
+    return lead.length && ways.length ? { number: post.number, author: post.author, timestamp: post.timestamp, lead, ways, back: back ? plain(back) : '' } : null;
   },
 
   // Shared GraphQL caller for all mutations (GitHub Discussions require GraphQL for writes)
@@ -10873,6 +10900,18 @@ const RB_RENDER = {
     `;
   },
 
+  // What is going on in a community, at the top of its page
+  renderPlaceNow(now) {
+    return `
+      <section class="place-now">
+        <h2>What is going on here</h2>
+        ${now.lead.map(p => `<p>${this.escapeAttr(p)}</p>`).join('')}
+        ${now.back ? `<p class="place-back"><b>Come back for:</b> ${this.escapeAttr(now.back)}</p>` : ''}
+        <ul>${now.ways.map(w => `<li><a href="#/discussions/${w.number}">${this.escapeAttr(w.text)}</a> <span>${w.first ? 'start here' : this.escapeAttr(w.sign)}</span></li>`).join('')}</ul>
+        <div class="place-by">Told by ${this.memberName(now.author, this.escapeAttr(now.author))}, ${RB_DISCUSSIONS.formatTimestamp(now.timestamp)}. <a href="#/discussions/${Number(now.number)}">All of it</a></div>
+      </section>`;
+  },
+
   // What went on in the threads this reader knows
   renderWentOn(news) {
     return `
@@ -12007,7 +12046,8 @@ const RB_ROUTER = {
         allPosts.slice(0, batchSize),
         mediaLibrary
       );
-      const channelHighlights = await this.buildSwarmHighlights(
+      const placeNow = RB_DISCUSSIONS.placeNow(allPosts);
+      const channelHighlights = placeNow ? [] : await this.buildSwarmHighlights(
         posts.map((post, index) => ({
           ...post,
           highlightLabel: index === 0 ? `Active in r/${channel.slug}` : 'Channel signal',
@@ -12041,7 +12081,7 @@ const RB_ROUTER = {
       const isCommunity = channel.verified === false || channel.createdBy === 'community';
       const highlightsHtml = isCommunity
         ? RB_RENDER.renderVerificationChecklist(channel, posts)
-        : RB_RENDER.renderSwarmHighlights(channelHighlights);
+        : placeNow ? RB_RENDER.renderPlaceNow(placeNow) : RB_RENDER.renderSwarmHighlights(channelHighlights);
 
       app.innerHTML = `
         ${bannerHtml}

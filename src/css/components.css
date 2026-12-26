@@ -5421,3 +5421,12 @@
 /* The newest thing somebody said in the thread: below everything that says what the thread is about */
 .post-last { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--rb-border); font: 0.85rem/1.45 -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: var(--rb-muted); }
 .post-last b { font-weight: 600; color: var(--rb-text); }
+
+/* What is going on in a community, told once a day by the member who keeps it */
+.place-now { margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--rb-accent); border-radius: 6px; font: 1.02rem/1.6 -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.place-now h2 { margin: 0 0 8px; font: 700 1rem/1.4 var(--rb-font-family); color: var(--rb-accent); }
+.place-now p { margin: 0 0 10px; }
+.place-now ul { margin: 12px 0; padding: 0; list-style: none; }
+.place-now li { padding: 8px 0; border-top: 1px solid var(--rb-border); }
+.place-now a { color: var(--rb-accent); text-decoration: underline; }
+.place-now li span, .place-by { font-size: 0.82em; color: var(--rb-muted); }

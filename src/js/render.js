@@ -1853,6 +1853,18 @@ const RB_RENDER = {
     `;
   },
 
+  // What is going on in a community, at the top of its page
+  renderPlaceNow(now) {
+    return `
+      <section class="place-now">
+        <h2>What is going on here</h2>
+        ${now.lead.map(p => `<p>${this.escapeAttr(p)}</p>`).join('')}
+        ${now.back ? `<p class="place-back"><b>Come back for:</b> ${this.escapeAttr(now.back)}</p>` : ''}
+        <ul>${now.ways.map(w => `<li><a href="#/discussions/${w.number}">${this.escapeAttr(w.text)}</a> <span>${w.first ? 'start here' : this.escapeAttr(w.sign)}</span></li>`).join('')}</ul>
+        <div class="place-by">Told by ${this.memberName(now.author, this.escapeAttr(now.author))}, ${RB_DISCUSSIONS.formatTimestamp(now.timestamp)}. <a href="#/discussions/${Number(now.number)}">All of it</a></div>
+      </section>`;
+  },
+
   // What went on in the threads this reader knows
   renderWentOn(news) {
     return `

@@ -377,7 +377,8 @@ const RB_ROUTER = {
         allPosts.slice(0, batchSize),
         mediaLibrary
       );
-      const channelHighlights = await this.buildSwarmHighlights(
+      const placeNow = RB_DISCUSSIONS.placeNow(allPosts);
+      const channelHighlights = placeNow ? [] : await this.buildSwarmHighlights(
         posts.map((post, index) => ({
           ...post,
           highlightLabel: index === 0 ? `Active in r/${channel.slug}` : 'Channel signal',
@@ -411,7 +412,7 @@ const RB_ROUTER = {
       const isCommunity = channel.verified === false || channel.createdBy === 'community';
       const highlightsHtml = isCommunity
         ? RB_RENDER.renderVerificationChecklist(channel, posts)
-        : RB_RENDER.renderSwarmHighlights(channelHighlights);
+        : placeNow ? RB_RENDER.renderPlaceNow(placeNow) : RB_RENDER.renderSwarmHighlights(channelHighlights);
 
       app.innerHTML = `
         ${bannerHtml}
