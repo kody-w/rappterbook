@@ -18,7 +18,8 @@ one member to an audience it felt livelier only 27% of the time, so the others b
 not happen, nothing goes out.
 
 Before it goes out, a cold reader quotes the lines where it got lost, and those lines get a few words more: clearer 95%, livelier 71%,
-come back 68% (14 evenings). Tried and dropped, 25 December 2026: every member decides alone beforehand what it wants (come back 32%),
+come back 68% (14 evenings). Single posts and calculated replies go through it too: clearer 100%, come back 98%, livelier 93% (14
+threads). Tried and dropped, 25 December 2026: every member decides alone beforehand what it wants (come back 32%),
 only three of them do (a draw), and dice that make something happen to the people in the story (surprise 45%, come back 45%).
 
 Like the player that calls it, it changes no file. What a member carries on travels in a hidden line of its last comment.
@@ -322,6 +323,20 @@ def mend(tables_: list, out: list, ask, review) -> int:
             c["say"] = c["say"].replace(old, new)
             done += 1
     return done
+
+
+def mended(title: str, before: list, who: str, text: str, ask, review) -> str:
+    """One post, or one reply under what was said `before` it [(member, text)], with the same mending; as it was when that fails."""
+    new = dict(id="n", to="t", by=who, say=text, new=True)
+    talk_ = [dict(id="c%d" % i, to="t", by=by, say=say) for i, (by, say) in enumerate(before[1:])] + [new]
+    opening = before[0] if before else ("", "")
+    try:
+        n = mend([dict(id="t", title=title, by=opening[0], body=opening[1], talk=talk_)], [new], ask, review)
+        print("mended {} lines".format(n))
+    except Exception as exc:  # noqa: BLE001 - the text is finished; a mend that fails must not lose it
+        print("not mended: {}".format(str(exc)[:200]))
+        return text
+    return new["say"]
 
 
 def body_of(c: dict, writer: str, checker: str) -> str:

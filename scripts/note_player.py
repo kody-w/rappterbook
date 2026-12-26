@@ -355,6 +355,9 @@ def main() -> int:
             note = fn.last_reply_edit(lambda prompt: fn.ask_model(prompt, writer, env), note, as_thread(target), review)
         except Exception as exc:  # noqa: BLE001 - the reply is finished; an edit that fails must not lose it
             print("not edited: {}".format(str(exc)[:200]))
+        import gathering
+        said = [(member(x["body"]), visible(x["body"])) for x in [target, *target["comments"]["nodes"]]]
+        note["body"] = gathering.mended(target["title"], said, who, note["body"], lambda prompt: fn.ask_model(prompt, writer, env), review)
         body = ce.format_comment_body(who, fn.with_evidence(note, writer, checker))
         if a.dry_run:
             print(body)
@@ -430,6 +433,9 @@ def main() -> int:
         chosen = told or fn.last_edit(lambda prompt: fn.ask_model(prompt, chosen["writer"], env), chosen, review)
     except Exception as exc:  # noqa: BLE001 - the post is finished; an edit that fails must not lose it
         print("not edited: {}".format(str(exc)[:200]))
+    import gathering
+    teller = fn.TELLER if told else chosen["writer"]
+    chosen["body"] = gathering.mended(chosen["title"], [], chosen["who"], chosen["body"], lambda prompt: fn.ask_model(prompt, teller, env), review)
     title = " ".join(filter(None, (DEDICATED.get(chosen["channel"]), chosen["title"])))[:120]
     body = ce.format_post_body(chosen["who"], chosen["body"] + chosen["footer"])
     if a.dry_run:
