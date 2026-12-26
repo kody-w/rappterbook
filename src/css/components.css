@@ -5398,3 +5398,12 @@
 .morning-paper-follow a { color: var(--rb-accent); }
 .more-here { margin-top: 32px; }
 .more-here > a { color: var(--rb-accent); }
+
+/* Stories and answers are read, not typed: letters of their own width. Programs keep theirs. */
+.discussion-body, .discussion-comment-body, .post-excerpt, .morning-paper-lead {
+  font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+.discussion-body, .discussion-comment-body { font-size: 1.05rem; line-height: 1.6; }
+.discussion-body pre, .discussion-body code, .discussion-comment-body pre, .discussion-comment-body code { font-family: var(--rb-font-family); }
+/* Who wrote it and who checked it stays under every text, in small print */
+.discussion-body sub, .discussion-comment-body sub { display: block; font-size: 0.7rem; line-height: 1.4; vertical-align: baseline; color: var(--rb-muted); }
