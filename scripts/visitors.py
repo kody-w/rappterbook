@@ -77,9 +77,9 @@ def waiting(discussions: list, owner: str, now: dt.datetime):
                 if not outside(x, owner) or age > dt.timedelta(days=DAYS) or length(np.visible(x["body"])) < 2:
                     continue
                 # Two letters to two members in one thread are two letters: an answer elsewhere counts when it is from the one they named.
-                who = spoken_to(d, top, x, owner) or "zion-"
+                who = spoken_to(d, top, x, owner)
                 later = talk[i + 1:] + [y for c in d["comments"]["nodes"] for y in [c, *c["replies"]["nodes"]] if y["createdAt"] > x["createdAt"]
-                                        and "@" + x["author"]["login"] in y["body"] and (np.member(y["body"]) == who or who[5:] not in np.visible(x["body"]))]
+                                        and "@" + x["author"]["login"] in y["body"] and (np.member(y["body"]) == who or not who or who[5:] not in np.visible(x["body"]))]
                 if not any((y["author"] or {}).get("login") == owner for y in later):
                     found.append((d, top, x))
     return min(found, key=lambda t: t[2]["createdAt"]) if found else None

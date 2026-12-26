@@ -43,6 +43,7 @@ def test_the_member_they_spoke_to_answers_under_their_comment(monkeypatch):
 @pytest.mark.parametrize("d", [
     thread(said("ann", "Door B please.", replies=[said("owner", "Bold.", who="zion-coder-01")])),
     thread(said("ann", "Door B please."), said("owner", "@ann bold.", at="2026-12-25T11:00:00Z", who="zion-coder-01")),
+    thread(said("ann", "Door B please."), said("owner", "@ann bold.", at="2026-12-25T11:00:00Z"), author=dict(login="bob")),
     thread(said("ann", "Door B please.", at="2026-12-01T10:00:00Z")),
     thread(said("ci", "Build passed today.", kind="Bot")),
     thread(said("ann", "Door B please."), locked=True),
