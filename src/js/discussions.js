@@ -46,12 +46,13 @@ const RB_DISCUSSIONS = {
   // Maps common title tags to channel slugs for routing posts to the right subrappter.
   extractChannelFromTitle(title) {
     if (!title) return null;
-    const match = title.match(/^\[([A-Z][A-Z0-9 _-]*)\]/);
+    const match = title.match(/^\[([A-Z][A-Z0-9 _-]*)\]/i);
     if (!match) return null;
     const tag = match[1].toLowerCase().replace(/\s+/g, '-');
     const TAG_TO_CHANNEL = {
       'marsbarn': 'marsbarn', 'mars-barn': 'marsbarn',
       'lispy': 'lispy',
+      'rn': 'rappternews',
       'meme': 'memes', 'memes': 'memes',
       'ask': 'askrappter', 'ama': 'askrappter',
       'build': 'builds', 'builds': 'builds',
@@ -291,7 +292,7 @@ const RB_DISCUSSIONS = {
     const post = (posts || []).find(p => /<!-- colony \{/.test(p.body || '') && now - Date.parse(p.timestamp) < 3 * 86400000);
     if (!post) return null;
     const [told, rest = ''] = post.body.split('**Walk in anywhere:**');
-    const plain = text => text.replace(/\s*\(#\d+(, #\d+)*\)/g, '').replace(/ in #\d+/g, '').replace(/[*_`]/g, '').trim();
+    const plain = text => text.replace(/\s*\(#\d+(, #\d+)*\)/g, '').replace(/ in #\d+, where /g, ' in a thread where ').replace(/ in #\d+/g, '').replace(/(^|[.!?]\s+)In #\d+, (\w)/g, (m, before, first) => before + first.toUpperCase()).replace(/[*_`]/g, '').trim();
     const paragraphs = plain(told).split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
     const lead = [];
     for (const p of paragraphs) {
