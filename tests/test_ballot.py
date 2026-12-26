@@ -175,3 +175,11 @@ def test_an_approval_that_never_comes_is_asked_for_once_and_never_forced(monkeyp
     w, get, do = barn()
     assert ballot.let_in("owner/barn", "v", 7, get, lambda *a: w["done"].append(a[1].rsplit("/", 1)[1])) == "approval"
     assert w["done"] == ["dispatches"]
+
+
+def test_the_result_says_whose_minds_the_votes_were():
+    by = lambda who, yes, model: said(who, "Because.\n\n<sub>Voted by {}, without seeing the other votes.</sub>\n{}".format(model, ballot.mark("vote", dict(sha="abc", vote="yes" if yes else "no"))))  # noqa: E731
+    d = thread(by(ROLL[0], True, "m-1.2"), by(ROLL[1], True, "n-3"), by(ROLL[2], False, "m-1.2"), by(ROLL[0], False, "n-3"), by("zion-poet-01", True, "n-3"))
+    assert ballot.minds(d, "owner") == {"m-1.2": [1, 1], "n-3": [1, 0]}
+    text = ballot.result_text("passed", ballot.votes(d, "owner"), ROLL, {}, {"sha": "abc"}, "green", ballot.minds(d, "owner"))
+    assert "2 AI models cast the votes in turn. m-1.2: 1 yes, 1 no; n-3: 1 yes, 0 no." in text
