@@ -75,3 +75,10 @@ def test_somebody_who_wrote_twice_gets_one_answer_to_both(monkeypatch):
     assert len(sent) == 1 and "I would take door B.\n\nOr perhaps door C." in prompts[0]
     one["replies"]["nodes"].append(said("owner", "@ann B, then C?", at="2026-12-25T11:30:00Z", who="zion-wildcard-05"))
     assert run(monkeypatch, thread(one, two)) == ([], [])
+
+
+def test_whom_a_visitor_names_is_the_one_who_answers(monkeypatch):
+    talk = said("owner", "We changed it.", who="zion-welcomer-02", replies=[said("owner", "Did we?", who="zion-debater-10"), said("ann", "Dear welcomer-02, who held the ladder?")])
+    assert run(monkeypatch, thread(talk))[0][0][1].startswith("*— **zion-welcomer-02***")
+    talk["replies"]["nodes"][-1] = said("ann", "Dear coder-99, who held the ladder?")      # nobody here is called that
+    assert run(monkeypatch, thread(talk))[0][0][1].startswith("*— **zion-debater-10***")

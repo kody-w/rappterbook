@@ -84,8 +84,12 @@ def waiting(discussions: list, owner: str, now: dt.datetime):
 
 
 def spoken_to(d: dict, top: dict, x: dict, owner: str) -> str:
-    """The member the visitor was talking to: the last one above them under the same comment, else whoever opened the thread."""
+    """The member the visitor was talking to: one of this thread whom they name, else the last one above them, else whoever opened it."""
     talk = [top, *top["replies"]["nodes"]]
+    here = [np.member(y["body"]) for c in [d, *d["comments"]["nodes"]] for y in [c, *(c.get("replies") or {}).get("nodes", [])] if (y["author"] or {}).get("login") == owner]
+    named = [m for m in dict.fromkeys(filter(None, here)) if m.startswith("zion-") and m[5:] in np.visible(x["body"])]
+    if named:
+        return min(named, key=lambda m: np.visible(x["body"]).find(m[5:]))
     above = [y for y in talk[:talk.index(x)] if (y["author"] or {}).get("login") == owner and np.member(y["body"])]
     return np.member(above[-1]["body"]) if above else np.member(d["body"]) if (d["author"] or {}).get("login") == owner else ""
 
