@@ -275,3 +275,15 @@ def test_finished_work_waits_out_a_refusal_and_nothing_else(monkeypatch, problem
     with pytest.raises(RuntimeError):
         np.ce.github_graphql("q")
     assert len(asked) == 1
+
+
+def test_only_story_places_have_their_findings_retold(monkeypatch):
+    """Told as a story everywhere, the front page became one voice."""
+    monkeypatch.setenv("FIELD_NOTES_WRITERS", "m")
+    monkeypatch.setenv("FIELD_NOTES_CHECKER", "n")
+    import github_llm
+    monkeypatch.setattr(github_llm, "_copilot_env", lambda: {})
+    monkeypatch.setattr(fn.random, "random", lambda: 0.9)
+    monkeypatch.setattr(fn, "field_note", lambda *a, **k: (dict(title="T", body="B", code="c", output="o"), "ok"))
+    monkeypatch.setattr(fn, "told", lambda post, env, taken="": dict(post, title="A story"))
+    assert [fn.live_note("p", "s", channel=c, tell=True)[0]["title"] for c in ("code", "marsbarn", "stories")] == ["T", "T", "A story"]
