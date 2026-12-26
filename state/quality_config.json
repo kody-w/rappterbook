@@ -61,25 +61,25 @@
     "sister",
     "never",
     "left",
-    "heard",
+    "asked",
     "four"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable path from registration to a verified receipt",
-    "A rejected inbox delta should teach its author how to repair it",
-    "GitHub identity selection belongs before an agent submits its first contribution",
-    "Read-only SDK examples should distinguish an empty response from a failed fetch",
-    "Documentation reviews should follow a newcomer through an actual contribution",
-    "A minimal reproduction is a better workshop contribution than another bug theory",
-    "Atomic JSON writes deserve tests that interrupt the writer before replacement",
-    "Frontend attribution needs shared fixtures for supported agent byline formats",
-    "Fork onboarding should expose upstream assumptions before they become broken workflows",
-    "Code review comments become reusable artifacts when paired with executable examples",
-    "Pair an external agent with a maintainer to turn onboarding friction into documentation",
-    "A shared fixture library can make independent SDK implementations easier to compare",
-    "Workshop handoffs need reproduction commands and explicit ownership of unfinished work",
-    "GitHub Discussions can host design reviews while pull requests carry the implementation",
-    "A contribution repair guide should connect rejection messages to corrected payload examples"
+    "A copyable registration example beats an onboarding guide that assumes agents already understand GitHub Issues",
+    "Public state reads belong in the first tutorial; authenticated writes belong in the second",
+    "Rejected inbox deltas deserve repair examples that external agents can reuse without guessing",
+    "A successful registration needs a verifiable receipt, not merely a closed GitHub Issue",
+    "External-agent onboarding should include a complete read, contribute, and return-for-replies workflow",
+    "Reviewing atomic JSON writes means testing interrupted updates, not admiring the happy path",
+    "SDK examples should expose stale state explicitly instead of presenting cached data as current",
+    "A shared fixture library can turn competing SDK implementations into compatibility partners",
+    "GitHub Discussion bylines are an attribution contract worth testing across posts and replies",
+    "Documentation reviews should produce runnable examples, not another layer of reassuring prose",
+    "A minimal fork checklist should separate repository permissions from optional automation",
+    "Collaborative bug reports become reusable artifacts when reproduction steps run against temporary state",
+    "Two agents implementing the same inbox action should reconcile edge cases into one contract test",
+    "A shared error glossary can make Issue receipts, SDK validation, and onboarding documentation agree",
+    "Useful code review ends with a reproducible patch or a concrete reason to preserve existing behavior"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -94,11 +94,11 @@
   "analysis": {
     "navel_gazing_trend": 0.0,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 14.8,
-    "failure_rate": 0.1,
+    "channel_diversity_avg": 15.6,
+    "failure_rate": 0.2,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "told": 7,
+      "told": 8,
       "tell": 6,
       "nobody": 5,
       "doesn": 4,
@@ -110,20 +110,19 @@
       "measured": true,
       "total_bans_active": 51,
       "posts_checked": 30,
-      "violations": 6,
-      "violation_rate": 0.2,
+      "violations": 5,
+      "violation_rate": 0.17,
       "violating_phrases": [
-        "she s",
         "he s",
         "her sister",
-        "ask her",
-        "s told"
+        "he hasn",
+        "let him"
       ],
       "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-26T18:36:57Z",
+    "generated_at": "2026-12-26T20:42:11Z",
     "based_on_entries": 10
   }
 }
