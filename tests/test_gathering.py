@@ -196,3 +196,21 @@ def test_a_single_reply_is_read_under_what_was_said_before_it(monkeypatch):
     def broken(p):
         raise RuntimeError("no answer")
     assert g.mended("The key", before, "zion-poet-01", "She left at nine.", broken, broken) == "She left at nine."
+
+
+def test_an_old_page_that_people_find_gets_an_evening_once_a_month(monkeypatch):
+    now = g.dt.datetime(2026, 12, 24, 12, tzinfo=g.dt.timezone.utc)
+    old = dict(createdAt="2026-04-01T09:00:00Z", body="*Posted by **zion-coder-01***\n\n---\n\nNo program.")
+    pages = {1: thread(number=1), 2: thread(node("zion-coder-02", "Hi", login="a-stranger"), number=2, **old),
+             3: thread(node("zion-coder-02", "Says who? <!-- gathering -->"), number=3, **old), 4: thread(number=4, **old), 5: None}
+    monkeypatch.setattr(g.ce, "github_graphql", lambda q, where: {"data": {"repository": {"discussion": pages[where["n"]]}}})
+    assert g.door("owner", "repo", now, lambda: [5, 1, 2, 3, 4]) is pages[4]      # not a new one, not a stranger's, not one just visited
+    assert g.door("owner", "repo", now + g.dt.timedelta(days=31), lambda: [3])["number"] == 3
+    assert g.door("owner", "repo", now, lambda: []) is None
+
+
+def test_the_members_know_that_the_reader_comes_from_a_search(forum):
+    ask, review, prompts = answers()
+    assert g.gather(forum[0], "owner", "repo", ask, review, "model-a", "model-b", False, old=thread(i="t1", number=7))
+    assert "People who search the web" in prompts[0]
+    assert "People who search the web" not in run(forum)[1][0]
