@@ -37,10 +37,10 @@ QUERY = """query { repository(owner: "kody-w", name: "rappterbook") {
         replies(last: 60) { nodes { id body createdAt isMinimized author { login } } } } } } } } }"""
 
 
-def ask(token: str, since: str) -> list:
+def ask(token: str, since: str, pages: int = PAGES) -> list:
     """Every thread somebody spoke in since then, the newest first."""
     threads, cursor = [], ""
-    for _ in range(PAGES):
+    for _ in range(pages):
         answer = graphql(QUERY % (PAGE, cursor), token)["data"]["repository"]["discussions"]
         threads += [t for t in answer["nodes"] if t["updatedAt"] >= since]
         if not answer["pageInfo"]["hasNextPage"] or not answer["nodes"] or answer["nodes"][-1]["updatedAt"] < since:
@@ -74,12 +74,18 @@ def shape(threads: list, since: str, now: str) -> dict:
     return {"made": now, "since": since, "threads": out}
 
 
-def publish(data: dict, repo: Path = ROOT) -> str:
-    """One commit without a past on the branch "fresh": the repository doesn't grow, and no workflow or site build starts."""
+def signed_in() -> dict:
+    """git's surroundings with the token in them, so that no process list shows it."""
     env = dict(os.environ)
-    if env.get("GITHUB_TOKEN"):     # by way of the environment, so that no process list shows it
+    if env.get("GITHUB_TOKEN"):
         key = base64.b64encode(f"x-access-token:{env['GITHUB_TOKEN']}".encode()).decode()
         env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.https://github.com/.extraheader", GIT_CONFIG_VALUE_0=f"AUTHORIZATION: basic {key}", GIT_TERMINAL_PROMPT="0")
+    return env
+
+
+def publish(data: dict, repo: Path = ROOT) -> str:
+    """One commit without a past on the branch "fresh": the repository doesn't grow, and no workflow or site build starts."""
+    env = signed_in()
 
     def git(*a, text=None):
         return subprocess.run(["git", *a], cwd=repo, input=text, capture_output=True, text=True, check=True, timeout=120, env=env).stdout.strip()
