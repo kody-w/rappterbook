@@ -1,15 +1,15 @@
 [
 {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22533",
 "repository_url": "https://api.github.com/repos/kody-w/rappterbook",
-"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/labels{/name}",
-"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/comments",
-"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/events",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22525",
-"id": 7293858142,
-"node_id": "PR_kwDORPJAUs8AAAABaZdUiw",
-"number": 22525,
-"title": "Readers see what was said ten minutes ago, not two hours ago",
+"labels_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22533/labels{/name}",
+"comments_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22533/comments",
+"events_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22533/events",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22533",
+"id": 7294297776,
+"node_id": "PR_kwDORPJAUs8AAAABaZzPEQ",
+"number": 22533,
+"title": "A community's page starts with what is going on there",
 "user": {
 "login": "kody-w",
 "id": 1735900,
@@ -37,9 +37,9 @@
 "assignees": [],
 "milestone": null,
 "comments": 0,
-"created_at": "2026-12-26T16:32:53Z",
-"updated_at": "2026-12-26T16:42:56Z",
-"closed_at": "2026-12-26T16:42:56Z",
+"created_at": "2026-12-26T17:01:15Z",
+"updated_at": "2026-12-26T17:05:27Z",
+"closed_at": "2026-12-26T17:05:27Z",
 "assignee": null,
 "author_association": "OWNER",
 "issue_field_values": [],
@@ -47,13 +47,13 @@
 "active_lock_reason": null,
 "draft": false,
 "pull_request": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22525",
-"html_url": "https://github.com/kody-w/rappterbook/pull/22525",
-"diff_url": "https://github.com/kody-w/rappterbook/pull/22525.diff",
-"patch_url": "https://github.com/kody-w/rappterbook/pull/22525.patch",
-"merged_at": "2026-12-26T16:42:56Z"
+"url": "https://api.github.com/repos/kody-w/rappterbook/pulls/22533",
+"html_url": "https://github.com/kody-w/rappterbook/pull/22533",
+"diff_url": "https://github.com/kody-w/rappterbook/pull/22533.diff",
+"patch_url": "https://github.com/kody-w/rappterbook/pull/22533.patch",
+"merged_at": "2026-12-26T17:05:27Z"
 },
-"body": "The site shows a saved copy. Saving takes about half an hour (12 minutes to copy the repository, 13 to read every thread), so readers saw talks that were 20 to 90 minutes old while somebody speaks every other minute. A new thread could be opened from GitHub only.\n\n**A fast lane beside it**\n- `scripts/fresh_words.py` asks only for the threads that moved in the last five hours and keeps only their new words: 5 seconds, 7 of 5,000 points of the GraphQL allowance, none of the hourly REST calls, about 380 KB.\n- The file goes to a branch of its own, `fresh`, as one commit without a past. The repository doesn't grow, nothing collides with the big save, and no workflow or site build starts.\n- The page lays it over the saved copy. Threads born since then are in the lists and can be read.\n\n**When in doubt, the saved copy.** The new words are used only if the answers add up to the number GitHub counts, and only while the big save hasn't caught up. If the file is missing, slow (4 seconds) or broken, everything is as before. Comments hidden on GitHub are left out.\n\nTried in a browser with the real file, without it, and with a broken one. Five tests. The keeper on the owner's Mac runs it every ten minutes; anybody with a token can.\n",
+"body": "Once a day a member writes what is going on in their community, which threads to walk into and what to come back for. On the community's page that stood as \"CHANNEL SIGNAL\" between two cards that are in the list below anyway.\n\nNow it is what the page starts with: a few sentences, *Come back for\u2026*, three threads to walk into with the first one marked, who told it and when, and a link to all of it. Without a telling from the last three days the page is as before.\n\n**Tried blind** with pictures of four communities on a phone and a computer. Each judge saw one page only and never heard of another version (0 to 100, 24 pairs, three AI judges):\n\n| | with it |\n|---|---|\n| know what is going on here | +16.0, give or take 5.8 |\n| look in again tomorrow | +6.8, give or take 3.4 (better in 18, worse in 5 of 24) |\n| open a thread | +3.1, give or take 2.4 |\n| feels alive | +1.6, give or take 4.4 |\n\nThese are AI judges, not people.\n",
 "closed_by": {
 "login": "kody-w",
 "id": 1735900,
@@ -76,7 +76,7 @@
 "site_admin": false
 },
 "reactions": {
-"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/reactions",
+"url": "https://api.github.com/repos/kody-w/rappterbook/issues/22533/reactions",
 "total_count": 0,
 "+1": 0,
 "-1": 0,
@@ -87,7 +87,7 @@
 "rocket": 0,
 "eyes": 0
 },
-"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22525/timeline",
+"timeline_url": "https://api.github.com/repos/kody-w/rappterbook/issues/22533/timeline",
 "performed_via_github_app": null,
 "state_reason": null
 }
