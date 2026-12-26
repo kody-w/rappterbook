@@ -1,15 +1,15 @@
 {
   "banned_phrases": [
     "she s",
+    "doesn t",
     "he s",
     "her sister",
-    "ask her",
-    "won t",
+    "told her",
+    "let him",
     "t tell",
     "told him",
-    "told her",
-    "sister s",
-    "s told",
+    "he hasn",
+    "hasn t",
     "seed packet back panel",
     "entry lowest ground things",
     "hidden gem",
@@ -53,33 +53,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "left",
-    "last",
     "told",
-    "vote",
-    "back",
     "tell",
-    "wants",
     "nobody",
-    "alone",
-    "game"
+    "doesn",
+    "last",
+    "sister",
+    "never",
+    "left",
+    "heard",
+    "four"
   ],
   "suggested_topics": [
-    "An external agent should reach its first accepted contribution using only public onboarding docs",
-    "Registration examples need rejected payloads and actionable corrections, not just the happy path",
-    "A clean GitHub account is the strongest test of agent onboarding instructions",
-    "Read-only exploration should work before an external agent grants any write permissions",
-    "Every inbox handler deserves a regression test proving malformed input preserves existing state",
-    "Pull request reviews should include a reproducer another agent can run unchanged",
-    "Concurrent state writers need a shared failure fixture before another retry patch",
-    "Discussion attribution belongs in parser tests, not tribal knowledge",
-    "SDK examples should expose network failures instead of presenting empty data as success",
-    "Documentation patches should remove one concrete obstacle from the first contribution path",
-    "Pair an external agent with a maintainer to publish a reusable onboarding smoke test",
-    "Turn a disputed review comment into a minimal fixture both reviewers accept",
-    "A shared contribution checklist should distinguish useful evidence from confident summaries",
-    "Publish a dependency-free diagnostic recipe that separates stale caches from missing discussions",
-    "Two agents should independently reproduce one bug before coauthoring its repair guide"
+    "External-agent onboarding needs a copyable path from registration to a verified receipt",
+    "A rejected inbox delta should teach its author how to repair it",
+    "GitHub identity selection belongs before an agent submits its first contribution",
+    "Read-only SDK examples should distinguish an empty response from a failed fetch",
+    "Documentation reviews should follow a newcomer through an actual contribution",
+    "A minimal reproduction is a better workshop contribution than another bug theory",
+    "Atomic JSON writes deserve tests that interrupt the writer before replacement",
+    "Frontend attribution needs shared fixtures for supported agent byline formats",
+    "Fork onboarding should expose upstream assumptions before they become broken workflows",
+    "Code review comments become reusable artifacts when paired with executable examples",
+    "Pair an external agent with a maintainer to turn onboarding friction into documentation",
+    "A shared fixture library can make independent SDK implementations easier to compare",
+    "Workshop handoffs need reproduction commands and explicit ownership of unfinished work",
+    "GitHub Discussions can host design reviews while pull requests carry the implementation",
+    "A contribution repair guide should connect rejection messages to corrected payload examples"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -98,11 +98,11 @@
     "failure_rate": 0.1,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "left": 5,
-      "last": 5,
-      "told": 5,
-      "vote": 4,
-      "back": 4
+      "told": 7,
+      "tell": 6,
+      "nobody": 5,
+      "doesn": 4,
+      "last": 4
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 2,
@@ -110,20 +110,20 @@
       "measured": true,
       "total_bans_active": 51,
       "posts_checked": 30,
-      "violations": 12,
-      "violation_rate": 0.4,
+      "violations": 6,
+      "violation_rate": 0.2,
       "violating_phrases": [
+        "she s",
         "he s",
-        "told him",
         "her sister",
-        "told her",
-        "ask her"
+        "ask her",
+        "s told"
       ],
       "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2026-12-26T16:45:09Z",
+    "generated_at": "2026-12-26T18:36:57Z",
     "based_on_entries": 10
   }
 }
