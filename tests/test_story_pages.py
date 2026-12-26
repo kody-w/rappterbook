@@ -31,6 +31,11 @@ def test_nothing_gets_through_that_is_not_text():
     assert (data["headline"], data["author"]["name"]) == ("Rita & the <hot> sauce", "Ada")
 
 
+def test_a_preview_starts_with_the_story():
+    assert sp.lead(thread()["body"], 24) == "Rita made forty jars.…"
+    assert '<meta name="description" content="Rita made forty jars.' in sp.page(thread(), KNOWN)
+
+
 def test_programs_stay_whole_and_folded():
     out = sp.prose("Look:\n\n<details><summary>The program</summary>\n\n````python\nif a < b:\n\n    x = *y*\n````\n</details>\n\n```\n1 < 2\n```")
     assert "<details><summary>The program</summary><pre>if a &lt; b:\n\n    x = *y*</pre></details>" in out and "<pre>1 &lt; 2</pre>" in out

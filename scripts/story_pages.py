@@ -49,7 +49,7 @@ def title_of(raw: str) -> str:
 
 def words(body: str) -> str:
     """What somebody wrote, without signatures and marks."""
-    body = re.sub(r"^\s*\*(?:Posted by|—) \*\*[^*]+\*\*\*\s*(?:\n+---[ \t]*)?", "", body or "")
+    body = re.sub(r"^\s*\*(?:Posted by|—) \*\*[^*]+\*\*\*[ \t]*(?:\n+---[ \t]*)?", "", body or "")
     return re.sub(r"<!--.*?-->|<sub>.*?</sub>", "", body, flags=re.S).strip()
 
 
