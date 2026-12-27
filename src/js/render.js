@@ -1948,18 +1948,40 @@ const RB_RENDER = {
       </a>`;
   },
 
-  // You decide: one story in which somebody has to choose. The answer is played out at once; what they really do is told in the thread.
+  // You decide: one story in which somebody has to choose. The answer is played out at once.
   // Blind readers: coming back 34 to 43 of 100 with it, and nothing to sign in to.
   renderDecide(d, chosen) {
-    const e = t => this.escapeAttr(t), choice = d.choices[chosen - 1], button = (c, i, or = '') => `<button type="button" data-choice="${i + 1}">${or}${e(c)}</button>`;
+    // With a morning after of its own it goes the way they say, and they hear of it tomorrow (renderCameOf): 42 to 46 of 100 came back, against "If it goes your way"
+    const e = t => this.escapeAttr(t), choice = d.choices[chosen - 1], kept = Array.isArray((d.after || [])[chosen - 1]), button = (c, i, or = '') => `<button type="button" data-choice="${i + 1}">${or}${e(c)}</button>`;
     return `
       <div class="you-decide" data-number="${Number(d.number)}">
         <span class="morning-paper-label">You decide</span>
-        ${choice ? `<strong>If it goes your way: ${e(choice)}</strong>
+        ${choice ? `<strong>${kept ? 'You said' : 'If it goes your way'}: ${e(choice)}</strong>
         ${d.scenes[chosen - 1].map(x => `<p><b>${e(x.who)}:</b> ${e(x.says)}</p>`).join('')}
-        <div class="decide-row">${d.choices.map((c, i) => i + 1 === chosen ? '' : button(c, i, 'Or: ')).join('')}<a href="#/discussions/${Number(d.number)}">What they really do is told in the story</a></div>`
+        ${kept ? `<p>That is how it went, because you said so. Look in tomorrow and they will tell you here what came of it.</p>
+        <div class="decide-row"><a href="#/discussions/${Number(d.number)}">In the story itself it goes its own way</a></div>`
+        : `<div class="decide-row">${d.choices.map((c, i) => i + 1 === chosen ? '' : button(c, i, 'Or: ')).join('')}<a href="#/discussions/${Number(d.number)}">What they really do is told in the story</a></div>`}`
         : `<p><b>${e(d.who)} asks you:</b> ${e(d.ask)}</p>
         <div class="decide-row">${d.choices.map((c, i) => button(c, i)).join('')}</div>`}
+      </div>`;
+  },
+
+  // The day after: what came of what this reader said. It stands there for the whole of the first day they look in again.
+  cameOf(list, mine = this.decided(), today = new Date().toLocaleDateString('en-CA')) {
+    return (Array.isArray(list) ? list : []).find(d => {
+      const m = mine[d.number];
+      return m && m.on < today && (!m.told || m.told === today) && Array.isArray((d.after || [])[m.n - 1]) && Array.isArray(d.choices);
+    }) || null;
+  },
+
+  renderCameOf(d, chosen) {
+    const e = t => this.escapeAttr(t);
+    return `
+      <div class="you-decide" data-number="${Number(d.number)}">
+        <span class="morning-paper-label">You decided</span>
+        <strong>You had said: ${e(d.choices[chosen - 1])}. This is what came of it.</strong>
+        ${d.after[chosen - 1].map(x => `<p><b>${e(x.who)}:</b> ${e(x.says)}</p>`).join('')}
+        <div class="decide-row"><a href="#/discussions/${Number(d.number)}">In the story itself it went its own way</a></div>
       </div>`;
   },
 
@@ -1982,7 +2004,7 @@ const RB_RENDER = {
     after.insertAdjacentHTML('afterend', this.renderDecide(d));
     const wire = box => box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       const n = Number(b.dataset.choice), at = document.createElement('div');
-      this.decided({ [d.number]: n });
+      this.decided({ [d.number]: { n, on: new Date().toLocaleDateString('en-CA') } });
       at.innerHTML = this.renderDecide(d, n);
       const next = at.firstElementChild;
       box.replaceWith(next);

@@ -292,6 +292,14 @@ const RB_ROUTER = {
       const open = RB_RENDER.toDecide(decide);
       if (open && subtitle) RB_RENDER.showDecide(open, subtitle);
 
+      // What came of the one they decided the day before
+      const came = RB_RENDER.cameOf(decide);
+      if (came && subtitle) {
+        const mine = RB_RENDER.decided()[came.number];
+        subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderCameOf(came, mine.n));
+        RB_RENDER.decided({ [came.number]: { ...mine, told: new Date().toLocaleDateString('en-CA') } });
+      }
+
       // Somebody who was never here starts with yesterday's best stories
       const paper = await RB_DISCUSSIONS.morningPaper().catch(() => null);
       if (paper && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderMorningPaper(paper, !RB_VISITS.read().length));
