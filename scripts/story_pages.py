@@ -102,7 +102,8 @@ def worth(thread: dict) -> bool:
 
 
 def lead(body: str, most: int = 200) -> str:
-    text = re.sub(r"<details>.*|`{3,}.*?(?:`{3,}|\Z)", " ", words(body), flags=re.S)
+    text = re.sub(r"\A\s*\*So far: [^\n]*\*\s*\n", "", words(body))
+    text = re.sub(r"<details>.*|`{3,}.*?(?:`{3,}|\Z)", " ", text, flags=re.S)
     text = " ".join(re.sub(r"[*_`#>\[\]]", "", text).split())
     return text if len(text) <= most else text[:most].rsplit(" ", 1)[0] + "…"
 
