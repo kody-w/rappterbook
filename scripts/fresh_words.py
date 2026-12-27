@@ -99,18 +99,18 @@ DECIDE = re.compile(r"<!-- you decide (\{.*\}) -->")
 
 
 def decisions(threads: list, before: list, now: datetime, owner: str = "kody-w") -> list:
-    """Stories in which the reader may say what somebody should do, and sees at once how it would go: a day and a half long, the newest first."""
-    since = (now - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    """Stories in which the reader may say what somebody should do, and sees at once how it goes: the newest first. They are kept for two days and a half, because "after" is told to whoever chose on the day before."""
+    since = (now - timedelta(hours=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {d["number"]: d for d in before if isinstance(d, dict) and {"number", "ask", "scenes", "at"} <= set(d)}
     for t in threads:
         mark = DECIDE.search(t["body"] or "")
         if mark and MEMBER.match(t["body"]) and (t.get("author") or {}).get("login") == owner:
             try:
                 d = json.loads(mark[1])
-                found[t["number"]] = {"number": t["number"], "title": t["title"], "at": t["createdAt"], **{k: d[k] for k in ("who", "ask", "choices", "scenes")}}
+                found[t["number"]] = {"number": t["number"], "title": t["title"], "at": t["createdAt"], **{k: d[k] for k in ("who", "ask", "choices", "scenes")}, **({"after": d["after"]} if d.get("after") else {})}
             except (ValueError, KeyError):
                 continue
-    return sorted((d for d in found.values() if d["at"] >= since), key=lambda d: d["at"], reverse=True)[:12]
+    return sorted((d for d in found.values() if d["at"] >= since), key=lambda d: d["at"], reverse=True)[:20]
 
 
 HUT, CHOICE = re.compile(r"<!-- hut (\{.*?\}) -->"), re.compile(r"<!-- hut choice (\{.*?\}) -->")

@@ -107,6 +107,21 @@ def test_a_story_to_decide_is_collected_kept_and_dropped_when_old():
     new, broken = story(9, "2026-12-27T11:00:00Z", json.dumps(d)), story(8, "2026-12-27T11:00:00Z", '{"who": }')
     got = fresh_words.decisions([new, broken, story(7, "2026-12-27T12:00:00Z", json.dumps(d), "ann")], [{"number": 5, "at": "2026-12-27T01:00:00Z", **d}, {"number": 4, "at": "2026-12-25T01:00:00Z", **d}], now_)
     assert [(x["number"], x["who"], x["choices"]) for x in got] == [(9, "Ada", ["Read", "Say"]), (5, "Ada", ["Read", "Say"])]
+    after = [[{"who": "Ada", "says": "It was a map."}], [{"who": "Ada", "says": "It was a bill."}]]
+    kept = fresh_words.decisions([story(9, "2026-12-27T11:00:00Z", json.dumps({**d, "after": after}))], [], now_)
+    assert kept[0]["after"] == after and "after" not in got[0]
+    assert fresh_words.decisions([], kept, now_ + fresh_words.timedelta(hours=48)) == kept      # whoever chose late is still told the next day
+
+
+def test_what_you_decided_is_told_the_next_day_and_not_before():
+    script = """const vm=require("vm"),fs=require("fs"),c={localStorage:{getItem:()=>null}};vm.createContext(c);
+vm.runInContext(fs.readFileSync("src/js/visits.js","utf8")+"\\n"+fs.readFileSync("src/js/render.js","utf8")+";this.R=RB_RENDER",c);
+const s=t=>[{who:"Ada",says:t}],d={number:3,who:"Ada",ask:"Which?",choices:["Read","Say"],scenes:[s("x"),s("y")],after:[s("A map."),s("A bill.")]},old={...d,after:undefined};
+const seen=(m,l=[d])=>!!c.R.cameOf(l,{3:m},"2026-12-28");
+console.log(JSON.stringify([seen({n:2,on:"2026-12-27"}),seen({n:2,on:"2026-12-28"}),seen({n:2,on:"2026-12-27",told:"2026-12-28"}),seen({n:2,on:"2026-12-26",told:"2026-12-27"}),seen(2),seen({n:1,on:"2026-12-27"},[old]),
+/You had said: Say[^]*A bill/.test(c.R.renderCameOf(d,2)),/You said: Say[^]*Look in tomorrow/.test(c.R.renderDecide(d,2)),/If it goes your way: Say/.test(c.R.renderDecide(old,2))]))"""
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout
+    assert json.loads(out) == [True, False, True, False, False, False, True, True, True]
 
 
 def test_nobody_is_asked_about_a_story_they_have_read():
