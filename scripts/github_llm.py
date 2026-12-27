@@ -407,7 +407,8 @@ def _generate_copilot(
 
     try:
         result = subprocess.run(
-            ["gh", "copilot", "--", "-p", combined_prompt],
+            # Words only: with its tools the CLI reads files here and prints that into the answer.
+            ["gh", "copilot", "--", "--no-custom-instructions", "--available-tools=", "-p", combined_prompt],
             capture_output=True,
             text=True,
             timeout=60,
