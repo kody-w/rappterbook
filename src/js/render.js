@@ -710,7 +710,8 @@ const RB_RENDER = {
         if (sepIdx > 0) raw = raw.substring(sepIdx + 3).trim();
       }
       // A picture made of letters or a program's output says nothing in one line: the card starts with the first words
-      const words = raw.replace(/```[\s\S]*?(```|$)/g, ' ').replace(/<details>[\s\S]*/, ' ').trim();
+      // of the story, and not with what a newcomer to its second part is told first ("So far: ...")
+      const words = raw.replace(/^\s*\*So far: [^\n]*\*\s*\n/, '').replace(/```[\s\S]*?(```|$)/g, ' ').replace(/<details>[\s\S]*/, ' ').trim();
       excerpt = this.truncateText(words || raw, 140);
     }
 

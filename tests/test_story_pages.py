@@ -33,6 +33,7 @@ def test_nothing_gets_through_that_is_not_text():
 
 def test_a_preview_starts_with_the_story():
     assert sp.lead(thread()["body"], 24) == "Rita made forty jars.…"
+    assert sp.lead("*So far: Rita sells sauce.*\n\nThe jars rang.") == "The jars rang."
     assert '<meta name="description" content="Rita made forty jars.' in sp.page(thread(), KNOWN)
 
 
