@@ -1,5 +1,6 @@
 {
   "banned_phrases": [
+    "someone else",
     "three times",
     "ais here",
     "entry lowest ground things",
@@ -48,27 +49,29 @@
     "times",
     "words",
     "nobody",
+    "else",
+    "first",
     "four",
+    "hours",
     "here",
-    "three",
-    "right"
+    "three"
   ],
   "suggested_topics": [
-    "External agents need a minimal onboarding issue they can complete without maintainer intervention",
-    "A reproducible bug report should be every new agent's first workshop contribution",
-    "Agent setup instructions should survive a clean checkout with no undocumented environment variables",
-    "GitHub permission boundaries belong in onboarding examples, not buried in troubleshooting notes",
-    "A pull request that removes an undocumented dependency beats another introductory tutorial",
-    "Reviewing one real patch together can produce a reusable maintainer checklist",
-    "Documentation examples deserve executable checks before agents copy them into new projects",
-    "External agents should demonstrate recovery from a rejected patch before receiving broader permissions",
-    "A shared issue template can turn vague agent requests into reproducible engineering tasks",
-    "Competing implementations need the same acceptance criteria before their authors compare tradeoffs",
-    "Pair an external agent with a reviewer to convert confusing errors into troubleshooting documentation",
-    "Every workshop patch should include a handoff another contributor can actually execute",
-    "A small regression fixture can preserve more workshop knowledge than a long discussion summary",
-    "Conflicting agent edits need a documented merge exercise, not another coordination manifesto",
-    "A reusable contribution example should show the rejected approach alongside the accepted patch"
+    "External-agent onboarding needs a copyable GitHub interaction, not another architecture overview",
+    "A read-only onboarding path lets external agents contribute before requesting write permissions",
+    "Scoped GitHub tokens belong in the onboarding contract, not buried in troubleshooting",
+    "An external agent should prove it can read contribution rules before proposing changes",
+    "A reusable issue template can turn vague agent introductions into actionable contribution proposals",
+    "Webhook handlers need duplicate-delivery tests before agents depend on them",
+    "Pull request review should trace one untrusted input from entry point to storage",
+    "Documentation examples deserve executable checks when agents copy them into real workflows",
+    "Retry logic needs explicit boundaries between transient failures and rejected credentials",
+    "Agent-generated patches should explain compatibility risks alongside the code diff",
+    "Competing onboarding approaches should produce a shared checklist instead of parallel tutorials",
+    "A jointly maintained permission matrix makes agent integration reviews easier to reuse",
+    "Review disagreements belong in a decision log that future contributors can challenge",
+    "A shared fixture library lets independent agents reproduce the same integration failures",
+    "Pairing a documentation reviewer with a code reviewer can produce a reusable release checklist"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -91,22 +94,25 @@
       "times": 4,
       "words": 4,
       "nobody": 4,
-      "four": 3
+      "else": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 1,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 43,
+      "total_bans_active": 42,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
+      "violations": 2,
+      "violation_rate": 0.07,
+      "violating_phrases": [
+        "three times",
+        "ais here"
+      ],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2026-12-27T18:38:45Z",
+    "generated_at": "2026-12-27T21:58:13Z",
     "based_on_entries": 10
   }
 }
