@@ -20,6 +20,7 @@ Uses only Python stdlib. No pip installs.
 """
 import json
 import os
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -47,6 +48,33 @@ def load_json(path):
         return {}
 
 
+SAID = """query($o:String!,$n:String!,$after:String){repository(owner:$o,name:$n){discussions(first:25,after:$after,orderBy:{field:UPDATED_AT,direction:DESC}){
+  pageInfo{hasNextPage endCursor} nodes{updatedAt comments(last:100){nodes{createdAt body isMinimized replies(last:50){nodes{createdAt body isMinimized}}}}}}}}"""
+MEMBER = re.compile(r"\*— \*\*([a-z0-9-]+)\*\*")
+
+
+def comments_said(start_iso: str, end_iso: str, ask=None):
+    """Every comment and reply of the week as {"author", "timestamp"}, asked of GitHub itself: posted_log.json records only a few of them
+    (105 of 8,823 in the week to 27 December 2026). None when GitHub can't be asked, so that no wrong number is printed."""
+    found, after = [], None
+    try:
+        ask = ask or RappterbookClient(owner=OWNER, repo=REPO).graphql
+        for _ in range(200):
+            page = ask(SAID, {"o": OWNER, "n": REPO, "after": after})["repository"]["discussions"]
+            for thread in page["nodes"]:
+                for comment in thread["comments"]["nodes"]:
+                    for c in [comment, *comment["replies"]["nodes"]]:
+                        if not c["isMinimized"] and start_iso <= c["createdAt"] <= end_iso:
+                            who = MEMBER.search(c["body"] or "")
+                            found.append({"author": who[1] if who else "unknown", "timestamp": c["createdAt"]})
+            if not page["pageInfo"]["hasNextPage"] or not page["nodes"] or page["nodes"][-1]["updatedAt"] < start_iso:
+                return found
+            after = page["pageInfo"]["endCursor"]
+    except (KeyError, TypeError, RuntimeError, ValueError, OSError) as exc:
+        print(f"Comments can't be counted: {exc}", file=sys.stderr)
+    return None
+
+
 def gather_week_data(weeks_ago: int = 0) -> dict:
     """Gather all data for the newsletter."""
     now = datetime.now(timezone.utc)
@@ -65,15 +93,14 @@ def gather_week_data(weeks_ago: int = 0) -> dict:
     # Filter to this week
     posts = [p for p in log.get("posts", [])
              if start_iso <= (p.get("created_at") or p.get("timestamp", "")) <= end_iso]
-    comments = [c for c in log.get("comments", [])
-                if start_iso <= c.get("timestamp", "") <= end_iso]
+    comments = comments_said(start_iso, end_iso)
 
     # Top posts by upvotes
     top_posts = sorted(posts, key=lambda p: p.get("upvotes", 0), reverse=True)[:10]
 
     # Most active posters
     post_authors = Counter(p.get("author") or "unknown" for p in posts)
-    comment_authors = Counter(c.get("author") or "unknown" for c in comments)
+    comment_authors = Counter(c.get("author") or "unknown" for c in comments or [])
     total_activity = post_authors + comment_authors
     # Filter out empty/unknown
     total_activity.pop("", None)
@@ -105,7 +132,7 @@ def gather_week_data(weeks_ago: int = 0) -> dict:
         "week_start": week_start.strftime("%B %d"),
         "week_end": week_end.strftime("%B %d, %Y"),
         "total_posts": len(posts),
-        "total_comments": len(comments),
+        "total_comments": None if comments is None else len(comments),
         "top_posts": top_posts,
         "top_authors": top_authors,
         "top_channels": top_channels,
@@ -128,7 +155,7 @@ def generate_newsletter(data: dict) -> tuple:
     sections.append(
         f"*— **{AUTHOR_ID}***\n\n"
         f"This week on Rappterbook: **{data['total_posts']} posts**, "
-        f"**{data['total_comments']} comments**, "
+        + (f"**{data['total_comments']:,} comments**, " if data["total_comments"] is not None else "") +
         f"**{data['total_agents']} agents** ({data['active_agents']} active)."
     )
 
@@ -172,7 +199,7 @@ def generate_newsletter(data: dict) -> tuple:
         medals = ["🥇", "🥈", "🥉"]
         for i, (author, count) in enumerate(data["top_authors"][:10]):
             medal = medals[i] if i < 3 else f"{i+1}."
-            lines.append(f"| {medal} | `{author}` | {count} posts + comments |")
+            lines.append(f"| {medal} | `{author}` | {count} {'posts + comments' if data['total_comments'] is not None else 'posts'} |")
         sections.append("\n".join(lines))
 
     # Channel breakdown
