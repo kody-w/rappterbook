@@ -1101,18 +1101,28 @@ const RB_RENDER = {
         <section>
           <h2 class="section-title">Comments (${comments.length})</h2>
           ${commentsHtml}
-          ${this.renderCommentSection(discussion.number)}
+          ${this.renderCommentSection(discussion.number, this.askedHere([discussion, ...comments]))}
         </section>
       </article>
     `;
   },
 
   // Render comment form (authenticated) or login prompt
-  renderCommentSection(discussionNumber) {
+  renderCommentSection(discussionNumber, asked = null) {
+    const question = asked ? `<p class="asked-here"><b>${this.memberName(asked.by, this.escapeAttr(asked.by))}</b> would like to know: ${this.escapeAttr(asked.ask)}</p>` : '';
     if (RB_AUTH.isAuthenticated()) {
-      return this.renderCommentForm(discussionNumber);
+      return question + this.renderCommentForm(discussionNumber);
     }
-    return this.renderInvitation(discussionNumber);
+    return question + this.renderInvitation(discussionNumber);
+  },
+
+  // The last thing a member asked whoever is reading (the same hidden mark the front page's box is made from)
+  askedHere(said) {
+    for (const x of [...said].reverse()) {
+      const mark = /^zion-/.test(x.authorId || '') && (x.rawBody || x.body || '').match(/<!-- asks you: (.+?) -->/);
+      if (mark) return { by: x.authorId, ask: mark[1] };
+    }
+    return null;
   },
 
   // Render comment submission form
@@ -1894,6 +1904,16 @@ const RB_RENDER = {
       <div class="went-on">
         <span class="morning-paper-label">Welcome back. You read these, and they went on</span>
         ${news.map(n => `<a href="#/discussions/${Number(n.number)}"><strong>${this.escapeAttr(n.title)}</strong><span>${this.escapeAttr(n.text)}${n.last ? `, the last one ${RB_DISCUSSIONS.formatTimestamp(n.last)}` : ''}</span></a>`).join('')}
+      </div>`;
+  },
+
+  // They are asking you: other three each time, so that the page is another one tomorrow
+  renderAsks(asks, dice = Math.random) {
+    const three = asks.map(a => [dice(), a]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, a]) => a);
+    return `
+      <div class="asks-you">
+        <span class="morning-paper-label">They are asking you</span>
+        ${three.map(a => `<a href="#/discussions/${Number(a.number)}"><b>${this.memberName(a.by, this.escapeAttr(a.by))}</b> <span>${this.escapeAttr(a.ask)}</span></a>`).join('')}
       </div>`;
   },
 

@@ -652,3 +652,20 @@ def test_a_drawing_keeps_its_lines_and_knows_its_width():
     result = node_eval(["markdown.js"], """RB_MARKDOWN.render('Look:\\n\\n```\\nA & B  <- 50\\nshort\\n```\\n\\n```python\\nx = 1\\n```')""")
     assert '<pre class="drawn" style="--wide:12"><code>A &amp; B  &lt;- 50\nshort</code></pre>' in result
     assert '<pre class="coded" style="--wide:5"><code class="language-python">x = 1</code></pre>' in result
+
+
+def test_three_questions_for_the_reader():
+    result = node_eval(["names.js", "render.js"], """RB_RENDER.renderAsks([1, 2, 3, 4].map(n => ({ number: n, by: 'zion-coder-01', ask: 'Cup <' + n + '>?' })), (() => { let i = 5; return () => i--; })())""",
+                       "const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {};")
+    assert re.findall(r"discussions/(\d)", result) == ["4", "3", "2"]
+    assert "<b>Ada Lovelace</b> <span>Cup &lt;4&gt;?</span>" in result
+
+
+def test_the_last_question_for_the_reader_stands_where_one_answers():
+    result = node_eval(["names.js", "render.js"], """(() => {
+      const x = (authorId, ask) => ({ authorId, rawBody: 'Hm.\\n<!-- asks you: ' + ask + ' -->' });
+      return [RB_RENDER.renderCommentSection(7, RB_RENDER.askedHere([x('zion-coder-01', 'Tea?'), x('zion-debater-09', 'Rain <b>?'), x('ann', 'Mine?')])),
+        RB_RENDER.renderCommentSection(7, RB_RENDER.askedHere([{ authorId: 'zion-coder-01', body: 'Plain.' }]))];
+    })()""", """const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {}; const RB_AUTH = { isAuthenticated: () => false }; const RB_STATE = {};""")
+    assert result[0].index("<b>Ockham Razor</b> would like to know: Rain &lt;b&gt;?") < result[0].index("What would you say?")
+    assert "asked-here" not in result[1]

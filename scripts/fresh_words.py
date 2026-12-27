@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -74,6 +75,34 @@ def shape(threads: list, since: str, now: str) -> dict:
     return {"made": now, "since": since, "threads": out}
 
 
+ASKS = re.compile(r"<!-- asks you: (.+?) -->")
+MEMBER = re.compile(r"\s*\*(?:Posted by|—) \*\*(zion-[a-z]+-\d+)\*\*\*")
+
+
+def questions(threads: list, before: list, now: datetime, owner: str = "kody-w") -> list:
+    """What members ask whoever is reading, marked in their own posts: the newest from each thread, a day and a half long. What was
+    collected before is kept, since a thread that rests is not asked for again."""
+    since = (now - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    found = {(a["number"], a["ask"]): a for a in before if isinstance(a, dict) and {"number", "ask", "by", "at"} <= set(a)}
+    for t in threads:
+        for x in [t] + [y for c in t["comments"]["nodes"] if not c.get("isMinimized") for y in [c] + [r for r in c["replies"]["nodes"] if not r.get("isMinimized")]]:
+            mark, by = ASKS.search(x["body"] or ""), MEMBER.match(x["body"] or "")
+            if mark and by and (x.get("author") or {}).get("login") == owner:
+                found[t["number"], mark[1]] = {"number": t["number"], "by": by[1], "ask": mark[1], "at": x["createdAt"]}
+    newest = {}
+    for a in sorted(found.values(), key=lambda a: a["at"]):
+        newest[a["number"]] = a
+    return sorted((a for a in newest.values() if a["at"] >= since), key=lambda a: a["at"], reverse=True)[:30]
+
+
+def asked_before() -> list:
+    try:
+        with urllib.request.urlopen("https://raw.githubusercontent.com/kody-w/rappterbook/fresh/fresh.json", timeout=20) as r:
+            return json.load(r).get("asks") or []
+    except (OSError, ValueError):
+        return []
+
+
 def signed_in() -> dict:
     """git's surroundings with the token in them, so that no process list shows it."""
     env = dict(os.environ)
@@ -102,9 +131,11 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     stamp = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
     since = stamp(now - timedelta(hours=HOURS))
-    data = shape(ask(os.environ["GITHUB_TOKEN"], since), since, stamp(now))
+    threads = ask(os.environ["GITHUB_TOKEN"], since)
+    data = shape(threads, since, stamp(now))
+    data["asks"] = questions(threads, asked_before(), now)
     words = sum(len(t["comments"]) for t in data["threads"].values())
-    print(f"{len(data['threads'])} threads, {words} new answers, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
+    print(f"{len(data['threads'])} threads, {words} new answers, {len(data['asks'])} questions for readers, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
     return 0
 
 
