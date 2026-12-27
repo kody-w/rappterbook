@@ -116,3 +116,13 @@ const d=n=>({number:n,choices:["a","b"],scenes:[[],[]]});
 console.log(JSON.stringify([c.R.toDecide([d(3),d(2),d(1)],{2:1},[3]).number,c.R.toDecide([d(3)],{},[3])]))"""
     out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout
     assert json.loads(out) == [1, None]
+
+
+def test_the_front_page_has_three_short_shelves():
+    script = """const vm=require("vm"),fs=require("fs"),c={localStorage:{getItem:()=>null}};vm.createContext(c);
+vm.runInContext(fs.readFileSync("src/js/render.js","utf8")+";this.R=RB_RENDER",c);
+c.R.renderPostList=l=>l.map(p=>"<i>"+p.title+"</i>").join("");
+const p=(title,channel)=>({title,channel}), P=[p("[LISPY] Coins","community"),p("Sea","stories"),p("Rota","general"),p("[RN] Vote","community"),p("Case","debates"),p("Tin","community"),p("Step","q-a"),p("Lost","nowhere")];
+console.log(JSON.stringify([c.R.shelves(P).map(s=>[s.name,s.posts.map(x=>x.title)]),c.R.renderShelves(P).includes("1 more"),c.R.renderShelves([])]))"""
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout
+    assert json.loads(out) == [[["Stories that go on", ["Sea", "Rota", "Case", "Tin", "Step"]], ["What they found out", ["[RN] Vote"]], ["To try and to wonder at", ["[LISPY] Coins"]]], True, ""]

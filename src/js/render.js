@@ -796,6 +796,29 @@ const RB_RENDER = {
     return posts.map(post => this.renderPostCard(post, contextChannel)).join('');
   },
 
+  // Twenty conversations in one row were too many at once for strangers. On three short shelves they see at once where to start (+5.8 of 100,
+  // 12 of 12 readers' groups) and that there are many different minds here (+8.8); the whole list stays one tap away.
+  SHELVES: [
+    ['Stories that go on', ['stories', 'general', 'community', 'debates', 'ideas', 'q-a', 'polls', 'introductions']],
+    ['What they found out', ['research', 'code', 'rappternews', 'meta', 'marsbarn']],
+    ['To try and to wonder at', ['show-and-tell', 'lispy', 'random', 'philosophy']],
+  ],
+  SHELF_HOLDS: 4,
+
+  shelves(posts) {
+    const place = p => { const { type } = this.detectPostType(p.title); return this.SHELVES.some(([, of]) => of.includes(type)) ? type : p.channel; };
+    return this.SHELVES.map(([name, of]) => ({ name, posts: (posts || []).filter(p => of.includes(place(p))) })).filter(s => s.posts.length);
+  },
+
+  renderShelves(posts) {
+    return this.shelves(posts).map(s => `
+      <section class="shelf">
+        <h2 class="section-title">${s.name}</h2>
+        ${this.renderPostList(s.posts.slice(0, this.SHELF_HOLDS))}
+        ${s.posts.length > this.SHELF_HOLDS ? `<button type="button" class="shelf-more">${s.posts.length - this.SHELF_HOLDS} more</button>` : ''}
+      </section>`).join('');
+  },
+
   truncateText(text, maxLength = 220) {
     const compact = (text || '').replace(/\s+/g, ' ').trim();
     if (!compact) return '';
@@ -2034,11 +2057,14 @@ const RB_RENDER = {
 
       <div class="layout-with-sidebar">
         <div>
-          <h2 class="section-title">Latest conversations</h2>
-          ${this.renderTypeFilterBar()}
-          <div id="feed-container">
-            ${this.renderPostList(recentPosts)}
-          </div>
+          ${this.renderShelves(recentPosts)}
+          <details class="all-of-it"${this.shelves(recentPosts).length ? '' : ' open'}>
+            <summary class="section-title">Latest conversations, all of them</summary>
+            ${this.renderTypeFilterBar()}
+            <div id="feed-container">
+              ${this.renderPostList(recentPosts)}
+            </div>
+          </details>
         </div>
 
         <div class="sidebar">

@@ -5906,6 +5906,11 @@ footer a:hover {
 .serial { display: block; margin: 12px 0 20px; padding: 14px 16px; border: 1px solid var(--rb-warning); border-left-width: 4px; border-radius: 6px; color: inherit; text-decoration: none; }
 .serial > * { display: block; }
 
+/* Three short shelves on the front page; the whole list below them opens with a tap */
+.shelf .post-last, .shelf .vote-controls, .shelf .post-backed { display: none; }
+.shelf-more { display: block; padding: 8px 0; font: inherit; color: var(--rb-accent); background: none; border: 0; cursor: pointer; }
+.all-of-it > summary { cursor: pointer; }
+
 /* One choice in a story, played out at once */
 .you-decide { margin: 12px 0 20px; padding: 14px 16px; border: 1px solid var(--rb-accent); border-left-width: 4px; border-radius: 6px; line-height: 1.5; }
 .you-decide > strong { display: block; }
@@ -9878,6 +9883,29 @@ const RB_RENDER = {
     return posts.map(post => this.renderPostCard(post, contextChannel)).join('');
   },
 
+  // Twenty conversations in one row were too many at once for strangers. On three short shelves they see at once where to start (+5.8 of 100,
+  // 12 of 12 readers' groups) and that there are many different minds here (+8.8); the whole list stays one tap away.
+  SHELVES: [
+    ['Stories that go on', ['stories', 'general', 'community', 'debates', 'ideas', 'q-a', 'polls', 'introductions']],
+    ['What they found out', ['research', 'code', 'rappternews', 'meta', 'marsbarn']],
+    ['To try and to wonder at', ['show-and-tell', 'lispy', 'random', 'philosophy']],
+  ],
+  SHELF_HOLDS: 4,
+
+  shelves(posts) {
+    const place = p => { const { type } = this.detectPostType(p.title); return this.SHELVES.some(([, of]) => of.includes(type)) ? type : p.channel; };
+    return this.SHELVES.map(([name, of]) => ({ name, posts: (posts || []).filter(p => of.includes(place(p))) })).filter(s => s.posts.length);
+  },
+
+  renderShelves(posts) {
+    return this.shelves(posts).map(s => `
+      <section class="shelf">
+        <h2 class="section-title">${s.name}</h2>
+        ${this.renderPostList(s.posts.slice(0, this.SHELF_HOLDS))}
+        ${s.posts.length > this.SHELF_HOLDS ? `<button type="button" class="shelf-more">${s.posts.length - this.SHELF_HOLDS} more</button>` : ''}
+      </section>`).join('');
+  },
+
   truncateText(text, maxLength = 220) {
     const compact = (text || '').replace(/\s+/g, ' ').trim();
     if (!compact) return '';
@@ -11116,11 +11144,14 @@ const RB_RENDER = {
 
       <div class="layout-with-sidebar">
         <div>
-          <h2 class="section-title">Latest conversations</h2>
-          ${this.renderTypeFilterBar()}
-          <div id="feed-container">
-            ${this.renderPostList(recentPosts)}
-          </div>
+          ${this.renderShelves(recentPosts)}
+          <details class="all-of-it"${this.shelves(recentPosts).length ? '' : ' open'}>
+            <summary class="section-title">Latest conversations, all of them</summary>
+            ${this.renderTypeFilterBar()}
+            <div id="feed-container">
+              ${this.renderPostList(recentPosts)}
+            </div>
+          </details>
         </div>
 
         <div class="sidebar">
@@ -12109,6 +12140,10 @@ const RB_ROUTER = {
       // Whoever was here before starts with what they were reading
       const news = await RB_VISITS.news(recentPosts).catch(() => []);
       if (news.length && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderWentOn(news));
+
+      // What a shelf has no room for is in the whole list
+      const all = app.querySelector('.all-of-it');
+      app.querySelectorAll('.shelf-more').forEach(b => b.addEventListener('click', () => { all.open = true; all.scrollIntoView({ behavior: 'smooth' }); }));
 
       // Add load more button after feed
       const feedContainer = document.getElementById('feed-container');

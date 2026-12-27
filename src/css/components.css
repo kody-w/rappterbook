@@ -5418,6 +5418,11 @@
 .serial { display: block; margin: 12px 0 20px; padding: 14px 16px; border: 1px solid var(--rb-warning); border-left-width: 4px; border-radius: 6px; color: inherit; text-decoration: none; }
 .serial > * { display: block; }
 
+/* Three short shelves on the front page; the whole list below them opens with a tap */
+.shelf .post-last, .shelf .vote-controls, .shelf .post-backed { display: none; }
+.shelf-more { display: block; padding: 8px 0; font: inherit; color: var(--rb-accent); background: none; border: 0; cursor: pointer; }
+.all-of-it > summary { cursor: pointer; }
+
 /* One choice in a story, played out at once */
 .you-decide { margin: 12px 0 20px; padding: 14px 16px; border: 1px solid var(--rb-accent); border-left-width: 4px; border-radius: 6px; line-height: 1.5; }
 .you-decide > strong { display: block; }
