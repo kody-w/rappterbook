@@ -1940,7 +1940,7 @@ const RB_RENDER = {
       </div>`;
   },
 
-  // The newest one this reader hasn't answered; none when all are answered
+  // The newest one this reader hasn't answered, in a story they haven't opened: who has read on knows already how it went
   decided(add) {
     let mine = {};
     try { mine = JSON.parse(localStorage.getItem('rb-decided') || '{}') || {}; } catch (e) { /* nothing kept */ }
@@ -1951,8 +1951,8 @@ const RB_RENDER = {
     return mine;
   },
 
-  toDecide(list, mine = this.decided()) {
-    return (Array.isArray(list) ? list : []).find(d => !mine[d.number] && Array.isArray(d.choices) && Array.isArray(d.scenes) && d.scenes.length === d.choices.length) || null;
+  toDecide(list, mine = this.decided(), read = RB_VISITS.read().map(r => r.n)) {
+    return (Array.isArray(list) ? list : []).find(d => !mine[d.number] && !read.includes(Number(d.number)) && Array.isArray(d.choices) && Array.isArray(d.scenes) && d.scenes.length === d.choices.length) || null;
   },
 
   showDecide(d, after) {

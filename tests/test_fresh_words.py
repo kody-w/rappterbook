@@ -107,3 +107,12 @@ def test_a_story_to_decide_is_collected_kept_and_dropped_when_old():
     new, broken = story(9, "2026-12-27T11:00:00Z", json.dumps(d)), story(8, "2026-12-27T11:00:00Z", '{"who": }')
     got = fresh_words.decisions([new, broken, story(7, "2026-12-27T12:00:00Z", json.dumps(d), "ann")], [{"number": 5, "at": "2026-12-27T01:00:00Z", **d}, {"number": 4, "at": "2026-12-25T01:00:00Z", **d}], now_)
     assert [(x["number"], x["who"], x["choices"]) for x in got] == [(9, "Ada", ["Read", "Say"]), (5, "Ada", ["Read", "Say"])]
+
+
+def test_nobody_is_asked_about_a_story_they_have_read():
+    script = """const vm=require("vm"),fs=require("fs"),c={localStorage:{getItem:()=>null}};vm.createContext(c);
+vm.runInContext(fs.readFileSync("src/js/visits.js","utf8")+"\\n"+fs.readFileSync("src/js/render.js","utf8")+";this.R=RB_RENDER",c);
+const d=n=>({number:n,choices:["a","b"],scenes:[[],[]]});
+console.log(JSON.stringify([c.R.toDecide([d(3),d(2),d(1)],{2:1},[3]).number,c.R.toDecide([d(3)],{},[3])]))"""
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout
+    assert json.loads(out) == [1, None]
