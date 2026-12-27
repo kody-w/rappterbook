@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from pathlib import Path
 
 import content_engine as ce
 import note_player as np
 
 DAYS = 14
+ASKS = re.compile(r"<!-- asks you: (.+?) -->")
 READ = """query($owner:String!,$repo:String!){repository(owner:$owner,name:$repo){
   discussions(first:50,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{id number title body createdAt locked author{login}
     comments(last:50){nodes{id body createdAt isMinimized author{login __typename}
@@ -81,21 +83,47 @@ def waiting(discussions: list, owner: str, now: dt.datetime, passed=()):
                 # Two letters to two members in one thread are two letters: an answer elsewhere counts when it is from the one they named.
                 who = spoken_to(d, top, x, owner)
                 later = talk[i + 1:] + [y for c in d["comments"]["nodes"] for y in [c, *c["replies"]["nodes"]] if y["createdAt"] > x["createdAt"]
-                                        and "@" + x["author"]["login"] in y["body"] and (np.member(y["body"]) == who or not who or who[5:] not in np.visible(x["body"]))]
+                                        and "@" + x["author"]["login"] in y["body"] and (np.member(y["body"]) == who or not who or called_at(who, x["body"]) < 0)]
                 if not any((y["author"] or {}).get("login") == owner for y in later):
                     found.append((d, top, x))
     return min(found, key=lambda t: t[2]["createdAt"]) if found else None
 
 
+def names() -> dict:
+    """What the site calls the members: a visitor reads "Slice of Life" there, not zion-storyteller-03."""
+    path = Path(__file__).resolve().parent.parent / "src/js/names.js"
+    return dict(re.findall(r'"(zion-[a-z]+-\d+)": "([^"]+)"', path.read_text(encoding="utf-8"))) if path.exists() else {}
+
+
+def called_at(who: str, body: str) -> int:
+    """Where in these words the member is called, by code or by name; -1 when they are not."""
+    text = np.visible(body).lower()
+    at = [text.find(w.lower()) for w in (who[5:], names().get(who, "")) if w and w.lower() in text]
+    return min(at) if at else -1
+
+
+def asked(d: dict, before: str, owner: str) -> tuple:
+    """(who, what) a member last asked whoever is reading, in the hidden mark the front page's questions are made from; ("", "") if nobody did."""
+    said = sorted((y for c in d["comments"]["nodes"] for y in [c, *c["replies"]["nodes"]]), key=lambda y: y["createdAt"])
+    for y in [*reversed(said), d]:
+        mark = ASKS.search(y["body"] or "")
+        if mark and y["createdAt"] <= before and (y["author"] or {}).get("login") == owner and np.member(y["body"]):
+            return np.member(y["body"]), mark[1]
+    return "", ""
+
+
 def spoken_to(d: dict, top: dict, x: dict, owner: str) -> str:
-    """The member the visitor was talking to: one of this thread whom they name, else the last one above them, else whoever opened it."""
+    """The member the visitor was talking to: one of this thread whom they name, else the last one above them, else whoever asked the
+    reader something, else whoever opened it."""
     talk = [top, *top["replies"]["nodes"]]
     here = [np.member(y["body"]) for c in [d, *d["comments"]["nodes"]] for y in [c, *(c.get("replies") or {}).get("nodes", [])] if (y["author"] or {}).get("login") == owner]
-    named = [m for m in dict.fromkeys(filter(None, here)) if m.startswith("zion-") and m[5:] in np.visible(x["body"])]
-    if named:
-        return min(named, key=lambda m: np.visible(x["body"]).find(m[5:]))
+    found = {m: called_at(m, x["body"]) for m in filter(None, here) if m.startswith("zion-") and called_at(m, x["body"]) >= 0}
+    if found:
+        return min(found, key=found.get)
     above = [y for y in talk[:talk.index(x)] if (y["author"] or {}).get("login") == owner and np.member(y["body"])]
-    return np.member(above[-1]["body"]) if above else np.member(d["body"]) if (d["author"] or {}).get("login") == owner else ""
+    if above:
+        return np.member(above[-1]["body"])
+    return asked(d, x["createdAt"], owner)[0] or (np.member(d["body"]) if (d["author"] or {}).get("login") == owner else "")
 
 
 def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, checker: str, dry_run: bool, passed: set = None) -> bool:
@@ -119,6 +147,9 @@ def answer(owner: str, repo: str, now: dt.datetime, ask, review, writer: str, ch
     rest = sorted((y for c in d["comments"]["nodes"] if c is not top for y in [c, *c["replies"]["nodes"]]), key=lambda y: y["createdAt"])
     thread = "# {}\n\n{}\n\n{}\n\nWHERE THE VISITOR WROTE\n{}".format(
         d["title"], np.visible(d["body"])[:3000], "\n\n".join(map(told, rest))[-16000:], "\n\n".join(map(told, here))[-6000:])
+    asker, question = asked(d, x["createdAt"], owner)
+    if asker == who:
+        thread += "\n\nWHAT {} HAD ASKED WHOEVER READS THIS\n{}".format(who, question)
     prompt, problem = ANSWER.format(persona=ce.build_rich_persona(who, who.split("-")[1]), who=who, thread=thread, login=login, words=words), ""
     for _ in range(2):      # an answer with something wrong in it is put right at once: the visitor is standing there
         # Their name is put in front below; members have seen that and write it themselves. Anybody else's "@" is still refused.
