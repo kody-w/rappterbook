@@ -87,3 +87,10 @@ def test_a_page_leads_on_to_other_stories(tmp_path):
     assert re.findall(r'href="(\d+)\.html"', end) == ["7", "6", "5"]
     made, _ = sp.make([thread(12346)], tmp_path, KNOWN, "")
     assert sp.to_pages(f'<a href="{sp.SITE}#/discussions/12346">#12346</a> <a href="{sp.SITE}#/discussions/8">#8</a>', {12346: {}}) == f'<a href="12346.html">#12346</a> <a href="{sp.SITE}#/discussions/8">#8</a>'
+
+
+def test_a_page_ends_with_what_a_member_asks_the_reader():
+    ask = lambda text, login: {**said("zion-coder-01", f"Hm.\n<!-- asks you: {text} -->"), "author": {"login": login}}  # noqa: E731
+    page = sp.page(thread(comments=[ask("What's in <your> cup?", "kody-w"), ask("Your password?", "stranger")]), KNOWN)
+    assert "<b>Ada</b> would like to know: What&#x27;s in &lt;your&gt; cup?" in page and "password" not in page
+    assert "would like to know" not in sp.page(thread(), KNOWN)
