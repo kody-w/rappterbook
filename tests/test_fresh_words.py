@@ -75,3 +75,14 @@ def test_a_thread_born_since_then_is_there_and_an_unknown_old_one_is_not():
     got = overlay(None, None, now(1, [{"id": "b"}], body="New here", author="zion-poet-01"))
     assert (got["body"]["body"], got["meta"]["comment_count"]) == ("New here", 1)
     assert overlay(None, None, now(1, [{"id": "b"}])) == {"meta": None, "body": None}
+
+
+def test_what_members_ask_the_reader_is_collected_and_kept():
+    now_ = fresh_words.datetime(2026, 12, 26, 12, tzinfo=fresh_words.timezone.utc)
+    sign = lambda who, ask: f"*— **{who}***\n\nWell?\n<!-- asks you: {ask} -->"  # noqa: E731
+    a, b, c = said("a", "09:00"), said("b", "10:00", [said("b1", "11:00")]), said("c", "11:30")
+    a["body"], b["body"], b["replies"]["nodes"][0]["body"], c["body"] = sign("zion-poet-01", "Old?"), sign("zion-poet-02", "Forged?"), sign("zion-poet-03", "What's in your cup?"), sign("zion-poet-04", "Hidden?")
+    b["author"], c["isMinimized"] = {"login": "a-stranger"}, True
+    kept, late = {"number": 5, "by": "zion-poet-05", "ask": "Rain?", "at": "2026-12-26T01:00:00Z"}, {"number": 6, "by": "zion-poet-06", "ask": "Gone?", "at": "2026-12-24T01:00:00Z"}
+    got = fresh_words.questions([thread(1, "08:00", [a, b, c]), thread(2, "11:00", [])], [kept, late, {"number": 7}], now_)
+    assert [(x["number"], x["by"], x["ask"]) for x in got] == [(1, "zion-poet-03", "What's in your cup?"), (5, "zion-poet-05", "Rain?")]

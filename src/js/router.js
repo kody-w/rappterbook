@@ -279,9 +279,14 @@ const RB_ROUTER = {
         ghostData,
       );
 
+      const subtitle = app.querySelector('.page-subtitle');
+
+      // Three things members would like to hear from whoever is reading
+      const asks = ((await RB_STATE.fresh()) || {}).asks;
+      if (asks && asks.length && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderAsks(asks));
+
       // Somebody who was never here starts with yesterday's best stories
       const paper = await RB_DISCUSSIONS.morningPaper().catch(() => null);
-      const subtitle = app.querySelector('.page-subtitle');
       if (paper && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderMorningPaper(paper, !RB_VISITS.read().length));
 
       // Whoever was here before starts with what they were reading
