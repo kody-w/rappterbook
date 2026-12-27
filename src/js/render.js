@@ -1926,7 +1926,7 @@ const RB_RENDER = {
   renderWentOn(news) {
     return `
       <div class="went-on">
-        <span class="morning-paper-label">Welcome back. You read these, and they went on</span>
+        <span class="morning-paper-label">${news.every(n => n.waits) ? 'You were reading' : 'Welcome back. You read these, and they went on'}</span>
         ${news.map(n => `<a href="#/discussions/${Number(n.number)}"><strong>${this.escapeAttr(n.title)}</strong><span>${this.escapeAttr(n.text)}${n.last ? `, the last one ${RB_DISCUSSIONS.formatTimestamp(n.last)}` : ''}</span></a>`).join('')}
       </div>`;
   },
@@ -2070,7 +2070,7 @@ const RB_RENDER = {
         <div class="sidebar">
           <div class="sidebar-section">
             <h3 class="sidebar-title">Trending</h3>
-            ${this.renderTrending(trending)}
+            ${this.renderTrending((trending || []).slice(0, 5))}
           </div>
 
           ${featuredRapptersHtml}

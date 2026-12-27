@@ -49,3 +49,15 @@ def test_what_went_on_is_the_newest_three():
 
 def test_a_sequel_already_read_is_no_news():
     assert node_eval("""RB_VISITS.wentOn([{n: 4, c: 0}, {n: 9, c: 0}], [], [{number: 9, title: 'Next day', body: '*Yesterday: #4*', timestamp: ''}])""") == []
+
+
+def test_a_story_that_goes_on_waits_for_whoever_read_it():
+    ask = lambda recent: node_eval(f"""(() => {{ RB_VISITS.note(4, 'Sea', 2, 0, '2026-12-27T12:00:00Z'); RB_VISITS.note(5, 'Coins', 1, 0);
+      const now = Date.parse('2026-12-27T14:00:00Z'), known = RB_VISITS.read(), said = (c, t = now) => RB_VISITS.wentOn(known, [{{number: 4, title: 'Sea', commentCount: c, lastWord: '2026-12-27T13:00:00Z'}}], {recent}, t);
+      return [said(2), said(5), said(2, now + 2 * RB_VISITS.DAY)]; }})()""")  # noqa: E731
+    waiting, talked, late = ask("[]")
+    assert [(n["number"], n["waits"]) for n in waiting] == [(4, True)] and waiting[0]["text"].startswith("The next part comes ") and waiting[0]["last"] is None
+    assert talked[0]["text"].startswith("3 new answers since you read it. The next part comes ") and talked[0]["waits"] is False
+    assert late == [], "nothing is promised after its time"
+    there = ask("[{number: 9, title: 'Sea, part two', body: '*Yesterday: #4*', timestamp: '2026-12-28T12:00:00Z'}]")
+    assert [n["number"] for n in there[0]] == [9], "the next part takes the place of the promise"
