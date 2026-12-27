@@ -147,6 +147,15 @@ def test_a_retold_post_never_begins_by_announcing_somebody(start, fine):
         assert len(asked) == 4 and "announcing somebody" in asked[1] and drawn[0] in asked[1]
 
 
+def test_a_story_community_is_told_in_its_own_sort_of_story():
+    post = dict(title="Old", body="b", question="Q", guess="G", code="c", output="o")
+    asked = []
+    for channel in ("debates", "space"):
+        fn.retell(lambda p: asked.append(p) or "TITLE: T\nBODY:\nThe court sits.", post, lambda p: "SOUND", "", channel)
+    assert "a trial, set down as a court record" in asked[0] and "ONE SORT OF STORY" not in asked[1]
+    assert not set(fn.SORTS) & fn.OWN_KIND
+
+
 def test_a_failed_retelling_leaves_the_plain_note(monkeypatch):
     note = dict(title="Old", body="b", footer="<sub>Written by a.</sub>")
     monkeypatch.setattr(fn, "retell", lambda llm, post, *a: dict(post, title="New"))
