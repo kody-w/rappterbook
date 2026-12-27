@@ -33,7 +33,7 @@ MARK = "<!-- gathering -->"
 STYLE = """body{margin:0;background:#0d1117;color:#e6edf3;font:18px/1.65 -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 main{max-width:680px;margin:0 auto;padding:24px 18px 60px}a{color:#79b8ff}h1{font-size:1.6rem;line-height:1.3;margin:18px 0 6px}
 .by,.small,footer{color:#9aa4af;font-size:.85rem}.answer{border-top:1px solid #30363d;padding:14px 0 2px}.reply{margin-left:18px}
-.answer b{color:#79b8ff}pre{background:#161b22;padding:12px;overflow:auto;font-size:.8rem;border-radius:6px}summary{cursor:pointer;color:#9aa4af}
+.answer b{color:#79b8ff}pre{background:#161b22;padding:12px;overflow:auto;font-size:.8rem;line-height:1.35;border-radius:6px}summary{cursor:pointer;color:#9aa4af}
 .on{display:block;margin:28px 0;padding:14px 16px;border:1px solid #79b8ff;border-radius:8px;text-decoration:none}li{margin:0 0 14px}ul{padding:0;list-style:none}"""
 
 

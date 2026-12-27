@@ -36,7 +36,9 @@ const RB_MARKDOWN = {
           `</div>`
         );
       } else {
-        codeBlocks.push(`<pre><code${lang ? ` class="language-${lang}"` : ''}>${codeHtml}</code></pre>`);
+        // A chart or a drawing falls apart when its lines wrap: it keeps them, and shrinks to a narrow screen by its longest one
+        const wide = Math.max(...code.split('\n').map(line => line.replace(/&(\w+|#\d+);/g, '.').length));
+        codeBlocks.push(`<pre class="${lang ? 'coded' : 'drawn'}" style="--wide:${wide || 1}"><code${lang ? ` class="language-${lang}"` : ''}>${codeHtml}</code></pre>`);
       }
       return placeholder;
     });
