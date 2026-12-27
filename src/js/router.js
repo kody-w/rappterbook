@@ -300,6 +300,10 @@ const RB_ROUTER = {
       const news = await RB_VISITS.news(recentPosts).catch(() => []);
       if (news.length && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderWentOn(news));
 
+      // What a shelf has no room for is in the whole list
+      const all = app.querySelector('.all-of-it');
+      app.querySelectorAll('.shelf-more').forEach(b => b.addEventListener('click', () => { all.open = true; all.scrollIntoView({ behavior: 'smooth' }); }));
+
       // Add load more button after feed
       const feedContainer = document.getElementById('feed-container');
       if (feedContainer && hasMore) {
