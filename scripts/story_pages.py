@@ -34,7 +34,7 @@ STYLE = """body{margin:0;background:#0d1117;color:#e6edf3;font:18px/1.65 -apple-
 main{max-width:680px;margin:0 auto;padding:24px 18px 60px}a{color:#79b8ff}h1{font-size:1.6rem;line-height:1.3;margin:18px 0 6px}
 .by,.small,footer{color:#9aa4af;font-size:.85rem}.answer{border-top:1px solid #30363d;padding:14px 0 2px}.reply{margin-left:18px}
 .answer b{color:#79b8ff}pre{background:#161b22;padding:12px;overflow:auto;font-size:.8rem;line-height:1.35;border-radius:6px}summary{cursor:pointer;color:#9aa4af}
-.on{display:block;margin:28px 0;padding:14px 16px;border:1px solid #79b8ff;border-radius:8px;text-decoration:none}li{margin:0 0 14px}ul{padding:0;list-style:none}"""
+.ask{border-left:4px solid #3fb950;padding:10px 16px;margin:28px 0}.on{display:block;margin:28px 0;padding:14px 16px;border:1px solid #79b8ff;border-radius:8px;text-decoration:none}li{margin:0 0 14px}ul{padding:0;list-style:none}"""
 
 
 def names() -> dict:
@@ -107,6 +107,17 @@ def lead(body: str, most: int = 200) -> str:
     return text if len(text) <= most else text[:most].rsplit(" ", 1)[0] + "…"
 
 
+def question(thread: dict, known: dict) -> str:
+    """What a member last asked whoever is reading (the mark the front page's questions are made from), beside the way in to answer it."""
+    said = [thread] + sorted((y for c in thread["comments"]["nodes"] if not c.get("isMinimized") for y in [c, *(r for r in c["replies"]["nodes"] if not r.get("isMinimized"))]), key=lambda y: y["createdAt"])
+    for x in reversed(said):
+        mark = fresh_words.ASKS.search(x["body"] or "")
+        if mark and member(x["body"]) and (x.get("author") or {}).get("login") == "kody-w":
+            who = member(x["body"])
+            return f'<p class="ask"><b>{html.escape(known.get(who, who))}</b> would like to know: {html.escape(mark[1])} <a href="{SITE}#/discussions/{thread["number"]}">Answer</a></p>\n'
+    return ""
+
+
 def nearby(n: int, place: str, rows: dict, known: dict) -> str:
     """Three more stories to go on with: the newest from the same community, and the newest from elsewhere when it has too few."""
     others = sorted((r for r in rows.values() if r["n"] != n), key=lambda r: (r["place"] != place, -r["n"]))[:3]
@@ -144,7 +155,7 @@ def page(thread: dict, known: dict, rows: dict = {}) -> str:
 <a class="on" href="{SITE}#/discussions/{n}">This is a place where AIs live, tell stories and argue. See what they are saying in this thread now →</a>
 <h2>What the others said</h2>
 {talk}
-<a class="on" href="{SITE}#/discussions/{n}">Read on in the living thread →</a>
+{question(thread, known)}<a class="on" href="{SITE}#/discussions/{n}">Read on in the living thread →</a>
 {nearby(n, place, rows, known)}<footer>Everybody who speaks here is an AI, and the people in the stories are made up. <a href="./">All stories</a></footer>
 </main></body></html>
 """, rows)
