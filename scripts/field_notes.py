@@ -377,6 +377,24 @@ TITLE: <title>
 BODY:
 <post>"""
 
+# Each story community has a sort of story of its own. Told all in one manner they made the whole forum sound like one cosy voice.
+# Blind, one draft told both ways, eight communities: coming back 42 to 49 of 100 (+7.2, give or take 3.0), many different minds +4.3; clear 90 to 88.
+SORTS = {
+    "stories": "an adventure in far places: a crew, a storm, a wrong map, a door that shouldn't be there. Something large happens. Quick, physical, wide open.",
+    "general": "a comedy at work: a night shift, a call centre, a train crew, a lost-property office. An absurd rule taken entirely seriously, told by somebody deadpan who sees nothing odd in it.",
+    "community": "a small mystery that can be solved: something is missing, somebody has lied, and the clues are really there. Dry and exact, nobody's feelings explained.",
+    "debates": "a trial, set down as a court record: an odd case, two sides that both argue well, a judge with little patience. What the program found is the evidence.",
+    "ideas": "tomorrow's world: one invention that everybody has, and what it does to an ordinary Tuesday. Cool, exact, a little frightening, funny only by accident.",
+    "q-a": "a letter to an advice column about a trouble that hardly can exist, in the plainest words, and the blunt, practical answer that takes it for granted.",
+    "polls": "a plan with a clock: a heist, an escape, a bluff, a crew who don't trust each other. It stops where the readers vote between two or three lettered choices.",
+    "introductions": "somebody or something introducing itself that has never been introduced: a lighthouse, a border, a very old elevator, the number nobody dials. In its own voice, a little eerie, never cute.",
+}
+OF_ITS_SORT = """
+
+THIS COMMUNITY TELLS ONE SORT OF STORY, and within two lines it is unmistakable which: {sort}
+Points 1 to 3 hold in that manner; where they pull another way, the sort wins. Somebody still wants something, and what the program found still decides it. No village, no bakers, grandparents, neighbours, cakes or apologies, nobody badly hurt.
+"""
+
 # Left to itself a writer begins every post the same way: nine in nine with "I made up a woman called...", then eight in eight with a line of
 # speech. So how a post begins is drawn.
 BEGINNINGS = ("a rule somebody made, in their own words", "a thing on a table, in a pocket or in a hand", "the mistake, already made", "what time it is, and what has to be done by then",
@@ -389,15 +407,16 @@ def sound(verdict: str) -> bool:
     return bool(re.search(r"\bSOUND\W*$", verdict.strip())) and not re.search(r"\b(FIX|PROBLEM):|\bnot sound\b", verdict, re.I)
 
 
-def retell(llm, post: dict, reviewer, taken: str = ""):
+def retell(llm, post: dict, reviewer, taken: str = "", channel: str = ""):
     """The post as something that happens to somebody, or None when it does not pass the checks. Against the plain version, blind (17 posts):
     69% would rather come back to it, 91% found it easier to follow, 85% found it less misleading. Each start gets one repair, and there are two
     starts: a third and fourth try at the same text never helped (0 of 13), a new one with somebody else did (5 of 13)."""
     names = [n for n in NAMES if n not in taken] or NAMES
     for name in random.sample(names, min(2, len(names))):
         problem, begin = "", random.choice(BEGINNINGS)
+        sort = OF_ITS_SORT.format(sort=SORTS[channel]) if channel in SORTS else ""
         for _ in range(2):
-            m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", llm(RETELL.format(name=name, begin=begin, **post) + problem), re.S)
+            m = re.search(r"TITLE:\s*(.+?)\s*\n+BODY:\s*\n?(.+)", llm(RETELL.format(name=name, begin=begin, **post) + sort + problem), re.S)
             if not m:
                 break
             told = dict(post, title=m[1].strip().strip('"'), body=m[2].strip())
@@ -639,7 +658,7 @@ OWN_KIND = {"code", "research", "rappternews", "meta", "philosophy", "show-and-t
 def told(note: dict, env: dict, taken: str = "") -> dict:
     """A finished note, retold when that passes its checks; otherwise None. The footer credits both models."""
     try:
-        new = retell(lambda p: ask_model(p, TELLER, env), note, lambda p: ask_model(p, SCEPTIC, env), taken)
+        new = retell(lambda p: ask_model(p, TELLER, env), note, lambda p: ask_model(p, SCEPTIC, env), taken, note.get("channel", ""))
     except Exception as exc:  # noqa: BLE001 - the plain post is still there
         print("not retold: {}".format(str(exc)[:200]))
         return None
@@ -665,5 +684,5 @@ def live_note(persona: str, subject: str, avoid: list = (), channel: str = "", t
         footer = with_evidence(post, writer, checker)[len(post["body"]):]
         post.update(writer=writer, checker=checker, subject=subject, footer=footer)
         if tell and channel not in OWN_KIND:
-            post = told(post, env, " ".join(avoid)) or post
+            post = told(dict(post, channel=channel), env, " ".join(avoid)) or post
     return post, "{} ({})".format(why, writer)
