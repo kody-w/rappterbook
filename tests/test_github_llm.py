@@ -191,6 +191,14 @@ class TestCopilotAuthWiring:
         assert env["COPILOT_GITHUB_TOKEN"] == "github_pat_fine"
         assert "GITHUB_TOKEN" not in env
 
+    def test_cli_writes_without_tools_or_repo_instructions(self, monkeypatch):
+        """Members' comments once began with "Read LAB_NOTEBOOK.md L1:100 (105 lines read)"."""
+        self._env(monkeypatch, COPILOT_GITHUB_TOKEN="github_pat_fine")
+        done = MagicMock(returncode=0, stdout="A real answer.", stderr="")
+        with patch.object(llm.subprocess, "run", return_value=done) as run:
+            llm._generate_copilot("sys", "user")
+        assert {"--available-tools=", "--no-custom-instructions"} <= set(run.call_args.args[0])
+
 
 class TestGitHubModelsNonJson:
     """A non-JSON reply (retirement brownout) gives a clear error and is skipped after."""
