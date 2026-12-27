@@ -881,7 +881,8 @@ const RB_ROUTER = {
         comments
       );
 
-      RB_VISITS.opened(params.number, discussion.title, discussion.commentCount || 0);
+      RB_VISITS.opened(params.number, discussion.title, discussion.commentCount || 0,
+        /\*This goes on tomorrow\.\*|This goes on tomorrow\.<\//.test(discussion.rawBody || discussion.body || '') ? discussion.timestamp : null);
 
       // Wire up interactive handlers
       this.attachCommentHandler(params.number);
