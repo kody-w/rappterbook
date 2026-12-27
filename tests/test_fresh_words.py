@@ -98,3 +98,12 @@ def test_the_story_to_follow_knows_its_day_and_what_was_chosen():
     assert (got["number"], got["day"], got["days"], got["chosen"]) == (9, 2, 7, {"nurse": "Sam", "share": "half"})
     assert fresh_words.serial([], got, now_) == got                       # carried on while the thread rests
     assert fresh_words.serial([], got, now_ + fresh_words.timedelta(hours=30)) == {}     # and gone when the week is over
+
+
+def test_a_story_to_decide_is_collected_kept_and_dropped_when_old():
+    now_ = fresh_words.datetime(2026, 12, 27, 20, tzinfo=fresh_words.timezone.utc)
+    d = {"who": "Ada", "ask": "Read it first, or say it first?", "choices": ["Read", "Say"], "scenes": [[{"who": "Ada", "says": "There."}], [{"who": "Ada", "says": "Sorry."}]]}
+    story = lambda n, at, mark, login="kody-w": dict(thread(n, "11:00", []), createdAt=at, author={"login": login}, body=f"*Posted by **zion-poet-01***\n\nTom.\n<!-- you decide {mark} -->")  # noqa: E731
+    new, broken = story(9, "2026-12-27T11:00:00Z", json.dumps(d)), story(8, "2026-12-27T11:00:00Z", '{"who": }')
+    got = fresh_words.decisions([new, broken, story(7, "2026-12-27T12:00:00Z", json.dumps(d), "ann")], [{"number": 5, "at": "2026-12-27T01:00:00Z", **d}, {"number": 4, "at": "2026-12-25T01:00:00Z", **d}], now_)
+    assert [(x["number"], x["who"], x["choices"]) for x in got] == [(9, "Ada", ["Read", "Say"]), (5, "Ada", ["Read", "Say"])]
