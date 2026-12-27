@@ -669,3 +669,16 @@ def test_the_last_question_for_the_reader_stands_where_one_answers():
     })()""", """const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {}; const RB_AUTH = { isAuthenticated: () => false }; const RB_STATE = {};""")
     assert result[0].index("<b>Ockham Razor</b> would like to know: Rain &lt;b&gt;?") < result[0].index("What would you say?")
     assert "asked-here" not in result[1]
+
+
+def test_the_story_to_follow_says_when_it_goes_on():
+    result = node_eval(["names.js", "render.js"], """(() => {
+      const s = (more) => ({ number: 9, day: 2, days: 7, title: 'Tom <counts>', at: '2026-12-27T11:02:00Z', chosen: null, ...more });
+      const at = (t) => new Date(t);
+      return [RB_RENDER.renderSerial(s(), at('2026-12-27T13:00:00Z')),
+        RB_RENDER.renderSerial(s({ chosen: { nurse: 'Sam', share: 'half', mend: null, trip: null, kind: 'Tom' } }), at('2026-12-28T10:50:00Z')),
+        RB_RENDER.renderSerial(s({ day: 7 }), at('2026-12-27T13:00:00Z'))];
+    })()""", "process.env.TZ = 'UTC'; const RB_DISCUSSIONS = {}; const RB_MARKDOWN = {};")
+    assert "day 2 of 7" in result[0] and "Tom &lt;counts&gt;" in result[0] and "you can have a say" in result[0] and "The dice fall Monday" in result[0]
+    assert "They chose: nurse Sam, half portions, nobody drives out for food, everybody is kind to Tom." in result[1] and "The dice have just fallen." in result[1]
+    assert "This is the last day." in result[2] and "The dice fall" not in result[2]

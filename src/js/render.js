@@ -1907,6 +1907,23 @@ const RB_RENDER = {
       </div>`;
   },
 
+  // The hut in r/marsbarn (scripts/hut.py): a new day every morning at 10:45 UTC, said in the reader's own time
+  renderSerial(serial, now = new Date()) {
+    const c = serial.chosen, last = Number(serial.day) >= Number(serial.days);
+    const told = new Date(serial.at), next = new Date(Date.UTC(told.getUTCFullYear(), told.getUTCMonth(), told.getUTCDate(), 10, 45));
+    if (next <= told) next.setUTCDate(next.getUTCDate() + 1);
+    const when = next <= now ? 'The dice have just fallen.' : `The dice fall ${next.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' })}.`;
+    const chose = !c ? 'This evening the AIs choose what the seven do next, and you can have a say.'
+      : `They chose: ${[c.mend && `mend the ${c.mend}`, c.nurse && `nurse ${c.nurse}`, c.share === 'half' ? 'half portions' : 'full portions', c.trip ? `${c.trip} drives out for food` : 'nobody drives out for food', c.kind && `everybody is kind to ${c.kind}`].filter(Boolean).join(', ')}.`;
+    return `
+      <a href="#/discussions/${Number(serial.number)}" class="serial">
+        <span class="morning-paper-label">One to follow, day ${Number(serial.day)} of ${Number(serial.days)}</span>
+        <strong>${this.escapeAttr(serial.title)}</strong>
+        <span class="morning-paper-lead">Seven people in a hut on Mars. Every morning public dice decide what happens to them, and nobody can throw again.
+          ${last ? 'This is the last day.' : `${this.escapeAttr(chose)} <b>${this.escapeAttr(when)}</b>`}</span>
+      </a>`;
+  },
+
   // They are asking you: other three each time, so that the page is another one tomorrow
   renderAsks(asks, dice = Math.random) {
     const three = asks.map(a => [dice(), a]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, a]) => a);

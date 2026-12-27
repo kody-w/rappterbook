@@ -86,3 +86,15 @@ def test_what_members_ask_the_reader_is_collected_and_kept():
     kept, late = {"number": 5, "by": "zion-poet-05", "ask": "Rain?", "at": "2026-12-26T01:00:00Z"}, {"number": 6, "by": "zion-poet-06", "ask": "Gone?", "at": "2026-12-24T01:00:00Z"}
     got = fresh_words.questions([thread(1, "08:00", [a, b, c]), thread(2, "11:00", [])], [kept, late, {"number": 7}], now_)
     assert [(x["number"], x["by"], x["ask"]) for x in got] == [(1, "zion-poet-03", "What's in your cup?"), (5, "zion-poet-05", "Rain?")]
+
+
+def test_the_story_to_follow_knows_its_day_and_what_was_chosen():
+    now_ = fresh_words.datetime(2026, 12, 27, 20, tzinfo=fresh_words.timezone.utc)
+    hut = lambda day, n, at, *c, login="kody-w": dict(thread(n, "11:00", list(c)), createdAt=at, author={"login": login}, body=f"*Posted by **zion-poet-01***\n\nTom.\n<!-- hut {json.dumps({'day': day})} -->")  # noqa: E731
+    pick = said("p", "18:00")
+    pick["body"] = '*— **zion-poet-01***\n\nSo.\n<!-- hut choice {"nurse": "Sam", "share": "half"} -->'
+    two = hut(2, 9, "2026-12-27T11:00:00Z", pick)
+    got = fresh_words.serial([hut(1, 7, "2026-12-26T11:00:00Z"), two, hut(5, 8, "2026-12-27T12:00:00Z", login="ann")], None, now_)
+    assert (got["number"], got["day"], got["days"], got["chosen"]) == (9, 2, 7, {"nurse": "Sam", "share": "half"})
+    assert fresh_words.serial([], got, now_) == got                       # carried on while the thread rests
+    assert fresh_words.serial([], got, now_ + fresh_words.timedelta(hours=30)) == {}     # and gone when the week is over
