@@ -95,12 +95,33 @@ def questions(threads: list, before: list, now: datetime, owner: str = "kody-w")
     return sorted((a for a in newest.values() if a["at"] >= since), key=lambda a: a["at"], reverse=True)[:30]
 
 
-def asked_before() -> list:
+HUT, CHOICE = re.compile(r"<!-- hut (\{.*?\}) -->"), re.compile(r"<!-- hut choice (\{.*?\}) -->")
+HUT_DAYS = 7
+
+
+def serial(threads: list, before: dict, now: datetime, owner: str = "kody-w") -> dict:
+    """The one story with a day of its own every morning (scripts/hut.py): where it stands, for the front page. Gone when nothing new came for 30 hours."""
+    best = before if isinstance(before, dict) and {"number", "day", "at"} <= set(before) else {}
+    for t in threads:
+        mark = HUT.search(t["body"] or "")
+        if not mark or (t.get("author") or {}).get("login") != owner or not MEMBER.match(t["body"]):
+            continue
+        said = [y for c in t["comments"]["nodes"] for y in [c, *c["replies"]["nodes"]] if (y.get("author") or {}).get("login") == owner]
+        chosen = next((json.loads(m[1]) for m in (CHOICE.search(y["body"] or "") for y in said) if m), None)
+        day = int(json.loads(mark[1])["day"])
+        if day >= best.get("day", 0):
+            best = {"number": t["number"], "day": day, "days": HUT_DAYS, "title": t["title"], "at": t["createdAt"], "chosen": chosen or (best.get("chosen") if day == best.get("day") else None)}
+    late = (now - timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return best if best and best["at"] >= late else {}
+
+
+def last_time() -> dict:
+    """What went out before: a thread that rests is not asked for again, so its questions and the serial are carried on."""
     try:
         with urllib.request.urlopen("https://raw.githubusercontent.com/kody-w/rappterbook/fresh/fresh.json", timeout=20) as r:
-            return json.load(r).get("asks") or []
+            return json.load(r)
     except (OSError, ValueError):
-        return []
+        return {}
 
 
 def signed_in() -> dict:
@@ -133,9 +154,10 @@ def main() -> int:
     since = stamp(now - timedelta(hours=HOURS))
     threads = ask(os.environ["GITHUB_TOKEN"], since)
     data = shape(threads, since, stamp(now))
-    data["asks"] = questions(threads, asked_before(), now)
+    before = last_time()
+    data["asks"], data["serial"] = questions(threads, before.get("asks") or [], now), serial(threads, before.get("serial"), now)
     words = sum(len(t["comments"]) for t in data["threads"].values())
-    print(f"{len(data['threads'])} threads, {words} new answers, {len(data['asks'])} questions for readers, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
+    print(f"{len(data['threads'])} threads, {words} new answers, {len(data['asks'])} questions for readers, the serial at day {data['serial'].get('day', '-')}, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
     return 0
 
 

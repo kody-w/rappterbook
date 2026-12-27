@@ -282,8 +282,11 @@ const RB_ROUTER = {
       const subtitle = app.querySelector('.page-subtitle');
 
       // Three things members would like to hear from whoever is reading
-      const asks = ((await RB_STATE.fresh()) || {}).asks;
+      const { asks, serial } = (await RB_STATE.fresh()) || {};
       if (asks && asks.length && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderAsks(asks));
+
+      // One story to follow, with a time when it goes on
+      if (serial && serial.number && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderSerial(serial));
 
       // Somebody who was never here starts with yesterday's best stories
       const paper = await RB_DISCUSSIONS.morningPaper().catch(() => null);
