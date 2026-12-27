@@ -646,3 +646,9 @@ def test_page_reads_comment_count_from_the_shard_row():
       RB_DISCUSSIONS.commentBacked(null)
     ]""")
     assert result == [4, 0, 0, 0]
+
+
+def test_a_drawing_keeps_its_lines_and_knows_its_width():
+    result = node_eval(["markdown.js"], """RB_MARKDOWN.render('Look:\\n\\n```\\nA & B  <- 50\\nshort\\n```\\n\\n```python\\nx = 1\\n```')""")
+    assert '<pre class="drawn" style="--wide:12"><code>A &amp; B  &lt;- 50\nshort</code></pre>' in result
+    assert '<pre class="coded" style="--wide:5"><code class="language-python">x = 1</code></pre>' in result
