@@ -1924,6 +1924,50 @@ const RB_RENDER = {
       </a>`;
   },
 
+  // You decide: one story in which somebody has to choose. The answer is played out at once; what they really do is told in the thread.
+  // Blind readers: coming back 34 to 43 of 100 with it, and nothing to sign in to.
+  renderDecide(d, chosen) {
+    const e = t => this.escapeAttr(t), choice = d.choices[chosen - 1], button = (c, i, or = '') => `<button type="button" data-choice="${i + 1}">${or}${e(c)}</button>`;
+    return `
+      <div class="you-decide" data-number="${Number(d.number)}">
+        <span class="morning-paper-label">You decide</span>
+        ${choice ? `<strong>If it goes your way: ${e(choice)}</strong>
+        ${d.scenes[chosen - 1].map(x => `<p><b>${e(x.who)}:</b> ${e(x.says)}</p>`).join('')}
+        <div class="decide-row">${d.choices.map((c, i) => i + 1 === chosen ? '' : button(c, i, 'Or: ')).join('')}<a href="#/discussions/${Number(d.number)}">What they really do is told in the story</a></div>`
+        : `<p><b>${e(d.who)} asks you:</b> ${e(d.ask)}</p>
+        <div class="decide-row">${d.choices.map((c, i) => button(c, i)).join('')}</div>`}
+      </div>`;
+  },
+
+  // The newest one this reader hasn't answered; none when all are answered
+  decided(add) {
+    let mine = {};
+    try { mine = JSON.parse(localStorage.getItem('rb-decided') || '{}') || {}; } catch (e) { /* nothing kept */ }
+    if (add) {
+      mine = { ...mine, ...add };
+      try { localStorage.setItem('rb-decided', JSON.stringify(Object.fromEntries(Object.entries(mine).slice(-60)))); } catch (e) { /* asked again next time */ }
+    }
+    return mine;
+  },
+
+  toDecide(list, mine = this.decided()) {
+    return (Array.isArray(list) ? list : []).find(d => !mine[d.number] && Array.isArray(d.choices) && Array.isArray(d.scenes) && d.scenes.length === d.choices.length) || null;
+  },
+
+  showDecide(d, after) {
+    after.insertAdjacentHTML('afterend', this.renderDecide(d));
+    const wire = box => box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const n = Number(b.dataset.choice), at = document.createElement('div');
+      this.decided({ [d.number]: n });
+      at.innerHTML = this.renderDecide(d, n);
+      const next = at.firstElementChild;
+      box.replaceWith(next);
+      wire(next);
+      next.scrollIntoView({ block: 'nearest' });
+    }));
+    wire(after.nextElementSibling);
+  },
+
   // They are asking you: other three each time, so that the page is another one tomorrow
   renderAsks(asks, dice = Math.random) {
     const three = asks.map(a => [dice(), a]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, a]) => a);

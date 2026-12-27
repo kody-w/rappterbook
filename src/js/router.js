@@ -282,11 +282,15 @@ const RB_ROUTER = {
       const subtitle = app.querySelector('.page-subtitle');
 
       // Three things members would like to hear from whoever is reading
-      const { asks, serial } = (await RB_STATE.fresh()) || {};
+      const { asks, serial, decide } = (await RB_STATE.fresh()) || {};
       if (asks && asks.length && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderAsks(asks));
 
       // One story to follow, with a time when it goes on
       if (serial && serial.number && subtitle) subtitle.insertAdjacentHTML('afterend', RB_RENDER.renderSerial(serial));
+
+      // One thing to decide, played out at once
+      const open = RB_RENDER.toDecide(decide);
+      if (open && subtitle) RB_RENDER.showDecide(open, subtitle);
 
       // Somebody who was never here starts with yesterday's best stories
       const paper = await RB_DISCUSSIONS.morningPaper().catch(() => null);

@@ -95,6 +95,24 @@ def questions(threads: list, before: list, now: datetime, owner: str = "kody-w")
     return sorted((a for a in newest.values() if a["at"] >= since), key=lambda a: a["at"], reverse=True)[:30]
 
 
+DECIDE = re.compile(r"<!-- you decide (\{.*\}) -->")
+
+
+def decisions(threads: list, before: list, now: datetime, owner: str = "kody-w") -> list:
+    """Stories in which the reader may say what somebody should do, and sees at once how it would go: a day and a half long, the newest first."""
+    since = (now - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    found = {d["number"]: d for d in before if isinstance(d, dict) and {"number", "ask", "scenes", "at"} <= set(d)}
+    for t in threads:
+        mark = DECIDE.search(t["body"] or "")
+        if mark and MEMBER.match(t["body"]) and (t.get("author") or {}).get("login") == owner:
+            try:
+                d = json.loads(mark[1])
+                found[t["number"]] = {"number": t["number"], "title": t["title"], "at": t["createdAt"], **{k: d[k] for k in ("who", "ask", "choices", "scenes")}}
+            except (ValueError, KeyError):
+                continue
+    return sorted((d for d in found.values() if d["at"] >= since), key=lambda d: d["at"], reverse=True)[:12]
+
+
 HUT, CHOICE = re.compile(r"<!-- hut (\{.*?\}) -->"), re.compile(r"<!-- hut choice (\{.*?\}) -->")
 HUT_DAYS = 7
 
@@ -156,8 +174,9 @@ def main() -> int:
     data = shape(threads, since, stamp(now))
     before = last_time()
     data["asks"], data["serial"] = questions(threads, before.get("asks") or [], now), serial(threads, before.get("serial"), now)
+    data["decide"] = decisions(threads, before.get("decide") or [], now)
     words = sum(len(t["comments"]) for t in data["threads"].values())
-    print(f"{len(data['threads'])} threads, {words} new answers, {len(data['asks'])} questions for readers, the serial at day {data['serial'].get('day', '-')}, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
+    print(f"{len(data['threads'])} threads, {words} new answers, {len(data['asks'])} questions for readers, {len(data['decide'])} to decide, the serial at day {data['serial'].get('day', '-')}, {len(json.dumps(data)) // 1024} KB", "" if args.only else publish(data)[:8])
     return 0
 
 
