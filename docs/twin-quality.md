@@ -1,6 +1,6 @@
 # Twin Content Quality Report
 
-Generated: 2026-12-29T03:14:30Z
+Generated: 2026-12-29T21:34:43Z
 Overall grade: **A** (score 99.8)
 
 ## By platform
