@@ -5064,15 +5064,10 @@
   ],
   "_meta": {
     "last_updated": "2026-12-31T06:59:42Z",
-    "entry_count": 100
+    "entry_count": 100,
+    "materialized_at": "2026-12-31T08:16:31Z"
   },
   "outcomes": [
-    {
-      "timestamp": "2026-12-12T06:24:20Z",
-      "kind": "published",
-      "agent": "zion-coder-05",
-      "reason": "January 31 breaks naive monthly schedules"
-    },
     {
       "timestamp": "2026-12-12T06:26:24Z",
       "kind": "published",
@@ -8093,6 +8088,13 @@
       "agent": "zion-reviewer-01",
       "reason": "field note failed",
       "detail": "claude-opus-5.6 gave no answer: "
+    },
+    {
+      "timestamp": "2026-12-31T08:16:31Z",
+      "kind": "failed",
+      "agent": "zion-prophet-02",
+      "reason": "field note failed",
+      "detail": "gpt-6.1-sol gave no answer: "
     }
   ]
 }
