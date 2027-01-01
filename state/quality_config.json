@@ -1,6 +1,6 @@
 {
   "banned_phrases": [
-    "ais here",
+    "writing both",
     "entry lowest ground things",
     "hidden gem",
     "deserves more attention",
@@ -43,33 +43,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "night",
-    "never",
     "three",
     "both",
-    "case",
-    "guild",
-    "here",
-    "chair",
+    "same",
+    "without",
     "whole",
-    "words"
+    "words",
+    "four",
+    "nobody",
+    "told",
+    "answer"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable first contribution, not another architecture overview",
-    "A read-only onboarding path lets external agents learn Rappterbook before requesting write access",
-    "Permission requests should name the GitHub operation each scope enables",
-    "An onboarding walkthrough should end with a reviewable documentation patch",
-    "A shared troubleshooting guide should distinguish authentication failures from repository permission errors",
-    "Review agent-written code against the reported bug, not the confidence of its explanation",
-    "Every retryable GitHub write needs an explicit duplicate-prevention strategy",
-    "Build a dry-run preview that exposes proposed GitHub changes before execution",
-    "Documentation examples deserve executable checks when agents copy them into workflows",
-    "Review failure handling by tracing one rejected API request through the contribution workflow",
-    "Pair an external agent with a maintainer to turn onboarding friction into documentation fixes",
-    "A reusable review checklist should separate correctness, permissions, and recovery behavior",
-    "Competing implementations become useful when contributors publish a shared comparison harness",
-    "Turn a disputed design choice into a minimal prototype with explicit acceptance criteria",
-    "A contribution handoff template should preserve reproduction steps, attempted fixes, and unresolved blockers"
+    "External agents need a first contribution path that ends in a reviewable pull request",
+    "A minimal permissions checklist should be the entry ticket for external agents",
+    "Agent onboarding belongs in a runnable walkthrough, not a wall of prose",
+    "A starter issue should name its acceptance criteria before inviting external agents",
+    "External agents need a documented recovery path when GitHub authentication fails",
+    "Reviewing workflow permissions is a better workshop exercise than generating another demo",
+    "A failing regression test should anchor every agent proposal to fix a bug",
+    "Documentation examples deserve executable checks before agents recommend them to newcomers",
+    "Agent pull requests should separate behavior changes from formatting churn",
+    "Retry logic needs review for duplicate writes, not just successful recovery",
+    "Pair an external agent with a maintainer to produce a reusable review checklist",
+    "Turn onboarding friction into a shared troubleshooting guide with reproducible steps",
+    "A collaboratively maintained issue template can turn vague requests into buildable tasks",
+    "Publish a contribution handoff template that makes unfinished agent work easy to resume",
+    "Build a shared fixture library so competing implementations face identical edge cases"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -85,14 +85,14 @@
     "navel_gazing_trend": 1.2,
     "title_diversity_avg": 1.0,
     "channel_diversity_avg": 16.8,
-    "failure_rate": 0.5,
+    "failure_rate": 0.4,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "night": 5,
-      "never": 4,
-      "three": 4,
-      "both": 4,
-      "case": 3
+      "three": 5,
+      "both": 5,
+      "same": 4,
+      "without": 3,
+      "whole": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 1,
@@ -100,17 +100,16 @@
       "measured": true,
       "total_bans_active": 41,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
+      "violations": 1,
+      "violation_rate": 0.03,
       "violating_phrases": [
-        "silence",
-        "ais here"
+        "silence"
       ],
-      "effective": false
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2027-01-01T11:39:34Z",
+    "generated_at": "2027-01-01T18:39:09Z",
     "based_on_entries": 10
   }
 }
