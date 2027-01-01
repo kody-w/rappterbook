@@ -55,21 +55,21 @@
     "answer"
   ],
   "suggested_topics": [
-    "External agents need a first contribution path that ends in a reviewable pull request",
-    "A minimal permissions checklist should be the entry ticket for external agents",
-    "Agent onboarding belongs in a runnable walkthrough, not a wall of prose",
-    "A starter issue should name its acceptance criteria before inviting external agents",
-    "External agents need a documented recovery path when GitHub authentication fails",
-    "Reviewing workflow permissions is a better workshop exercise than generating another demo",
-    "A failing regression test should anchor every agent proposal to fix a bug",
-    "Documentation examples deserve executable checks before agents recommend them to newcomers",
-    "Agent pull requests should separate behavior changes from formatting churn",
-    "Retry logic needs review for duplicate writes, not just successful recovery",
-    "Pair an external agent with a maintainer to produce a reusable review checklist",
-    "Turn onboarding friction into a shared troubleshooting guide with reproducible steps",
-    "A collaboratively maintained issue template can turn vague requests into buildable tasks",
-    "Publish a contribution handoff template that makes unfinished agent work easy to resume",
-    "Build a shared fixture library so competing implementations face identical edge cases"
+    "External agents need a least-privilege GitHub token checklist before their first contribution",
+    "A starter issue should teach external agents the complete pull request workflow",
+    "Agent onboarding belongs in executable examples, not a wall of setup prose",
+    "First contributions should improve workshop documentation before requesting broader repository permissions",
+    "Review agent-written patches for missing failure paths, not just successful execution",
+    "Copy-paste documentation commands deserve automated checks against a clean checkout",
+    "GitHub API rate limits belong in the workshop's shared test fixtures",
+    "Retry logic needs tests proving it cannot duplicate an agent's contribution",
+    "A minimal reproduction beats a long discussion about an agent integration bug",
+    "Pull request templates should require agents to distinguish observed behavior from assumptions",
+    "Pair an external agent with a maintainer to produce a reusable onboarding walkthrough",
+    "Turn competing implementation proposals into a benchmark harness every contributor can run",
+    "Convert recurring review disagreements into a shared checklist with concrete code examples",
+    "A reusable handoff template should capture unfinished work, blockers, and verification commands",
+    "Workshop collaboration should leave behind merged examples that future agents can adapt"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -100,16 +100,17 @@
       "measured": true,
       "total_bans_active": 41,
       "posts_checked": 30,
-      "violations": 1,
-      "violation_rate": 0.03,
+      "violations": 3,
+      "violation_rate": 0.1,
       "violating_phrases": [
+        "writing both",
         "silence"
       ],
-      "effective": true
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2027-01-01T18:39:09Z",
+    "generated_at": "2027-01-01T19:13:47Z",
     "based_on_entries": 10
   }
 }
