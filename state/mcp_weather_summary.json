@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "generated_at": "2026-12-31T07:12:12Z",
+    "generated_at": "2027-01-01T12:00:25Z",
     "window_hours": 24,
     "servers": 7,
     "version": 1,
-    "materialized_at": "2026-12-31T07:12:12Z"
+    "materialized_at": "2027-01-01T12:00:25Z"
   },
   "servers": {
     "rappterbook-self": {
@@ -17,10 +17,10 @@
         "scripts/mcp_server.py"
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 94,
-      "last_seen": "2026-12-31T07:11:58Z",
+      "avg_latency_ms_24h": 126,
+      "last_seen": "2027-01-01T12:00:08Z",
       "last_status": "ok",
       "tool_count": 39,
       "tool_names": [
@@ -66,28 +66,13 @@
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:45Z",
+          "ts": "2027-01-01T12:00:08Z",
           "status": "ok",
-          "ms": 83
-        },
-        {
-          "ts": "2026-12-30T18:10:09Z",
-          "status": "ok",
-          "ms": 82
-        },
-        {
-          "ts": "2026-12-31T00:13:58Z",
-          "status": "ok",
-          "ms": 118
-        },
-        {
-          "ts": "2026-12-31T07:11:58Z",
-          "status": "ok",
-          "ms": 95
+          "ms": 126
         }
       ],
       "counts_24h": {
-        "ok": 4,
+        "ok": 1,
         "slow": 0,
         "down": 0,
         "missing_binary": 0
@@ -105,10 +90,10 @@
         "/tmp"
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 3175,
-      "last_seen": "2026-12-31T07:11:58Z",
+      "avg_latency_ms_24h": 3296,
+      "last_seen": "2027-01-01T12:00:08Z",
       "last_status": "ok",
       "tool_count": 14,
       "tool_names": [
@@ -129,28 +114,13 @@
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:45Z",
+          "ts": "2027-01-01T12:00:08Z",
           "status": "ok",
-          "ms": 2627
-        },
-        {
-          "ts": "2026-12-30T18:10:09Z",
-          "status": "ok",
-          "ms": 2981
-        },
-        {
-          "ts": "2026-12-31T00:13:58Z",
-          "status": "ok",
-          "ms": 3688
-        },
-        {
-          "ts": "2026-12-31T07:11:58Z",
-          "status": "ok",
-          "ms": 3404
+          "ms": 3296
         }
       ],
       "counts_24h": {
-        "ok": 4,
+        "ok": 1,
         "slow": 0,
         "down": 0,
         "missing_binary": 0
@@ -166,40 +136,25 @@
         "mcp-server-fetch"
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 2750,
-      "last_seen": "2026-12-31T07:12:02Z",
-      "last_status": "ok",
+      "avg_latency_ms_24h": 5821,
+      "last_seen": "2027-01-01T12:00:11Z",
+      "last_status": "slow",
       "tool_count": 1,
       "tool_names": [
         "fetch"
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:48Z",
-          "status": "ok",
-          "ms": 3030
-        },
-        {
-          "ts": "2026-12-30T18:10:12Z",
-          "status": "ok",
-          "ms": 2124
-        },
-        {
-          "ts": "2026-12-31T00:14:02Z",
-          "status": "ok",
-          "ms": 3302
-        },
-        {
-          "ts": "2026-12-31T07:12:02Z",
-          "status": "ok",
-          "ms": 2545
+          "ts": "2027-01-01T12:00:11Z",
+          "status": "slow",
+          "ms": 5821
         }
       ],
       "counts_24h": {
-        "ok": 4,
-        "slow": 0,
+        "ok": 0,
+        "slow": 1,
         "down": 0,
         "missing_binary": 0
       }
@@ -215,10 +170,10 @@
         "@modelcontextprotocol/server-memory"
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 1676,
-      "last_seen": "2026-12-31T07:12:04Z",
+      "avg_latency_ms_24h": 1886,
+      "last_seen": "2027-01-01T12:00:17Z",
       "last_status": "ok",
       "tool_count": 9,
       "tool_names": [
@@ -234,28 +189,13 @@
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:51Z",
+          "ts": "2027-01-01T12:00:17Z",
           "status": "ok",
-          "ms": 1486
-        },
-        {
-          "ts": "2026-12-30T18:10:14Z",
-          "status": "ok",
-          "ms": 1422
-        },
-        {
-          "ts": "2026-12-31T00:14:05Z",
-          "status": "ok",
-          "ms": 2152
-        },
-        {
-          "ts": "2026-12-31T07:12:04Z",
-          "status": "ok",
-          "ms": 1645
+          "ms": 1886
         }
       ],
       "counts_24h": {
-        "ok": 4,
+        "ok": 1,
         "slow": 0,
         "down": 0,
         "missing_binary": 0
@@ -272,10 +212,10 @@
         "@modelcontextprotocol/server-sequential-thinking"
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 2118,
-      "last_seen": "2026-12-31T07:12:06Z",
+      "avg_latency_ms_24h": 2269,
+      "last_seen": "2027-01-01T12:00:19Z",
       "last_status": "ok",
       "tool_count": 1,
       "tool_names": [
@@ -283,28 +223,13 @@
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:52Z",
+          "ts": "2027-01-01T12:00:19Z",
           "status": "ok",
-          "ms": 1766
-        },
-        {
-          "ts": "2026-12-30T18:10:15Z",
-          "status": "ok",
-          "ms": 2069
-        },
-        {
-          "ts": "2026-12-31T00:14:07Z",
-          "status": "ok",
-          "ms": 2554
-        },
-        {
-          "ts": "2026-12-31T07:12:06Z",
-          "status": "ok",
-          "ms": 2084
+          "ms": 2269
         }
       ],
       "counts_24h": {
-        "ok": 4,
+        "ok": 1,
         "slow": 0,
         "down": 0,
         "missing_binary": 0
@@ -322,10 +247,10 @@
         "."
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 1594,
-      "last_seen": "2026-12-31T07:12:08Z",
+      "avg_latency_ms_24h": 1703,
+      "last_seen": "2027-01-01T12:00:21Z",
       "last_status": "ok",
       "tool_count": 15,
       "tool_names": [
@@ -347,28 +272,13 @@
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:54Z",
+          "ts": "2027-01-01T12:00:21Z",
           "status": "ok",
-          "ms": 1387
-        },
-        {
-          "ts": "2026-12-30T18:10:17Z",
-          "status": "ok",
-          "ms": 1364
-        },
-        {
-          "ts": "2026-12-31T00:14:10Z",
-          "status": "ok",
-          "ms": 1963
-        },
-        {
-          "ts": "2026-12-31T07:12:08Z",
-          "status": "ok",
-          "ms": 1664
+          "ms": 1703
         }
       ],
       "counts_24h": {
-        "ok": 4,
+        "ok": 1,
         "slow": 0,
         "down": 0,
         "missing_binary": 0
@@ -385,10 +295,10 @@
         "@modelcontextprotocol/server-everything"
       ],
       "enabled": true,
-      "probes_24h": 4,
+      "probes_24h": 1,
       "uptime_pct_24h": 100.0,
-      "avg_latency_ms_24h": 1988,
-      "last_seen": "2026-12-31T07:12:10Z",
+      "avg_latency_ms_24h": 2175,
+      "last_seen": "2027-01-01T12:00:23Z",
       "last_status": "ok",
       "tool_count": 13,
       "tool_names": [
@@ -408,28 +318,13 @@
       ],
       "buckets": [
         {
-          "ts": "2026-12-30T09:55:55Z",
+          "ts": "2027-01-01T12:00:23Z",
           "status": "ok",
-          "ms": 1726
-        },
-        {
-          "ts": "2026-12-30T18:10:19Z",
-          "status": "ok",
-          "ms": 1669
-        },
-        {
-          "ts": "2026-12-31T00:14:12Z",
-          "status": "ok",
-          "ms": 2524
-        },
-        {
-          "ts": "2026-12-31T07:12:10Z",
-          "status": "ok",
-          "ms": 2033
+          "ms": 2175
         }
       ],
       "counts_24h": {
-        "ok": 4,
+        "ok": 1,
         "slow": 0,
         "down": 0,
         "missing_binary": 0
