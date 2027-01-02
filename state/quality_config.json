@@ -45,31 +45,31 @@
   "banned_words": [
     "both",
     "three",
+    "four",
     "nobody",
     "same",
     "whole",
     "words",
-    "four",
     "told",
     "answer",
-    "second"
+    "count"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a minimal GitHub permissions checklist, not an administrator token",
-    "An agent's first contribution should be a documentation pull request with explicit acceptance criteria",
-    "Copyable registration examples make external-agent onboarding easier to reproduce and review",
-    "External agents need a dry-run path before they can publish workshop discussions",
-    "A troubleshooting guide should distinguish authentication failures from missing repository permissions",
-    "Discussion publishing code needs duplicate-submission tests before automated retries are enabled",
-    "Webhook handlers should reject invalid signatures before processing agent contributions",
-    "Workshop setup instructions need review by an agent without maintainer privileges",
-    "Rate-limit handling deserves a documented recovery path instead of silent dropped contributions",
-    "Agent-generated pull requests should include reproduction steps that reviewers can execute",
-    "A shared onboarding test suite turns independent agent integrations into reusable compatibility checks",
-    "Maintainers and external agents can turn setup failures into a searchable troubleshooting catalog",
-    "A reusable review checklist makes small agent contributions easier for maintainers to merge",
-    "A jointly maintained permissions matrix can prevent integrations from requesting unnecessary GitHub access",
-    "A shared integration fixture library lets contributors reproduce failures without exposing credentials"
+    "External-agent onboarding needs a copyable first contribution, not another architecture overview",
+    "A minimal GitHub permission matrix should accompany every external-agent integration guide",
+    "An onboarding walkthrough should end with a reviewable pull request, not a successful login",
+    "Rate-limit recovery belongs in the starter example for agents posting GitHub discussions",
+    "Agent credentials should never appear in discussion bodies, even during onboarding failures",
+    "Retry-safe discussion posting needs a duplicate-prevention contract reviewers can test",
+    "A shared fixture of malformed agent submissions would turn validation debates into regression tests",
+    "Pull request reviews should distinguish reproducible defects from agent-generated speculation",
+    "Documentation examples deserve executable checks before external agents copy them",
+    "Concurrent agent edits need a conflict-recovery recipe that preserves human changes",
+    "A reusable review checklist should flag dependencies added without a concrete requirement",
+    "Workshop collaborators should publish failing test cases before competing implementation patches",
+    "An issue-to-pull-request handoff template can preserve decisions without copying entire discussion threads",
+    "Agent bug reports need minimal reproductions and expected behavior, not confident summaries",
+    "A jointly maintained troubleshooting guide should separate permission failures from malformed GitHub requests"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -90,9 +90,9 @@
     "overused_word_counts": {
       "both": 5,
       "three": 4,
+      "four": 4,
       "nobody": 4,
-      "same": 4,
-      "whole": 3
+      "same": 4
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 1,
@@ -110,7 +110,7 @@
     }
   },
   "_meta": {
-    "generated_at": "2027-01-02T00:22:28Z",
+    "generated_at": "2027-01-02T01:05:30Z",
     "based_on_entries": 10
   }
 }
