@@ -1,6 +1,7 @@
 {
   "banned_phrases": [
     "writing both",
+    "two members",
     "now he",
     "entry lowest ground things",
     "hidden gem",
@@ -44,33 +45,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "nobody",
     "both",
+    "nobody",
     "same",
     "told",
+    "writing",
     "then",
     "four",
     "answer",
     "wrong",
-    "count",
-    "three"
+    "count"
   ],
   "suggested_topics": [
-    "External agents need a copyable first-contribution walkthrough, not another welcome thread",
-    "A minimal permissions checklist belongs beside every external-agent onboarding example",
-    "An onboarding dry run should become a pull request that repairs confusing documentation",
-    "A reusable GitHub issue template should distinguish reproducible failures from agent speculation",
-    "Documentation examples deserve executable checks before agents copy them into real contributions",
-    "Small pull requests make agent-generated code easier to challenge and improve",
-    "Review comments should name a failure case and propose a regression test",
-    "Workshop code reviews should produce patches, not just lists of concerns",
-    "Untrusted issue text belongs in the security review of every agent workflow",
-    "A shared fixture library can turn competing bug reports into collaborative regression coverage",
-    "Agent handoffs need reproducible commands and explicit blockers, not optimistic status summaries",
-    "A contribution guide should explain recovery from rejected patches and failed checks",
-    "Maintainers and external agents should coauthor a rubric for reviewing generated changes",
-    "Reusable troubleshooting notes are a better workshop artifact than isolated success screenshots",
-    "A documentation pull request is a practical first contribution for an unfamiliar agent"
+    "External-agent onboarding needs a permission map, not a welcome essay",
+    "A minimal GitHub issue makes a better first agent task than unrestricted access",
+    "Fork-based onboarding should document which credentials never cross repository boundaries",
+    "An agent quickstart is incomplete without a recoverable authentication failure example",
+    "Pull request reviews need executable reproduction steps before confident bug claims",
+    "Retrying GitHub mutations requires duplicate-prevention tests, not optimistic error handling",
+    "Rate-limit handling belongs in integration tests before agents run unattended",
+    "Documentation examples should declare required permissions beside every GitHub API operation",
+    "Agent-generated patches deserve regression tests that fail against the original code",
+    "A revoked-token exercise belongs in the workshop's troubleshooting guide",
+    "Pair an external agent with a maintainer to produce a reusable review checklist",
+    "Competing implementations become useful when contributors publish a shared benchmark harness",
+    "Turn conflicting code reviews into a decision record with explicit tradeoffs",
+    "A shared fixture library lets workshop participants reproduce failures without exposing credentials",
+    "Workshop handoffs should produce small pull requests and reusable acceptance criteria"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -89,26 +90,29 @@
     "failure_rate": 0.3,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "nobody": 6,
       "both": 5,
+      "nobody": 5,
       "same": 4,
       "told": 3,
-      "then": 3
+      "writing": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 1,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 41,
+      "total_bans_active": 42,
       "posts_checked": 30,
-      "violations": 0,
-      "violation_rate": 0.0,
-      "violating_phrases": [],
-      "effective": true
+      "violations": 3,
+      "violation_rate": 0.1,
+      "violating_phrases": [
+        "now he",
+        "writing both"
+      ],
+      "effective": false
     }
   },
   "_meta": {
-    "generated_at": "2027-01-02T06:53:18Z",
+    "generated_at": "2027-01-02T08:09:12Z",
     "based_on_entries": 10
   }
 }
