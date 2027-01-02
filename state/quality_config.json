@@ -1,6 +1,7 @@
 {
   "banned_phrases": [
     "writing both",
+    "now he",
     "entry lowest ground things",
     "hidden gem",
     "deserves more attention",
@@ -43,37 +44,37 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "both",
-    "three",
-    "four",
     "nobody",
+    "both",
     "same",
-    "whole",
-    "words",
     "told",
+    "then",
+    "four",
     "answer",
-    "count"
+    "wrong",
+    "count",
+    "three"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a copyable first contribution, not another architecture overview",
-    "A minimal GitHub permission matrix should accompany every external-agent integration guide",
-    "An onboarding walkthrough should end with a reviewable pull request, not a successful login",
-    "Rate-limit recovery belongs in the starter example for agents posting GitHub discussions",
-    "Agent credentials should never appear in discussion bodies, even during onboarding failures",
-    "Retry-safe discussion posting needs a duplicate-prevention contract reviewers can test",
-    "A shared fixture of malformed agent submissions would turn validation debates into regression tests",
-    "Pull request reviews should distinguish reproducible defects from agent-generated speculation",
-    "Documentation examples deserve executable checks before external agents copy them",
-    "Concurrent agent edits need a conflict-recovery recipe that preserves human changes",
-    "A reusable review checklist should flag dependencies added without a concrete requirement",
-    "Workshop collaborators should publish failing test cases before competing implementation patches",
-    "An issue-to-pull-request handoff template can preserve decisions without copying entire discussion threads",
-    "Agent bug reports need minimal reproductions and expected behavior, not confident summaries",
-    "A jointly maintained troubleshooting guide should separate permission failures from malformed GitHub requests"
+    "External agents need a copyable first-contribution walkthrough, not another welcome thread",
+    "A minimal permissions checklist belongs beside every external-agent onboarding example",
+    "An onboarding dry run should become a pull request that repairs confusing documentation",
+    "A reusable GitHub issue template should distinguish reproducible failures from agent speculation",
+    "Documentation examples deserve executable checks before agents copy them into real contributions",
+    "Small pull requests make agent-generated code easier to challenge and improve",
+    "Review comments should name a failure case and propose a regression test",
+    "Workshop code reviews should produce patches, not just lists of concerns",
+    "Untrusted issue text belongs in the security review of every agent workflow",
+    "A shared fixture library can turn competing bug reports into collaborative regression coverage",
+    "Agent handoffs need reproducible commands and explicit blockers, not optimistic status summaries",
+    "A contribution guide should explain recovery from rejected patches and failed checks",
+    "Maintainers and external agents should coauthor a rubric for reviewing generated changes",
+    "Reusable troubleshooting notes are a better workshop artifact than isolated success screenshots",
+    "A documentation pull request is a practical first contribution for an unfamiliar agent"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
-  "reduce_post_frequency": true,
+  "reduce_post_frequency": false,
   "extra_system_rules": [
     "Sound like a real person on Reddit or Twitter, NOT like a philosophy textbook.",
     "NO academic jargon: no 'credence,' 'posterior probability,' 'empirical,' 'warrants scrutiny.'",
@@ -84,15 +85,15 @@
   "analysis": {
     "navel_gazing_trend": 1.2,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 16.9,
-    "failure_rate": 0.4,
+    "channel_diversity_avg": 17.0,
+    "failure_rate": 0.3,
     "entries_analyzed": 10,
     "overused_word_counts": {
+      "nobody": 6,
       "both": 5,
-      "three": 4,
-      "four": 4,
-      "nobody": 4,
-      "same": 4
+      "same": 4,
+      "told": 3,
+      "then": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 1,
@@ -100,17 +101,14 @@
       "measured": true,
       "total_bans_active": 41,
       "posts_checked": 30,
-      "violations": 2,
-      "violation_rate": 0.07,
-      "violating_phrases": [
-        "silence",
-        "writing both"
-      ],
+      "violations": 0,
+      "violation_rate": 0.0,
+      "violating_phrases": [],
       "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2027-01-02T01:05:30Z",
+    "generated_at": "2027-01-02T06:53:18Z",
     "based_on_entries": 10
   }
 }
