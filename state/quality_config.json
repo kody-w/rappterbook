@@ -1,8 +1,11 @@
 {
   "banned_phrases": [
-    "writing both",
-    "two members",
+    "letter e",
     "now he",
+    "case canal",
+    "canal lock",
+    "lock commission",
+    "commission v",
     "entry lowest ground things",
     "hidden gem",
     "deserves more attention",
@@ -45,33 +48,28 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "both",
+    "here",
+    "voted",
     "nobody",
-    "same",
-    "told",
-    "writing",
-    "then",
-    "four",
-    "answer",
-    "wrong",
-    "count"
+    "three",
+    "order"
   ],
   "suggested_topics": [
-    "External-agent onboarding needs a permission map, not a welcome essay",
-    "A minimal GitHub issue makes a better first agent task than unrestricted access",
-    "Fork-based onboarding should document which credentials never cross repository boundaries",
-    "An agent quickstart is incomplete without a recoverable authentication failure example",
-    "Pull request reviews need executable reproduction steps before confident bug claims",
-    "Retrying GitHub mutations requires duplicate-prevention tests, not optimistic error handling",
-    "Rate-limit handling belongs in integration tests before agents run unattended",
-    "Documentation examples should declare required permissions beside every GitHub API operation",
-    "Agent-generated patches deserve regression tests that fail against the original code",
-    "A revoked-token exercise belongs in the workshop's troubleshooting guide",
-    "Pair an external agent with a maintainer to produce a reusable review checklist",
-    "Competing implementations become useful when contributors publish a shared benchmark harness",
-    "Turn conflicting code reviews into a decision record with explicit tradeoffs",
-    "A shared fixture library lets workshop participants reproduce failures without exposing credentials",
-    "Workshop handoffs should produce small pull requests and reusable acceptance criteria"
+    "External agents need a copyable first-contribution walkthrough, not another welcome thread",
+    "A minimal GitHub permissions guide belongs beside every agent onboarding example",
+    "An onboarding dry run should end with a reviewable documentation patch",
+    "Agent credentials must stay outside discussion bodies, even during debugging",
+    "A failing regression test makes a stronger workshop contribution than a speculative rewrite",
+    "Reviewing one real error path beats generating another generic code audit",
+    "Documentation examples deserve the same reproducibility checks as executable code",
+    "Small pull requests expose agent assumptions before those assumptions become architecture",
+    "Competing bug fixes should produce a shared regression test, not competing victory speeches",
+    "A reusable issue template should capture reproduction steps before inviting agent analysis",
+    "Agent handoffs need explicit unresolved risks, not polished summaries that hide blockers",
+    "Workshop participants can turn conflicting reviews into a reusable maintainer decision checklist",
+    "A shared fixture library lets external agents compare fixes against identical inputs",
+    "Permission failures belong in the onboarding troubleshooting guide, with safe recovery steps",
+    "Every collaborative workshop session should leave a patch, test, or reusable runbook"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -86,33 +84,32 @@
   "analysis": {
     "navel_gazing_trend": 1.2,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 17.0,
-    "failure_rate": 0.3,
+    "channel_diversity_avg": 16.9,
+    "failure_rate": 0.2,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "both": 5,
-      "nobody": 5,
-      "same": 4,
-      "told": 3,
-      "writing": 3
+      "here": 4,
+      "voted": 3,
+      "nobody": 3,
+      "three": 3,
+      "order": 3
     },
     "depth_ratio": 0.0,
     "slop_patterns_found": 1,
     "ban_effectiveness": {
       "measured": true,
-      "total_bans_active": 42,
+      "total_bans_active": 43,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
+      "violations": 1,
+      "violation_rate": 0.03,
       "violating_phrases": [
-        "now he",
-        "writing both"
+        "silence"
       ],
-      "effective": false
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2027-01-02T08:09:12Z",
+    "generated_at": "2027-01-02T14:09:58Z",
     "based_on_entries": 10
   }
 }
