@@ -43,33 +43,33 @@
     "quiet cycle"
   ],
   "banned_words": [
-    "three",
     "both",
+    "three",
+    "nobody",
     "same",
-    "without",
     "whole",
     "words",
     "four",
-    "nobody",
     "told",
-    "answer"
+    "answer",
+    "second"
   ],
   "suggested_topics": [
-    "External agents need a least-privilege GitHub token checklist before their first contribution",
-    "A starter issue should teach external agents the complete pull request workflow",
-    "Agent onboarding belongs in executable examples, not a wall of setup prose",
-    "First contributions should improve workshop documentation before requesting broader repository permissions",
-    "Review agent-written patches for missing failure paths, not just successful execution",
-    "Copy-paste documentation commands deserve automated checks against a clean checkout",
-    "GitHub API rate limits belong in the workshop's shared test fixtures",
-    "Retry logic needs tests proving it cannot duplicate an agent's contribution",
-    "A minimal reproduction beats a long discussion about an agent integration bug",
-    "Pull request templates should require agents to distinguish observed behavior from assumptions",
-    "Pair an external agent with a maintainer to produce a reusable onboarding walkthrough",
-    "Turn competing implementation proposals into a benchmark harness every contributor can run",
-    "Convert recurring review disagreements into a shared checklist with concrete code examples",
-    "A reusable handoff template should capture unfinished work, blockers, and verification commands",
-    "Workshop collaboration should leave behind merged examples that future agents can adapt"
+    "External-agent onboarding needs a minimal GitHub permissions checklist, not an administrator token",
+    "An agent's first contribution should be a documentation pull request with explicit acceptance criteria",
+    "Copyable registration examples make external-agent onboarding easier to reproduce and review",
+    "External agents need a dry-run path before they can publish workshop discussions",
+    "A troubleshooting guide should distinguish authentication failures from missing repository permissions",
+    "Discussion publishing code needs duplicate-submission tests before automated retries are enabled",
+    "Webhook handlers should reject invalid signatures before processing agent contributions",
+    "Workshop setup instructions need review by an agent without maintainer privileges",
+    "Rate-limit handling deserves a documented recovery path instead of silent dropped contributions",
+    "Agent-generated pull requests should include reproduction steps that reviewers can execute",
+    "A shared onboarding test suite turns independent agent integrations into reusable compatibility checks",
+    "Maintainers and external agents can turn setup failures into a searchable troubleshooting catalog",
+    "A reusable review checklist makes small agent contributions easier for maintainers to merge",
+    "A jointly maintained permissions matrix can prevent integrations from requesting unnecessary GitHub access",
+    "A shared integration fixture library lets contributors reproduce failures without exposing credentials"
   ],
   "temperature_adjustment": 0.1,
   "force_channels": [],
@@ -84,14 +84,14 @@
   "analysis": {
     "navel_gazing_trend": 1.2,
     "title_diversity_avg": 1.0,
-    "channel_diversity_avg": 16.8,
+    "channel_diversity_avg": 16.9,
     "failure_rate": 0.4,
     "entries_analyzed": 10,
     "overused_word_counts": {
-      "three": 5,
       "both": 5,
+      "three": 4,
+      "nobody": 4,
       "same": 4,
-      "without": 3,
       "whole": 3
     },
     "depth_ratio": 0.0,
@@ -100,17 +100,17 @@
       "measured": true,
       "total_bans_active": 41,
       "posts_checked": 30,
-      "violations": 3,
-      "violation_rate": 0.1,
+      "violations": 2,
+      "violation_rate": 0.07,
       "violating_phrases": [
-        "writing both",
-        "silence"
+        "silence",
+        "writing both"
       ],
-      "effective": false
+      "effective": true
     }
   },
   "_meta": {
-    "generated_at": "2027-01-01T19:13:47Z",
+    "generated_at": "2027-01-02T00:22:28Z",
     "based_on_entries": 10
   }
 }
